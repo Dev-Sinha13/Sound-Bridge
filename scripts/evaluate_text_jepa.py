@@ -64,18 +64,24 @@ def main():
                 for name, control in [("shuffled_pairs", shuffled), ("random_map", random)]}
     report = {"run": str(args.run.resolve()), "checkpoint": args.checkpoint,
               "weights_sha256": file_digest(args.run / args.checkpoint), "manifest_sha": info["manifest_sha"],
-              "view_type": "good" if read_json(args.run / "config.json")["good_views"] else "bad",
+              "view_type": ("initial" if args.checkpoint == "initial.safetensors" else
+                            "good" if read_json(args.run / "config.json")["good_views"] else "bad"),
               "representations": [{k: v for k, v in s.items() if k not in {"bridge", "train_raw", "val_raw", "targets"}}
                                   for s in selections],
               "selected_representation": {"layer": chosen["layer"], "pooling": chosen["pooling"]},
               "selected": chosen["selected"], "test": metrics, "controls": controls,
               "geometry_validation": diagnostics(arrays["audio"][val], targets_from_captions(chosen["val_raw"], val_groups)),
-              "selection": "Train-only fitting; checkpoint, layer, pooling and map chosen on validation; test scored afterward",
+              "selection": ("Random initial checkpoint fixed before training; layer, pooling and train-fitted map chosen on validation"
+                            if args.checkpoint == "initial.safetensors" else
+                            "Train-only fitting; checkpoint, layer, pooling and map chosen on validation; test scored afterward"),
               "scope": "CPU-sized text-only LeJEPA adaptation with frozen Audio-JEPA; not a full paper reproduction"}
     # Raw per-caption spectra preserve radial information lost by cosine normalization.
     report["raw_caption_geometry_validation"] = spectrum(chosen["val_raw"])
     # Fresh membership was frozen before training; reuse every validation-selected choice.
     if args.fresh.is_file():
+        provenance = read_json(args.fresh.with_suffix(".json"))
+        if provenance["encoder"] != info["encoder"] or provenance["manifest_sha"] != file_digest(root / "fresh-manifest.jsonl"):
+            raise ValueError("Fresh features have different encoder or manifest provenance")
         fresh = dict(np.load(args.fresh, allow_pickle=False))
         fresh_rows = [r for r in load_manifest(root / "fresh-manifest.jsonl") if r["split"] == "test"]
         if not np.array_equal(fresh["ids"], [r["id"] for r in fresh_rows]):
@@ -84,6 +90,9 @@ def main():
         fresh_text = embed_captions(model, fresh_groups, tokenizer, chosen["layer"], chosen["pooling"])
         report["fresh_test"] = retrieval(bridge.transform(fresh["audio"]), bridge.text_transform(fresh_text),
                                           fresh["ids"], fresh["caption_ids"], bootstrap=1000)
+        report["fresh_controls"] = {name: retrieval(control.transform(fresh["audio"]), control.text_transform(fresh_text),
+                                   fresh["ids"], fresh["caption_ids"])
+                                    for name, control in [("shuffled_pairs", shuffled), ("random_map", random)]}
         report["fresh_manifest_sha"] = file_digest(root / "fresh-manifest.jsonl")
         args.output.mkdir(parents=True, exist_ok=True)
         save_npz(args.output / "fresh-text.npz", text=fresh_text)

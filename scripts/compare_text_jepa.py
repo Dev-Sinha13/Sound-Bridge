@@ -9,7 +9,7 @@ from sonic_bridge.bundles import export_alignment
 from sonic_bridge.experiments import retrieval
 from sonic_bridge.research_data import cached_baseline
 from sonic_bridge.study import paired_difference, recording_success
-from sonic_bridge.util import read_json, write_json
+from sonic_bridge.util import file_digest, read_json, write_json
 
 
 def main():
@@ -24,6 +24,9 @@ def main():
     text_mask = np.isin(base["caption_ids"], base["ids"][mask])
     old = {k: v[text_mask if k in {"captions", "caption_ids"} else mask] for k, v in base.items()}
     scores, records = {"original": {}, "fresh": {}}, []
+    for seed in [7, 23, 42]:
+        if file_digest(root / f"good-seed{seed}/initial.safetensors") != file_digest(root / f"bad-seed{seed}/initial.safetensors"):
+            raise ValueError("Good/bad arms do not share matched initial weights")
     baseline_bridge = Alignment.load(root / "baseline-geometry/selected.npz")
     for gallery, arrays in [("original", old), ("fresh", fresh)]:
         a, text = baseline_bridge.transform(arrays["audio"]), baseline_bridge.text_transform(arrays["captions"])
@@ -54,6 +57,8 @@ def main():
         if (root / f"fresh-{backend}.npz").exists():
             subsets.append(("fresh", dict(np.load(root / f"fresh-{backend}.npz", allow_pickle=False))))
         for gallery, arrays in subsets:
+            if not np.array_equal(arrays["ids"], (old if gallery == "original" else fresh)["ids"]):
+                raise ValueError("Native reference has a different gallery order or membership")
             scores[gallery][backend] = recording_success(arrays["audio"], arrays["captions"], arrays["ids"], arrays["caption_ids"])
             records.append({"name": backend, "gallery": gallery, "metrics": retrieval(arrays["audio"], arrays["captions"],
                             arrays["ids"], arrays["caption_ids"], bootstrap=1000)})
