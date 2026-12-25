@@ -150,7 +150,10 @@ def embed_captions(model, groups, tokenizer, layer=-1, pooling="cls", batch_size
         tokens = torch.full((len(batch), max(map(len, sequences))), tokenizer.pad_token_id, dtype=torch.long)
         for i, seq in enumerate(sequences):
             tokens[i, :len(seq)] = torch.tensor(seq)
-        result.append(model.embed(tokens.to(device), layer, pooling).cpu().numpy())
+        features = model.embed(tokens.to(device), layer, "cls" if pooling == "projector" else pooling)
+        if pooling == "projector":
+            features = model.projector(features)
+        result.append(features.cpu().numpy())
     return np.concatenate(result)
 
 

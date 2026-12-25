@@ -77,8 +77,16 @@ class ClapEncoder:
         return normalize(result.cpu().numpy())
 
 
+def trained_text_identity(audio_identity, folder, layer=-1, pooling="cls", checkpoint="best.safetensors"):
+    identity = dict(audio_identity)
+    identity.update(text_model="sound-bridge/text-jepa", text_revision=file_digest(Path(folder) / checkpoint),
+                    text_pooling=pooling, text_layer=layer,
+                    text_config_sha256=file_digest(Path(folder) / "config.json"))
+    return identity
+
+
 class JepaTextEncoder:
-    """Frozen Audio-JEPA plus a frozen sentence encoder. Text is not a text JEPA."""
+    """Frozen Audio-JEPA with either MPNet or a locally trained text JEPA."""
 
     def __init__(self, config, device="cpu", offline=False):
         if not config.get("trust_remote_code") or not re.fullmatch(r"[a-f0-9]{40}", config.get("audio_revision", "")):
@@ -91,9 +99,20 @@ class JepaTextEncoder:
         self.audio_processor = tr.AutoFeatureExtractor.from_pretrained(audio_id, **common)
         self.audio_model = tr.AutoModel.from_pretrained(audio_id, **common).to(device).eval()
         text_revision = config.get("text_revision", "main")
-        self.tokenizer = tr.AutoTokenizer.from_pretrained(text_id, revision=text_revision, local_files_only=offline)
-        self.text_model = tr.AutoModel.from_pretrained(text_id, revision=text_revision,
-                                                      local_files_only=offline).to(device).eval()
+        self.text_jepa = config.get("text_jepa")
+        if self.text_jepa:
+            from .text_jepa import load_text_jepa
+            self.text_model, self.tokenizer = load_text_jepa(self.text_jepa)
+            self.text_model.to(device).eval()
+            self.text_layer, self.text_pooling = config["text_layer"], config["text_pooling"]
+            if file_digest(Path(self.text_jepa) / "best.safetensors") != text_revision:
+                raise ValueError("Text JEPA weights failed their SHA-256 integrity check")
+            if file_digest(Path(self.text_jepa) / "config.json") != config["text_config_sha256"]:
+                raise ValueError("Text JEPA configuration failed its SHA-256 integrity check")
+        else:
+            self.tokenizer = tr.AutoTokenizer.from_pretrained(text_id, revision=text_revision, local_files_only=offline)
+            self.text_model = tr.AutoModel.from_pretrained(text_id, revision=text_revision,
+                                                          local_files_only=offline).to(device).eval()
         self.sample_rate = self.audio_processor.sampling_rate
         self.audio_pooling = config.get("audio_pooling", "scene")
         if self.audio_pooling not in {"scene", "frame_mean", "frame_max"}:
@@ -104,6 +123,8 @@ class JepaTextEncoder:
                          "text_pooling": "masked-mean-384", "sample_rate": self.sample_rate}
         if self.audio_pooling != "scene":
             self.identity["audio_pooling"] = self.audio_pooling
+        if self.text_jepa:
+            self.identity = trained_text_identity(self.identity, self.text_jepa, self.text_layer, self.text_pooling)
 
     def encode_audio(self, waveforms):
         inputs = self.audio_processor(list(waveforms), sampling_rate=self.sample_rate,
@@ -120,6 +141,10 @@ class JepaTextEncoder:
         return normalize(result.cpu().numpy())
 
     def encode_text(self, texts):
+        if self.text_jepa:
+            from .text_jepa import embed_captions, tokenize_groups
+            groups = tokenize_groups([{"captions": list(texts)}], self.tokenizer)
+            return normalize(embed_captions(self.text_model, groups, self.tokenizer, self.text_layer, self.text_pooling))
         inputs = self.tokenizer(list(texts), padding=True, truncation=True, max_length=384, return_tensors="pt")
         inputs = {k: v.to(self.device) for k, v in inputs.items()}
         with self.torch.inference_mode():
@@ -223,6 +248,9 @@ def make_encoder(backend, config_path=None, device="cpu", offline=False):
     if backend in {"jepa", "aligned"}:
         if not config_path:
             raise ValueError("JEPA needs --config configs/jepa.json (see example)")
+        if config.get("text_jepa"):
+            folder = Path(config["text_jepa"])
+            config["text_jepa"] = str(folder if folder.is_absolute() else Path(config_path).resolve().parent / folder)
         base = JepaTextEncoder(config, device, offline)
         if backend == "jepa":
             return base
