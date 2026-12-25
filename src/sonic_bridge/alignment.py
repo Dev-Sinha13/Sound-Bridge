@@ -62,8 +62,17 @@ class Alignment:
                 w = x.T @ np.linalg.solve(x @ x.T + alpha * np.eye(len(x)), y)
             else:
                 w = np.linalg.solve(x.T @ x + alpha * np.eye(x.shape[1]), x.T @ y)
-        elif method == "procrustes":
-            if x.shape[1] != y.shape[1]:
+        elif method == "pca_procrustes":
+            k = min(int(components), len(x) - 1, x.shape[1], y.shape[1])
+            if k < 1:
+                raise ValueError("PCA requires at least one component")
+            _, _, vx = np.linalg.svd(x, full_matrices=False)
+            _, _, vy = np.linalg.svd(y, full_matrices=False)
+            px, py = vx[:k].T, vy[:k].T
+            u, _, vt = np.linalg.svd((x @ px).T @ (y @ py), full_matrices=False)
+            w, text_weight = px @ (u @ vt), py
+        elif method in {"procrustes", "rectangular_procrustes"}:
+            if method == "procrustes" and x.shape[1] != y.shape[1]:
                 raise ValueError("Orthogonal Procrustes requires equal dimensions; use ridge for unequal spaces")
             u, _, vt = np.linalg.svd(x.T @ y, full_matrices=False)
             w = u @ vt
