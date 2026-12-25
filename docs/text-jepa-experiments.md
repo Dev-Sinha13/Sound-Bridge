@@ -8,6 +8,34 @@ The existing Windows/Python 3.13 environment exposes 20 logical CPUs, approximat
 
 A four-layer, 128-wide profile with 4.83M parameters ran real good-view training below 1 GiB peak process memory. The CPU study uses a smaller configuration selected by throughput profiling before evaluating its test scores. This resource adaptation must not be described as reproducing the paper's BERT-S/200-epoch GPU experiment.
 
+The fixed study uses width 96, two transformer layers, four attention heads, 64 tokens, batch 128, two global/two local views, a 256/256/64 projector, 128 SIGReg directions, learning rate 0.0005 and 60 epochs. Each run has 3,268,896 parameters and 480 optimizer updates. Seeds are 7, 23 and 42 for both good and same-caption views. Initial weights from each matched seed are evaluated as a third control. Checkpoint selection uses final CLS with ridge alpha 1; the subsequent representation sweep includes embedding/intermediate/final layers, CLS/mean pooling (constant embedding-layer CLS excluded), and the projector.
+
+## Reproduction in the existing environment
+
+First complete the existing Clotho pilot and retain its manifest, reports and verified feature caches. From the repository root:
+
+```powershell
+.\.venv\Scripts\python.exe scripts/diagnose_geometry.py artifacts/clotho-pilot/manifest.jsonl --report artifacts/clotho-pilot/jepa/report.json --cache data/clotho/embedding-cache/jepa --output artifacts/text-jepa/baseline-geometry
+.\.venv\Scripts\python.exe scripts/prepare_fresh_holdout.py
+.\.venv\Scripts\python.exe scripts/precompute_fresh_holdout.py --backend jepa
+.\.venv\Scripts\python.exe scripts/precompute_fresh_holdout.py --backend clap
+.\.venv\Scripts\python.exe scripts/precompute_fresh_holdout.py --backend finelap
+.\.venv\Scripts\python.exe scripts/run_text_jepa_study.py --workers 2
+.\.venv\Scripts\python.exe scripts/evaluate_text_jepa_study.py
+.\.venv\Scripts\python.exe scripts/compare_text_jepa.py
+.\.venv\Scripts\python.exe scripts/smoke_text_jepa.py
+```
+
+The training queue accepts `--resume` for interrupted epoch checkpoints. For throughput, limit numerical-library threads (for example `OMP_NUM_THREADS=4` and `OPENBLAS_NUM_THREADS=4`) as well as Torch threads; four workers use up to 16 Torch threads before simultaneous inference. Frozen holdout feature extraction and training can run independently. The evaluator waits for completed 60-epoch training records and the fresh Audio-JEPA features. It never fits on either test gallery. Reports and weights remain in ignored `artifacts/text-jepa/`; the portable `selected-good-bundle` includes the chosen text weights and alignment, while Audio-JEPA and tokenizer snapshots are read from the existing local cache.
+
+Try the validation-selected good-view model in the app:
+
+```powershell
+.\.venv\Scripts\python.exe -m sonic_bridge serve --backend aligned --config artifacts/text-jepa/selected-good-bundle/config.json --offline
+```
+
+Create a separate collection for this embedding space. Exporting a research model does not establish that it outperforms MPNet or CLAP; use the comparison results to judge that claim. A dedicated CPU CI job exercises SIGReg gradients, distinct-caption sampling, deterministic resume and train/test exclusion using tiny fixtures without downloading pretrained weights or data.
+
 ## Fixed data and selection
 
 - Use the original source/hash-disjoint pilot: 1,000 training, 200 validation, 200 test recordings, each with five captions. The original 200-recording test has already been examined, so comparisons there remain exploratory.
