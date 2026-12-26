@@ -53,6 +53,16 @@ def export_alignment(experiment, destination):
             raise ValueError("Text JEPA source failed its SHA-256 integrity check")
     text_config = ({"text_jepa": "text-jepa", **{k: encoder[k] for k in
                     ["text_layer", "text_pooling", "text_config_sha256"]}} if trained_files else {})
+    assets = {"text-jepa": trained_files} if trained_files else {}
+    if encoder.get("text_adapter_sha256"):
+        folder = Path(report["text_adapter_source"])
+        adapter_files = {"adapter_config.json": folder / "adapter_config.json", "best.safetensors": folder / "best.safetensors"}
+        if (file_digest(adapter_files["adapter_config.json"]) != encoder["text_adapter_config_sha256"]
+                or file_digest(adapter_files["best.safetensors"]) != encoder["text_adapter_sha256"]):
+            raise ValueError("MPNet adapter source failed its SHA-256 integrity check")
+        assets["text-adapter"] = adapter_files
+        text_config.update(text_adapter="text-adapter", text_adapter_sha256=encoder["text_adapter_sha256"],
+                           text_adapter_config_sha256=encoder["text_adapter_config_sha256"])
     if destination.exists() and any(destination.iterdir()):
         config_path = destination / "config.json"
         provenance_path = destination / "provenance.json"
@@ -69,9 +79,9 @@ def export_alignment(experiment, destination):
                     and file_digest(destination / "alignment.npz") == file_digest(source)
                     and read_json(destination / "alignment.json") == metadata
                     and all(existing.get(k) == v for k, v in text_config.items())
-                    and all((destination / "text-jepa" / name).is_file() and
-                            file_digest(destination / "text-jepa" / name) == file_digest(path)
-                            for name, path in trained_files.items())):
+                    and all((destination / subdir / name).is_file() and
+                            file_digest(destination / subdir / name) == file_digest(path)
+                            for subdir, files in assets.items() for name, path in files.items())):
                 return {"config": str(config_path), "synthetic": report.get("synthetic", False)}
         raise ValueError("Bundle destination must be new or empty")
     destination.mkdir(parents=True, exist_ok=True)
@@ -83,10 +93,10 @@ def export_alignment(experiment, destination):
     config.update(trust_remote_code=True, alignment="alignment.npz", alignment_sha256=file_digest(source),
                   synthetic_calibration=bool(report.get("synthetic", False)))
     config.update(text_config)
-    if trained_files:
-        (destination / "text-jepa").mkdir()
-        for name, path in trained_files.items():
-            shutil.copyfile(path, destination / "text-jepa" / name)
+    for subdir, files in assets.items():
+        (destination / subdir).mkdir()
+        for name, path in files.items():
+            shutil.copyfile(path, destination / subdir / name)
     write_json(destination / "config.json", config)
     write_json(destination / "provenance.json", {"source_report_sha256": file_digest(experiment / "report.json"),
                "selection": "Highest validation text-to-audio Recall@1; no test selection",

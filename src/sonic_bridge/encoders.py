@@ -85,6 +85,11 @@ def trained_text_identity(audio_identity, folder, layer=-1, pooling="cls", check
     return identity
 
 
+def adapter_identity(base_identity, folder, checkpoint="best.safetensors"):
+    return {**base_identity, "text_adapter_sha256": file_digest(Path(folder) / checkpoint),
+            "text_adapter_config_sha256": file_digest(Path(folder) / "adapter_config.json")}
+
+
 class JepaTextEncoder:
     """Frozen Audio-JEPA with either MPNet or a locally trained text JEPA."""
 
@@ -100,6 +105,10 @@ class JepaTextEncoder:
         self.audio_model = tr.AutoModel.from_pretrained(audio_id, **common).to(device).eval()
         text_revision = config.get("text_revision", "main")
         self.text_jepa = config.get("text_jepa")
+        self.adapter_folder = config.get("text_adapter")
+        self.text_adapter_model = None
+        if self.text_jepa and self.adapter_folder:
+            raise ValueError("Choose a trained text JEPA or an MPNet adapter, not both")
         if self.text_jepa:
             from .text_jepa import load_text_jepa
             self.text_model, self.tokenizer = load_text_jepa(self.text_jepa)
@@ -125,6 +134,15 @@ class JepaTextEncoder:
             self.identity["audio_pooling"] = self.audio_pooling
         if self.text_jepa:
             self.identity = trained_text_identity(self.identity, self.text_jepa, self.text_layer, self.text_pooling)
+        if self.adapter_folder:
+            from .mpnet_adapter import load_adapter
+            expected = adapter_identity(self.identity, self.adapter_folder)
+            if any(config[k] != expected[k] for k in ["text_adapter_sha256", "text_adapter_config_sha256"]):
+                raise ValueError("MPNet adapter failed its SHA-256 integrity check")
+            if read_json(Path(self.adapter_folder) / "adapter_config.json")["base_encoder"] != self.identity:
+                raise ValueError("MPNet adapter was trained with a different base encoder")
+            self.text_adapter_model = load_adapter(self.adapter_folder).to(device).eval()
+            self.identity = expected
 
     def encode_audio(self, waveforms):
         inputs = self.audio_processor(list(waveforms), sampling_rate=self.sample_rate,
@@ -151,7 +169,11 @@ class JepaTextEncoder:
             hidden = self.text_model(**inputs).last_hidden_state
             mask = inputs["attention_mask"].unsqueeze(-1)
             result = (hidden * mask).sum(1) / mask.sum(1).clamp(min=1)
-        return normalize(result.cpu().numpy())
+        raw = normalize(result.cpu().numpy())
+        if self.text_adapter_model is not None:
+            from .mpnet_adapter import adapt_features
+            return adapt_features(self.text_adapter_model, raw)
+        return raw
 
 
 class FineLapEncoder:
@@ -248,9 +270,10 @@ def make_encoder(backend, config_path=None, device="cpu", offline=False):
     if backend in {"jepa", "aligned"}:
         if not config_path:
             raise ValueError("JEPA needs --config configs/jepa.json (see example)")
-        if config.get("text_jepa"):
-            folder = Path(config["text_jepa"])
-            config["text_jepa"] = str(folder if folder.is_absolute() else Path(config_path).resolve().parent / folder)
+        for field in ["text_jepa", "text_adapter"]:
+            if config.get(field):
+                folder = Path(config[field])
+                config[field] = str(folder if folder.is_absolute() else Path(config_path).resolve().parent / folder)
         base = JepaTextEncoder(config, device, offline)
         if backend == "jepa":
             return base

@@ -48,4 +48,4 @@ jobs:
       - name: Install training and test dependencies
         run: python -m pip install -e ".[dev]" "transformers>=4.57,<5" safetensors
       - name: Check training equations, caption views and deterministic resume
-        run: python -m pytest tests/test_text_jepa.py tests/test_geometry.py tests/test_bundles.py tests/test_study.py -q
+        run: python -m pytest tests/test_text_jepa.py tests/test_mpnet_adapter.py tests/test_geometry.py tests/test_validation.py tests/test_holdouts.py tests/test_bundles.py tests/test_study.py -q
