@@ -9,7 +9,7 @@ from .experiments import extract, load_manifest
 from .util import file_digest, read_json, save_npz, write_json
 
 
-def cached_baseline(manifest, report_path, cache, destination):
+def cached_baseline(manifest, report_path, cache, destination, test_only=False):
     manifest, destination = Path(manifest), Path(destination)
     report = read_json(Path(report_path))
     manifest_sha = file_digest(manifest)
@@ -20,10 +20,14 @@ def cached_baseline(manifest, report_path, cache, destination):
         info = read_json(metadata)
         unchanged = all(Path(r["audio"]).stat().st_size == r["size"] and
                         Path(r["audio"]).stat().st_mtime_ns == r["mtime_ns"] for r in info["rows"])
-        if info["manifest_sha"] == manifest_sha and info["encoder"] == report["encoder"] and unchanged:
+        if (info["manifest_sha"] == manifest_sha and info["encoder"] == report["encoder"] and unchanged
+                and info.get("test_only", False) == test_only):
             with np.load(destination, allow_pickle=False) as saved:
                 return {key: saved[key] for key in saved.files}, info
     rows = load_manifest(manifest)
+    if test_only:
+        # Native references never encode unused training/validation splits.
+        rows = [r for r in rows if r["split"] == "test"]
 
     def missing(*args):
         raise ValueError("Missing baseline embedding; complete the existing JEPA extraction first")
@@ -35,8 +39,8 @@ def cached_baseline(manifest, report_path, cache, destination):
     for row in rows:
         stat = Path(row["audio"]).stat()
         row.update(size=stat.st_size, mtime_ns=stat.st_mtime_ns)
-    info = {"manifest_sha": manifest_sha, "encoder": report["encoder"], "rows": rows,
-            "feature_policy": "Existing unit-normalized Audio-JEPA/MPNet mean-10s-hop5-v1 caches"}
+    info = {"manifest_sha": manifest_sha, "encoder": report["encoder"], "rows": rows, "test_only": test_only,
+            "feature_policy": "Existing unit-normalized frozen-encoder mean-10s-hop5-v1 caches"}
     save_npz(destination, **arrays)
     write_json(metadata, info)
     return arrays, info

@@ -69,7 +69,7 @@ def main():
     # Native references retain the exact same galleries as each corresponding comparison.
     for backend in ["clap", "finelap"]:
         arrays, _ = cached_baseline("artifacts/clotho-pilot/manifest.jsonl", f"artifacts/clotho-pilot/{backend}/report.json",
-                    f"data/clotho/embedding-cache/{backend}", root / f"{backend}-features.npz")
+                    f"data/clotho/embedding-cache/{backend}", root / f"{backend}-features.npz", test_only=True)
         mask = arrays["splits"] == "test"
         text_mask = np.isin(arrays["caption_ids"], arrays["ids"][mask])
         subsets = [("original", {k: v[text_mask if k in {"captions", "caption_ids"} else mask]

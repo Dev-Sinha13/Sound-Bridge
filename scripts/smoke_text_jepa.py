@@ -1,6 +1,6 @@
 """Verify an exported trained text JEPA's offline inference on an existing recording."""
 import argparse
-import os
+import shutil
 import tempfile
 from pathlib import Path
 
@@ -31,10 +31,12 @@ def main():
     audio = encoder.encode_audio([read_audio(Path(row["audio"]), encoder.sample_rate, 0, 10)])
     assert audio.shape == (1, actual.shape[1]) and actual.shape[0] == len(texts)
     assert np.isfinite(audio).all() and np.isfinite(actual).all()
-    with tempfile.TemporaryDirectory(dir="artifacts/validation") as temporary:
+    validation = Path("artifacts/validation")
+    validation.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=validation) as temporary:
         collection = Path(temporary) / "collection"
         collection.mkdir()
-        os.link(row["audio"], collection / Path(row["audio"]).name)
+        shutil.copyfile(row["audio"], collection / Path(row["audio"]).name)
         database = Path(temporary) / "smoke.sqlite"
         indexed = build_index(collection, database, encoder, seconds=10, hop=10,
                               cache_dir=Path("artifacts/validation/text-jepa-smoke-cache"))
