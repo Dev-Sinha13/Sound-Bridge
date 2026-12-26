@@ -66,14 +66,34 @@ def test_training_resume_matches_uninterrupted_and_excludes_test(tmp_path, monke
     arrays = {"audio": rng.normal(size=(8, 6)).astype(np.float32), "ids": np.array([str(i) for i in range(8)]),
               "splits": splits}
     config = TextJepaConfig(width=16, layers=1, projector_width=16, projection=8, slices=8,
-                            batch_size=2, epochs=2, threads=2, validation_every=1)
+                            batch_size=2, epochs=2, threads=2, validation_every=1,
+                            checkpoint_representations=["-1_cls", "-1_mean"], keep_epoch_checkpoints=True)
     info = {"rows": rows, "manifest_sha": "fixture"}
     full = train_text_jepa(arrays, info, tmp_path / "full", config, progress=lambda s: None)
     train_text_jepa(arrays, info, tmp_path / "resume", config, max_steps=2, progress=lambda s: None)
     resumed = train_text_jepa(arrays, info, tmp_path / "resume", config, resume=True, progress=lambda s: None)
     assert full["steps"] == resumed["steps"] == 4
     assert full["best_validation_recall1"] == resumed["best_validation_recall1"]
+    from sonic_bridge.util import read_json
+    choices = read_json(tmp_path / "full/best-representations.json")
+    assert set(choices) == {"-1_cls", "-1_mean"}
+    assert (tmp_path / "full/epoch-002.safetensors").exists()
+    assert choices == read_json(tmp_path / "resume/best-representations.json")
     left = torch.load(tmp_path / "full/resume.pt", weights_only=True)
     right = torch.load(tmp_path / "resume/resume.pt", weights_only=True)
     for key in left["model"]:
         torch.testing.assert_close(left["model"][key], right["model"][key], rtol=0, atol=0)
+
+
+def test_single_pass_representations_match_individual_extraction():
+    from sonic_bridge.text_jepa import TextJepa, embed_captions, embed_representations
+    tokenizer = SimpleNamespace(cls_token_id=1, sep_token_id=2, pad_token_id=0)
+    config = TextJepaConfig(width=16, layers=1, heads=4, projector_width=16, projection=8)
+    model = TextJepa(config, 32, 0).eval()
+    groups = [[[4, 5, 6], [7, 8]], [[10, 11], [12, 13, 14]]]
+    names = ["-1_cls", "-1_mean", "0_mean", "projector"]
+    features = embed_representations(model, groups, tokenizer, names)
+    for name in names:
+        layer, pooling = (-1, "projector") if name == "projector" else name.split("_")
+        direct = embed_captions(model, groups, tokenizer, int(layer), pooling)
+        np.testing.assert_allclose(features[name], direct, atol=1e-6, rtol=1e-5)

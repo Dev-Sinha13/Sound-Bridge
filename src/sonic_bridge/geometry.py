@@ -20,7 +20,7 @@ def spectrum(features):
             "participation_ratio": float(1 / np.sum(probabilities ** 2)) if energy.sum() else 0.,
             "norm_mean": float(np.linalg.norm(x, axis=1).mean()),
             "mean_coordinate_std": float(x.std(0).mean()),
-            "numerical_rank": int(np.linalg.matrix_rank(centered)),
+            "numerical_rank": int(np.count_nonzero(singular > singular.max(initial=0) * max(centered.shape) * np.finfo(centered.dtype).eps)),
             "variance_90_dimensions": int(np.searchsorted(np.cumsum(probabilities), .9) + 1)
             if energy.sum() else 0, "singular_values": singular.tolist()}
 

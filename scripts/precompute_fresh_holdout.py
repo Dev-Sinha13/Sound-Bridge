@@ -14,9 +14,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--backend", choices=["jepa", "clap", "finelap"], default="jepa")
     parser.add_argument("--threads", type=int, default=4)
+    parser.add_argument("--root", type=Path, default=Path("artifacts/text-jepa"))
+    parser.add_argument("--manifest", default="fresh-manifest.jsonl")
+    parser.add_argument("--prefix", default="fresh")
     args = parser.parse_args()
-    root = Path("artifacts/text-jepa")
-    rows = load_manifest(root / "fresh-manifest.jsonl")
+    root = args.root
+    rows = load_manifest(root / args.manifest)
     test = [r for r in rows if r["split"] == "test"]
     config = Path("configs/jepa.json") if args.backend == "jepa" else (
         Path("configs/finelap.json") if args.backend == "finelap" else None)
@@ -26,10 +29,10 @@ def main():
                               progress=lambda s: print(s, flush=True))
     arrays = {"audio": a, "targets": y, "captions": text, "caption_ids": tids,
               "ids": np.array([r["id"] for r in test]), "splits": np.array(["test"] * len(test))}
-    save_npz(root / f"fresh-{args.backend}.npz", **arrays)
-    write_json(root / f"fresh-{args.backend}.json", {"manifest_sha": file_digest(root / "fresh-manifest.jsonl"),
+    save_npz(root / f"{args.prefix}-{args.backend}.npz", **arrays)
+    write_json(root / f"{args.prefix}-{args.backend}.json", {"manifest_sha": file_digest(root / args.manifest),
                "encoder": encoder.identity, "scope": "Features only; no retrieval score computed"})
-    if args.backend == "jepa":
+    if args.backend == "jepa" and args.prefix == "fresh":
         base, _ = cached_baseline("artifacts/clotho-pilot/manifest.jsonl", "artifacts/clotho-pilot/jepa/report.json",
                                   "data/clotho/embedding-cache/jepa", root / "baseline-features.npz")
         keep = base["splits"] != "test"

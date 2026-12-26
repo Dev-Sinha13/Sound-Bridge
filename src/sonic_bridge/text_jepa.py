@@ -8,7 +8,7 @@ from __future__ import annotations
 import math
 import os
 import time
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
 import numpy as np
@@ -18,10 +18,8 @@ from torch import nn
 from torch.nn import functional as F
 from transformers import AutoTokenizer, BertConfig, BertModel
 
-from .alignment import Alignment
-from .experiments import retrieval
-from .geometry import spectrum
 from .util import file_digest, normalize, peak_memory_bytes, read_json, write_json
+from .validation import ValidationProbe
 
 TOKENIZER_CACHE = Path(os.environ.get("HF_HOME", str(Path(__file__).resolve().parents[2] / ".cache/huggingface"))) / "hub"
 
@@ -47,6 +45,8 @@ class TextJepaConfig:
     seed: int = 7
     threads: int = 4
     validation_every: int = 10
+    checkpoint_representations: list[str] = field(default_factory=lambda: ["-1_cls"])
+    keep_epoch_checkpoints: bool = False
 
 
 class TextJepa(nn.Module):
@@ -157,6 +157,32 @@ def embed_captions(model, groups, tokenizer, layer=-1, pooling="cls", batch_size
     return np.concatenate(result)
 
 
+@torch.inference_mode()
+def embed_representations(model, groups, tokenizer, representations, batch_size=128):
+    """Read all monitored layers/poolings in one encoder pass per caption batch."""
+    model.eval()
+    captions = [c for g in groups for c in g]
+    output = {name: [] for name in representations}
+    device = next(model.parameters()).device
+    for start in range(0, len(captions), batch_size):
+        sequences = [[tokenizer.cls_token_id, *ids[:model.config.max_length - 2], tokenizer.sep_token_id]
+                     for ids in captions[start:start + batch_size]]
+        tokens = torch.full((len(sequences), max(map(len, sequences))), tokenizer.pad_token_id, dtype=torch.long, device=device)
+        for i, ids in enumerate(sequences):
+            tokens[i, :len(ids)] = torch.tensor(ids, device=device)
+        mask = tokens.ne(tokenizer.pad_token_id)
+        hidden = model.backbone(input_ids=tokens, attention_mask=mask, output_hidden_states=True).hidden_states
+        for name in representations:
+            if name == "projector":
+                features = model.projector(hidden[-1][:, 0])
+            else:
+                layer, pooling = name.split("_")
+                h = hidden[int(layer)]
+                features = h[:, 0] if pooling == "cls" else (h * mask.unsqueeze(-1)).sum(1) / mask.sum(1, keepdim=True).clamp(min=1)
+            output[name].append(features.cpu().numpy())
+    return {name: np.concatenate(values) for name, values in output.items()}
+
+
 def targets_from_captions(text, groups):
     targets, offset = [], 0
     for group in groups:
@@ -198,11 +224,14 @@ def train_text_jepa(arrays, info, output, config, good=True, resume=False, progr
     model = TextJepa(config, len(tokenizer), tokenizer.pad_token_id)
     optimizer = torch.optim.AdamW(model.parameters(), lr=config.learning_rate, weight_decay=.05)
     generator = torch.Generator().manual_seed(config.seed)
+    probe = ValidationProbe(arrays["audio"][train_mask], arrays["audio"][val_mask], [len(g) for g in groups],
+                            arrays["ids"][val_mask], np.repeat([r["id"] for r in val_rows], [len(g) for g in val_groups]))
     signature = {"config": asdict(config), "good_views": good, "manifest_sha": info["manifest_sha"]}
     if resume and read_json(output / "config.json") != signature:
         raise ValueError("Resume configuration or data differs")
     write_json(output / "config.json", signature)
     best, history, start_epoch, steps = -1., [], 0, 0
+    best_by_representation = {}
     if resume:
         checkpoint = torch.load(output / "resume.pt", map_location="cpu", weights_only=True)
         model.load_state_dict(checkpoint["model"])
@@ -210,6 +239,7 @@ def train_text_jepa(arrays, info, output, config, good=True, resume=False, progr
         generator.set_state(checkpoint["view_rng"])
         torch.set_rng_state(checkpoint["torch_rng"])
         best, history, start_epoch, steps = checkpoint["best"], checkpoint["history"], checkpoint["epoch"], checkpoint["steps"]
+        best_by_representation = checkpoint.get("best_by_representation", {})
     else:
         save_model(output / "initial.safetensors", model)
     started = time.perf_counter()
@@ -248,29 +278,39 @@ def train_text_jepa(arrays, info, output, config, good=True, resume=False, progr
                   "invariance": float(sums[1] / batches), "sigreg": float(sums[2] / batches),
                   "seconds": time.perf_counter() - epoch_started, "lr": rate}
         if (epoch + 1) % config.validation_every == 0 or epoch == 0 or epoch + 1 == config.epochs:
-            train_text = embed_captions(model, groups, tokenizer)
-            val_text = embed_captions(model, val_groups, tokenizer)
-            target = targets_from_captions(train_text, groups)
-            bridge = Alignment.fit(arrays["audio"][train_mask], target, "ridge", 1.)
-            tids = np.repeat([r["id"] for r in val_rows], [len(r["captions"]) for r in val_rows])
-            metrics = retrieval(bridge.transform(arrays["audio"][val_mask]), bridge.text_transform(val_text),
-                                arrays["ids"][val_mask], tids)
-            value = metrics["text_to_audio"]["recall@1"]
-            raw = spectrum(val_text)
-            record.update(validation_recall1=value, effective_rank=raw["effective_rank"],
-                          coordinate_std=raw["mean_coordinate_std"], embedding_norm=raw["norm_mean"])
-            if value > best:
-                best = value
-                save_model(output / "best.safetensors", model)
-                write_json(output / "best.json", {"epoch": epoch + 1, "validation": metrics,
-                           "checkpoint_selection": "Validation T2A R@1 through train-fitted ridge alpha=1"})
+            names = config.checkpoint_representations
+            train_reps = embed_representations(model, groups, tokenizer, names)
+            val_reps = embed_representations(model, val_groups, tokenizer, names)
+            record["representations"] = {}
+            for name in names:
+                measured, _ = probe.score(train_reps[name], val_reps[name])
+                record["representations"][name] = measured
+                value = measured["validation"]["text_to_audio"]["recall@1"]
+                candidate = {"epoch": epoch + 1, "representation": name, **measured,
+                             "checkpoint": f"best-{name}.safetensors"}
+                if value > best_by_representation.get(name, {}).get("validation", {}).get("text_to_audio", {}).get("recall@1", -1.):
+                    best_by_representation[name] = candidate
+                    save_model(output / candidate["checkpoint"], model)
+                if value > best:
+                    best = value
+                    save_model(output / "best.safetensors", model)
+                    write_json(output / "best.json", {**candidate,
+                               "checkpoint_selection": "Joint validation checkpoint/representation selection; fixed train-fitted ridge alpha=1"})
+            primary = record["representations"][names[0]]
+            raw = primary["raw_geometry"]
+            record.update(validation_recall1=primary["validation"]["text_to_audio"]["recall@1"],
+                          effective_rank=raw["effective_rank"], coordinate_std=raw["mean_coordinate_std"], embedding_norm=raw["norm_mean"])
+            write_json(output / "best-representations.json", best_by_representation)
+            if config.keep_epoch_checkpoints:
+                save_model(output / f"epoch-{epoch + 1:03d}.safetensors", model)
         history.append(record)
         progress(f"{'good' if good else 'bad'} seed={config.seed} epoch={epoch + 1}/{config.epochs} "
                  f"loss={record['loss']:.4f} inv={record['invariance']:.4f} sig={record['sigreg']:.4f} "
                  f"seconds={record['seconds']:.2f} val={record.get('validation_recall1', '-')}")
         atomic_torch_save(output / "resume.pt", {"model": model.state_dict(), "optimizer": optimizer.state_dict(),
                           "epoch": epoch + 1, "steps": steps, "best": best, "history": history,
-                          "view_rng": generator.get_state(), "torch_rng": torch.get_rng_state()})
+                          "view_rng": generator.get_state(), "torch_rng": torch.get_rng_state(),
+                          "best_by_representation": best_by_representation})
         write_json(output / "history.json", history)
         if max_steps and steps >= max_steps:
             break

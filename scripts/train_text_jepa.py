@@ -24,6 +24,7 @@ def main():
     parser.add_argument("--validation-every", type=int, default=10)
     parser.add_argument("--max-steps", type=int, help="Smoke/profile only; use a separate output directory")
     parser.add_argument("--resume", action="store_true")
+    parser.add_argument("--joint-checkpoints", action="store_true", help="Monitor all layers, CLS/mean, and projector separately")
     args = parser.parse_args()
     print("Loading local PyTorch/Transformers training runtime", flush=True)
     from sonic_bridge.text_jepa import TextJepaConfig, train_text_jepa
@@ -36,6 +37,10 @@ def main():
     config = TextJepaConfig(epochs=args.epochs, seed=args.seed, threads=args.threads, batch_size=args.batch_size,
                             width=args.width, layers=args.layers, local_views=args.local_views,
                             slices=args.slices, validation_every=args.validation_every)
+    if args.joint_checkpoints:
+        config.checkpoint_representations = ["-1_cls", "-1_mean", *[f"{layer}_{pool}" for layer in range(args.layers)
+                                             for pool in ["cls", "mean"] if layer or pool != "cls"], "projector"]
+        config.keep_epoch_checkpoints = True
     result = train_text_jepa(arrays, info, args.output, config, good=args.views == "good", resume=args.resume,
                              max_steps=args.max_steps, progress=lambda s: print(s, flush=True))
     print(result, flush=True)
