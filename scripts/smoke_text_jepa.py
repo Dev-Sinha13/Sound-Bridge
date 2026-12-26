@@ -1,11 +1,14 @@
 """Verify an exported trained text JEPA's offline inference on an existing recording."""
 import argparse
+import os
+import tempfile
 from pathlib import Path
 
 import numpy as np
 
 from sonic_bridge.audio import read_audio
 from sonic_bridge.encoders import make_encoder
+from sonic_bridge.index import build_index, search
 from sonic_bridge.research_data import caption_rows
 from sonic_bridge.text_jepa import embed_captions, tokenize_groups
 from sonic_bridge.util import normalize, write_json
@@ -28,9 +31,20 @@ def main():
     audio = encoder.encode_audio([read_audio(Path(row["audio"]), encoder.sample_rate, 0, 10)])
     assert audio.shape == (1, actual.shape[1]) and actual.shape[0] == len(texts)
     assert np.isfinite(audio).all() and np.isfinite(actual).all()
+    with tempfile.TemporaryDirectory(dir="artifacts/validation") as temporary:
+        collection = Path(temporary) / "collection"
+        collection.mkdir()
+        os.link(row["audio"], collection / Path(row["audio"]).name)
+        database = Path(temporary) / "smoke.sqlite"
+        indexed = build_index(collection, database, encoder, seconds=10, hop=10,
+                              cache_dir=Path("artifacts/validation/text-jepa-smoke-cache"))
+        matches = search(database, encoder, texts[0], limit=1)
+        assert indexed["files"] == 1 and indexed["segments"] > 0 and matches
+        assert np.isfinite(matches[0]["score"]) and matches[0]["end"] > matches[0]["start"]
     result = {"encoder": encoder.identity, "audio_shape": list(audio.shape), "text_shape": list(actual.shape),
-              "offline": True, "text_feature_parity": True,
-              "scope": "Actual exported model forward passes and feature parity; not a retrieval quality estimate"}
+              "offline": True, "text_feature_parity": True, "index_and_search": True,
+              "scope": "Actual exported model forward passes, feature parity and one-recording index/search. "
+                       "Integration only; not a retrieval quality estimate"}
     write_json(Path("artifacts/validation/text-jepa-smoke.json"), result)
     print(result, flush=True)
 

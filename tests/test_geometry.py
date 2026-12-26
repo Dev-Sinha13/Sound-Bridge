@@ -1,7 +1,7 @@
 import numpy as np
 
 from sonic_bridge.alignment import Alignment
-from sonic_bridge.geometry import diagnostics, linear_cka, neighborhood_agreement
+from sonic_bridge.geometry import diagnostics, linear_cka, neighborhood_agreement, spectrum
 from sonic_bridge.util import normalize
 
 
@@ -15,6 +15,13 @@ def test_geometry_rotation_and_shuffled_control():
     report = diagnostics(x, y)
     assert report["mutual_knn"] > report["shuffled_knn"] + .5
     assert report["audio"]["effective_rank"] <= 6.01
+
+
+def test_collapsed_representation_has_zero_effective_dimension():
+    report = spectrum(np.ones((20, 8)))
+    assert report["effective_rank"] == report["participation_ratio"] == 0
+    assert report["numerical_rank"] == report["variance_90_dimensions"] == 0
+    assert report["mean_coordinate_std"] == 0
 
 
 def test_pca_rotation_recovers_shared_low_rank_space_and_roundtrips(tmp_path):

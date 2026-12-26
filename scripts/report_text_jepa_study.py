@@ -21,12 +21,15 @@ def main():
         for seed in [7, 23, 42]:
             report = read_json(root / f"eval-{view}-seed{seed}/report.json")
             training = read_json(root / f"{'good' if view == 'initial' else view}-seed{seed}/training.json")
+            history = read_json(root / f"{'good' if view == 'initial' else view}-seed{seed}/history.json")
             public["runs"].append({"view": view, "seed": seed, "config": training["config"],
                 "selected_representation": report["selected_representation"], "alignment": report["selected"],
                 "original_test": report["test"], "fresh_test": report["fresh_test"], "controls": report["controls"],
                 "fresh_controls": report.get("fresh_controls"),
                 "raw_validation_geometry": report["raw_caption_geometry_validation"],
-                "weights_sha256": report["weights_sha256"], "training_seconds": training["seconds_this_invocation"],
+                "weights_sha256": report["weights_sha256"],
+                "recorded_epoch_wall_seconds": sum(r["seconds"] for r in history),
+                "last_training_invocation_seconds": training["seconds_this_invocation"],
                 "peak_memory_bytes": training["peak_memory_bytes"]})
     public["baseline_geometry"] = read_json(root / "baseline-geometry/report.json")
     write_json(destination / "text-jepa-results.json", public)
@@ -62,11 +65,12 @@ def main():
         lines.append(f"| {label} | {cells[0]} | {cells[1]} |")
     trained = [r for r in records if r["name"] in {"good", "bad"}]
     lines += ["", "## Compute and interpretation", "",
-              (f"Six CPU runs completed 60 epochs / 480 updates each. Their combined training process time was "
-              f"{sum(r['training']['seconds_this_invocation'] for r in trained) / 60:.1f} minutes "
-              f"(runs overlapped); maximum reported peak memory per run was "
+              (f"Six CPU runs completed 60 epochs / 480 updates each. Maximum reported peak memory per run was "
               f"{max(r['training']['peak_memory_bytes'] for r in trained) / 2**30:.2f} GiB. "
               "All work used the existing Windows/Python environment, CPU Torch and cached models. "
+              "The uninterrupted first good/control pair each took about 16.5 minutes while other work ran. "
+              "Later jobs resumed after a host interruption; their epoch wall times include a long suspension, "
+              "and the last-invocation durations exclude earlier work, so neither is a clean total training benchmark. "
               "This does not reproduce the paper's 33M-parameter / 200-epoch training setup."), "",
               ("The trained text backbone starts from random weights, reuses the tokenizer vocabulary, and sees only the 5,000 training captions. "
               "Audio-JEPA stays frozen. Different captions of a recording approximate positive views; they do not establish matched audio/text "

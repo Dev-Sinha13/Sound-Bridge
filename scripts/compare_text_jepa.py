@@ -1,5 +1,6 @@
 """Aggregate the fixed three-seed study without selecting any model using test scores."""
 import argparse
+import itertools
 from pathlib import Path
 
 import numpy as np
@@ -9,7 +10,7 @@ from sonic_bridge.bundles import export_alignment
 from sonic_bridge.experiments import retrieval
 from sonic_bridge.research_data import cached_baseline
 from sonic_bridge.study import paired_difference, recording_success
-from sonic_bridge.util import file_digest, read_json, write_json
+from sonic_bridge.util import file_digest, normalize, read_json, write_json
 
 
 def main():
@@ -38,11 +39,30 @@ def main():
             folder = root / f"eval-{view}-seed{seed}"
             report = read_json(folder / "report.json")
             bridge = Alignment.load(folder / "selected.npz")
+            if report["fresh_manifest_sha"] != file_digest(root / "fresh-manifest.jsonl"):
+                raise ValueError("Evaluation used a different fresh manifest")
             for gallery, arrays in [("original", old), ("fresh", fresh)]:
                 with np.load(folder / ("selected-text.npz" if gallery == "original" else "fresh-text.npz")) as textfile:
                     text = textfile["test" if gallery == "original" else "text"]
                 scores[gallery][f"{view}-{seed}"] = recording_success(bridge.transform(arrays["audio"]),
                     bridge.text_transform(text), arrays["ids"], arrays["caption_ids"])
+            # Earlier completed reports may predate the optional fresh-control addition.
+            # Reuse stored features and fixed controls; no fitting or selection on test data.
+            if "fresh_controls" not in report:
+                with np.load(folder / "selected-text.npz") as saved:
+                    train_text = saved["train"]
+                groups = [r for r in read_json(root / "baseline-features.json")["rows"] if r["split"] == "train"]
+                lengths = [len(r["captions"]) for r in groups]
+                ends = np.cumsum([0, *lengths])
+                targets = np.stack([normalize(normalize(train_text[a:b]).mean(0)) for a, b in itertools.pairwise(ends)])
+                train_audio = base["audio"][base["splits"] == "train"]
+                rng = np.random.default_rng(7)
+                shuffled = Alignment.fit(train_audio, targets[rng.permutation(len(targets))], "ridge", 1.)
+                u, _, vt = np.linalg.svd(rng.normal(size=(train_audio.shape[1], targets.shape[1])), full_matrices=False)
+                random = Alignment("random", (u @ vt).astype(np.float32), normalize(train_audio).mean(0), targets.mean(0))
+                report["fresh_controls"] = {name: retrieval(control.transform(fresh["audio"]), control.text_transform(text),
+                    fresh["ids"], fresh["caption_ids"]) for name, control in [("shuffled_pairs", shuffled), ("random_map", random)]}
+                write_json(folder / "report.json", report)
             records.append({"name": view, "seed": seed, "selected": report["selected_representation"],
                             "map": report["selected"], "metrics": report["test"], "fresh_metrics": report["fresh_test"],
                             "training": read_json(root / f"{'good' if view == 'initial' else view}-seed{seed}/training.json")})

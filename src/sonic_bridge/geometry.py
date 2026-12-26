@@ -15,9 +15,9 @@ def spectrum(features):
     energy = singular ** 2
     probabilities = energy / max(float(energy.sum()), 1e-30)
     positive = probabilities[probabilities > 0]
-    effective_rank = float(np.exp(-np.sum(positive * np.log(positive))))
+    effective_rank = float(np.exp(-np.sum(positive * np.log(positive)))) if energy.sum() else 0.
     return {"rows": len(x), "dimensions": x.shape[1], "effective_rank": effective_rank,
-            "participation_ratio": float(1 / max(np.sum(probabilities ** 2), 1e-30)),
+            "participation_ratio": float(1 / np.sum(probabilities ** 2)) if energy.sum() else 0.,
             "norm_mean": float(np.linalg.norm(x, axis=1).mean()),
             "mean_coordinate_std": float(x.std(0).mean()),
             "numerical_rank": int(np.linalg.matrix_rank(centered)),
