@@ -17,6 +17,11 @@ def main():
     public = {"scope": study["scope"], "comparisons": study["comparisons"], "runs": [],
               "manifest_sha256": read_json(root / "baseline-features.json")["manifest_sha"],
               "fresh_manifest_sha256": read_json(root / "fresh-manifest.provenance.json")["manifest_sha256"]}
+    public["references"] = [{k: r[k] for k in ["name", "gallery", "metrics"]}
+                            for r in records if r["name"] not in {"good", "bad", "initial"}]
+    selected_good = read_json(Path(study["selected_good_run"]) / "report.json")
+    public["selected_good"] = {k: selected_good[k] for k in ["selected_representation", "selected", "test", "fresh_test"]}
+    public["selected_good"]["seed"] = selected_good["results"][0]["seed"]
     for view in ["good", "bad", "initial"]:
         for seed in [7, 23, 42]:
             report = read_json(root / f"eval-{view}-seed{seed}/report.json")
@@ -87,6 +92,12 @@ def main():
               ("This result does not falsify the papers' broader hypothesis. It does not separate limited caption data, model size, "
               "training duration, checkpoint-selection policy, and mismatched audio/text positive views as possible causes. "
               "A larger matched-view pretraining study would be a new experiment, with a new untouched evaluation protocol."), "",
+              (f"The exportable good-view model was selected on validation from seed {public['selected_good']['seed']}, "
+              f"layer {selected_good['selected_representation']['layer']}, {selected_good['selected_representation']['pooling']} pooling, "
+              f"with {selected_good['selected']['method']} parameter {selected_good['selected']['parameter']}. "
+              f"Its original/fresh R@1 values are {100 * selected_good['test']['text_to_audio']['recall@1']:.1f}% / "
+              f"{100 * selected_good['fresh_test']['text_to_audio']['recall@1']:.1f}%. "
+              "This individual validation-selected run differs from the three-seed means above."), "",
               ("The selected good-view model can be exported for search, but model export is independent of whether it beats the baselines. "
               "No app default is changed based on a research label. Pretraining overlap remains unknown and the fresh gallery is from Clotho, "
               "so it is an internal generalization check, not a new-domain benchmark."), "",

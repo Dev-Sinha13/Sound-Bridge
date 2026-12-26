@@ -23,6 +23,7 @@ First complete the existing Clotho pilot and retain its manifest, reports and ve
 .\.venv\Scripts\python.exe scripts/run_text_jepa_study.py --workers 2
 .\.venv\Scripts\python.exe scripts/evaluate_text_jepa_study.py
 .\.venv\Scripts\python.exe scripts/compare_text_jepa.py
+.\.venv\Scripts\python.exe scripts/report_text_jepa_study.py
 .\.venv\Scripts\python.exe scripts/smoke_text_jepa.py
 ```
 

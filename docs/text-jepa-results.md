@@ -11,7 +11,7 @@ All retrieval scores below are text-to-audio Recall@1, with 200 candidate record
 | Audio-JEPA + random text initialization | 2.10% (1.7–2.4%) | 2.27% (1.6–2.7%) |
 | Audio-JEPA + MPNet | 7.9% | 9.1% |
 | CLAP native | 35.0% | 36.8% |
-| FineLAP native | 40.0% | Not evaluated |
+| FineLAP native | 40.0% | 40.0% |
 
 **The compact good-view model did not improve retrieval over MPNet.** Good versus same-caption intervals include zero on both galleries. The small original-gallery advantage over random initialization does not repeat on the fresh gallery. These results do not establish a practical benefit from good-view training under this model/data/compute budget.
 
@@ -32,6 +32,8 @@ Six CPU runs completed 60 epochs / 480 updates each. Maximum reported peak memor
 The trained text backbone starts from random weights, reuses the tokenizer vocabulary, and sees only the 5,000 training captions. Audio-JEPA stays frozen. Different captions of a recording approximate positive views; they do not establish matched audio/text positive kernels or identical latent states. Lower prediction loss alone does not establish better semantic retrieval. The random-initialization control is important because mean-pooled random token embeddings can preserve lexical overlap.
 
 This result does not falsify the papers' broader hypothesis. It does not separate limited caption data, model size, training duration, checkpoint-selection policy, and mismatched audio/text positive views as possible causes. A larger matched-view pretraining study would be a new experiment, with a new untouched evaluation protocol.
+
+The exportable good-view model was selected on validation from seed 23, layer 2, mean pooling, with ridge parameter 1.0. Its original/fresh R@1 values are 2.8% / 2.7%. This individual validation-selected run differs from the three-seed means above.
 
 The selected good-view model can be exported for search, but model export is independent of whether it beats the baselines. No app default is changed based on a research label. Pretraining overlap remains unknown and the fresh gallery is from Clotho, so it is an internal generalization check, not a new-domain benchmark.
 
