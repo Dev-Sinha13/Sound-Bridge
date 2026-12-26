@@ -30,3 +30,9 @@ The subsequent workspace redesign was verified in the live in-app browser at 144
 The seven HTTP regression tests pass, along with JavaScript syntax checking, Ruff and `git diff --check`. Preview screenshots remain local in `artifacts/validation/ui-redesign-desktop.jpg` and `ui-redesign-mobile.jpg`. This browser verification supersedes the earlier visual-verification limitation for the updated controls.
 
 These checks establish runtime integration and numerical behavior. Completed real-data measurements are documented in [results.md](results.md). They do not establish total training-data efficiency relative to CLAP, anonymity, edge-device performance, or the theorem's assumptions. See the README for dataset manifests and reproducible experiment commands.
+
+## CPU text JEPA study
+
+The expanded local suite passes 43 tests, including per-view SIGReg gradients, distinct-caption positives, deterministic epoch-boundary resume, exclusion of test captions from training, zero-dimensional collapse diagnostics, paired recording statistics, native test-only cache reuse, and trained-weight bundle integrity. Ruff and dependency checks pass, and a wheel builds with the new modules. The five-job hosted matrix (including dedicated CPU training checks) passed at `71baec6` in [run 51882911706](https://github.com/Dev-Sinha13/Sound-Bridge/actions/runs/51882911706).
+
+All six matched CPU training runs completed 60 epochs / 480 updates. The exported validation-selected good-view model loaded offline, verified its weight/config/map hashes, reproduced evaluation text features, and completed real Audio-JEPA/text forward passes plus a one-recording index/search check. Its embeddings were finite `(1, 96)` audio and `(5, 96)` text. This establishes functional integration, not search quality; see the [measured results and limitations](text-jepa-results.md). Weights and feature caches remain local and excluded from Git.

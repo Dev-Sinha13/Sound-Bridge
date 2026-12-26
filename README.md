@@ -12,6 +12,7 @@ Research-backed retrieval and bridge additions are explained in [improvements.md
 
 - CLAP baseline with real local inference, overlapping windows, timestamped playback, incremental content-hash indexing, and temporal duplicate suppression.
 - Frozen Audio-JEPA + MPNet research backend, with ridge regression and equal-dimension orthogonal Procrustes. MPNet is a sentence embedding model, **not a text JEPA**. This first implementation tests practical frozen-encoder alignment, not the full LeCun theorem.
+- A [completed CPU text JEPA study](docs/text-jepa-results.md): three matched good-view/control seeds, random-initialization controls, layer/pooling selection, geometry checks and a fresh internal holdout. The compact model did not beat the pretrained baselines.
 - Optional pinned FineLAP native retrieval; CCA, nonlinear random-feature, and all-caption contrastive bridge comparisons. These candidates are evaluated before changing defaults.
 - Calibration curves across source-group budgets and random seeds; all captions remain with their recording; ridge regularization selected on validation data; bidirectional Recall@1/5/10 and median rank on held-out test data.
 - Local browser interface: collections, search, audio playback, background jobs, and experiment tables.

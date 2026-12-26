@@ -60,7 +60,7 @@ Seeds change the selected calibration subsets. At 1,000, every run uses the comp
 
 CLAP remains substantially stronger than the frozen-encoder bridge and remains the application's default. A small linear bridge recovers useful cross-modal signal from these frozen unimodal encoders, but its measured retrieval quality is substantially lower than CLAP's in this pilot. No superiority or total-training-data efficiency gain is established. Test scores never selected the bridge.
 
-This experiment uses an existing masked Audio-JEPA and an MPNet sentence encoder. Testing the paper's stronger good-view JEPA training recipe requires different encoder training; these results characterize this implemented frozen-encoder combination.
+This experiment uses an existing masked Audio-JEPA and an MPNet sentence encoder; these results characterize that frozen-encoder combination. A subsequent [CPU-sized good-view text JEPA study](text-jepa-results.md) trains a separate text backbone and reports matched controls. It does not reproduce full matched-view audio/text pretraining at the paper's scale.
 
 Upstream encoder pretraining overlap is not excluded. Calibration counts exclude pretraining data. Neither dataset establishes device efficiency, clinical suitability, anonymity, or robustness on a user's own collection. Reported runtime includes resumed embedding caches and should not be compared as a full training or inference cost measurement.
 

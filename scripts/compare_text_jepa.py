@@ -38,6 +38,9 @@ def main():
         for seed in [7, 23, 42]:
             folder = root / f"eval-{view}-seed{seed}"
             report = read_json(folder / "report.json")
+            report["view_type"] = view
+            if view == "initial":
+                report["selection"] = "Random initial checkpoint fixed before training; layer, pooling and train-fitted map chosen on validation"
             bridge = Alignment.load(folder / "selected.npz")
             if report["fresh_manifest_sha"] != file_digest(root / "fresh-manifest.jsonl"):
                 raise ValueError("Evaluation used a different fresh manifest")
@@ -62,12 +65,13 @@ def main():
                 random = Alignment("random", (u @ vt).astype(np.float32), normalize(train_audio).mean(0), targets.mean(0))
                 report["fresh_controls"] = {name: retrieval(control.transform(fresh["audio"]), control.text_transform(text),
                     fresh["ids"], fresh["caption_ids"]) for name, control in [("shuffled_pairs", shuffled), ("random_map", random)]}
-                write_json(folder / "report.json", report)
+            write_json(folder / "report.json", report)
             records.append({"name": view, "seed": seed, "selected": report["selected_representation"],
                             "map": report["selected"], "metrics": report["test"], "fresh_metrics": report["fresh_test"],
                             "training": read_json(root / f"{'good' if view == 'initial' else view}-seed{seed}/training.json")})
     # Native references retain the exact same galleries as each corresponding comparison.
     for backend in ["clap", "finelap"]:
+        native_report = read_json(Path(f"artifacts/clotho-pilot/{backend}/report.json"))
         arrays, _ = cached_baseline("artifacts/clotho-pilot/manifest.jsonl", f"artifacts/clotho-pilot/{backend}/report.json",
                     f"data/clotho/embedding-cache/{backend}", root / f"{backend}-features.npz", test_only=True)
         mask = arrays["splits"] == "test"
@@ -75,11 +79,18 @@ def main():
         subsets = [("original", {k: v[text_mask if k in {"captions", "caption_ids"} else mask]
                                   for k, v in arrays.items()})]
         if (root / f"fresh-{backend}.npz").exists():
+            provenance = read_json(root / f"fresh-{backend}.json")
+            if (provenance["encoder"] != native_report["encoder"]
+                    or provenance["manifest_sha"] != file_digest(root / "fresh-manifest.jsonl")):
+                raise ValueError("Fresh native reference has different provenance")
             subsets.append(("fresh", dict(np.load(root / f"fresh-{backend}.npz", allow_pickle=False))))
         for gallery, arrays in subsets:
             if not np.array_equal(arrays["ids"], (old if gallery == "original" else fresh)["ids"]):
                 raise ValueError("Native reference has a different gallery order or membership")
             scores[gallery][backend] = recording_success(arrays["audio"], arrays["captions"], arrays["ids"], arrays["caption_ids"])
+            expected = next(r for r in native_report["results"] if r["method"] == "native")["test"]["text_to_audio"]["recall@1"]
+            if gallery == "original" and not np.isclose(scores[gallery][backend].mean(), expected):
+                raise ValueError("Recomputed native scores disagree with the original report")
             records.append({"name": backend, "gallery": gallery, "metrics": retrieval(arrays["audio"], arrays["captions"],
                             arrays["ids"], arrays["caption_ids"], bootstrap=1000)})
     comparisons = {}

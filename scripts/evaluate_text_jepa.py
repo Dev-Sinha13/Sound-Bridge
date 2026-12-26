@@ -77,7 +77,7 @@ def main():
               "scope": "CPU-sized text-only LeJEPA adaptation with frozen Audio-JEPA; not a full paper reproduction"}
     # Raw per-caption spectra preserve radial information lost by cosine normalization.
     report["raw_caption_geometry_validation"] = spectrum(chosen["val_raw"])
-    # Fresh membership was frozen before training; reuse every validation-selected choice.
+    # Fresh membership was frozen before scoring; reuse every validation-selected choice.
     if args.fresh.is_file():
         provenance = read_json(args.fresh.with_suffix(".json"))
         if provenance["encoder"] != info["encoder"] or provenance["manifest_sha"] != file_digest(root / "fresh-manifest.jsonl"):

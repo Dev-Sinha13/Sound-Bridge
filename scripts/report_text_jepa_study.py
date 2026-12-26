@@ -23,20 +23,23 @@ def main():
             training = read_json(root / f"{'good' if view == 'initial' else view}-seed{seed}/training.json")
             history = read_json(root / f"{'good' if view == 'initial' else view}-seed{seed}/history.json")
             public["runs"].append({"view": view, "seed": seed, "config": training["config"],
+                "checkpoint": report["checkpoint"], "optimized_steps": 0 if view == "initial" else training["steps"],
+                "selected_epoch": 0 if view == "initial" else read_json(root / f"{view}-seed{seed}/best.json")["epoch"],
                 "selected_representation": report["selected_representation"], "alignment": report["selected"],
                 "original_test": report["test"], "fresh_test": report["fresh_test"], "controls": report["controls"],
                 "fresh_controls": report.get("fresh_controls"),
                 "raw_validation_geometry": report["raw_caption_geometry_validation"],
                 "weights_sha256": report["weights_sha256"],
-                "recorded_epoch_wall_seconds": sum(r["seconds"] for r in history),
-                "last_training_invocation_seconds": training["seconds_this_invocation"],
-                "peak_memory_bytes": training["peak_memory_bytes"]})
+                "recorded_epoch_wall_seconds": 0 if view == "initial" else sum(r["seconds"] for r in history),
+                "last_training_invocation_seconds": 0 if view == "initial" else training["seconds_this_invocation"],
+                "peak_training_memory_bytes": None if view == "initial" else training["peak_memory_bytes"]})
     public["baseline_geometry"] = read_json(root / "baseline-geometry/report.json")
     write_json(destination / "text-jepa-results.json", public)
     lines = ["# Text JEPA pilot results", "", study["scope"], "",
              ("All retrieval scores below are text-to-audio Recall@1, with 200 candidate recordings and five query captions per recording. "
              "For trained/random arms, the table gives the mean and range across seeds 7, 23 and 42. "
-             "Every checkpoint, representation and map is selected on validation. The original gallery was previously examined; "
+             "Trained checkpoints, representations and maps use validation selection; random initial checkpoints are fixed in advance. "
+             "The original gallery was previously examined; "
              "the additional gallery excludes all original pilot and example-library sources and was frozen before scoring."), "",
              "| Encoder / control | Original gallery | Fresh internal gallery |", "|---|---:|---:|"]
     for name, label in [("good", "Audio-JEPA + good-view text JEPA"), ("bad", "Audio-JEPA + same-caption text JEPA"),
@@ -51,6 +54,11 @@ def main():
             else:
                 cells.append(f"{100 * values[name]:.1f}%" if name in values else "Not evaluated")
         lines.append(f"| {label} | {cells[0]} | {cells[1]} |")
+    if all(study["comparisons"][gallery]["good_minus_mpnet"]["ci95"][1] < 0 for gallery in ["original", "fresh"]):
+        lines += ["", ("**The compact good-view model did not improve retrieval over MPNet.** "
+                  "Good versus same-caption intervals include zero on both galleries. "
+                  "The small original-gallery advantage over random initialization does not repeat on the fresh gallery. "
+                  "These results do not establish a practical benefit from good-view training under this model/data/compute budget.")]
     lines += ["", "## Paired comparisons", "",
               ("Differences are percentage points, averaged across the three matched seeds. Intervals resample recordings, "
               "keeping all captions together and the gallery fixed. They are conditional on these seeds and are descriptive; "
@@ -76,6 +84,9 @@ def main():
               "Audio-JEPA stays frozen. Different captions of a recording approximate positive views; they do not establish matched audio/text "
               "positive kernels or identical latent states. Lower prediction loss alone does not establish better semantic retrieval. "
               "The random-initialization control is important because mean-pooled random token embeddings can preserve lexical overlap."), "",
+              ("This result does not falsify the papers' broader hypothesis. It does not separate limited caption data, model size, "
+              "training duration, checkpoint-selection policy, and mismatched audio/text positive views as possible causes. "
+              "A larger matched-view pretraining study would be a new experiment, with a new untouched evaluation protocol."), "",
               ("The selected good-view model can be exported for search, but model export is independent of whether it beats the baselines. "
               "No app default is changed based on a research label. Pretraining overlap remains unknown and the fresh gallery is from Clotho, "
               "so it is an internal generalization check, not a new-domain benchmark."), "",
