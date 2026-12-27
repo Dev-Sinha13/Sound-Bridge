@@ -38,3 +38,18 @@ The 900-update budget and validation schedule match across adapter arms. Choose 
 On the identical reserved 200-recording / 1,000-caption gallery compare frozen Audio-JEPA + MPNet, the previously selected small text JEPAs, corrected-checkpoint text JEPAs, all declared adapters, native CLAP and native FineLAP. Keep pretrained/native and newly trained methods distinct. Report both retrieval directions, R@1/5/10, recording-clustered confidence intervals and paired differences with candidates fixed. Three-seed averages do not establish seed-independent uncertainty; intervals are descriptive and not adjusted for multiple comparisons.
 
 Export the validation-selected adapter with pinned base encoder identity and adapter/config/map hashes. Verify offline feature parity and actual indexing/search. Keep the app's default backend unchanged. Store data, weights and embeddings locally; commit code, protocol and small result summaries only.
+
+## Reproduce with the existing local data and caches
+
+From the repository root, reserve the gallery first, then start the independent training tasks. The adapter runner can start before corpus caching completes: its pilot arm uses existing vectors and its full-corpus arms wait for the verified cache. Keep numerical-library thread counts bounded; this study uses two threads for adapter/probe work and four for frozen encoder extraction / text training. Reduce concurrency if other applications leave little RAM available.
+
+```powershell
+.\.venv\Scripts\python.exe scripts/reserve_adapter_holdout.py
+.\.venv\Scripts\python.exe scripts/cache_mpnet_corpus.py
+.\.venv\Scripts\python.exe scripts/run_checkpoint_v2.py
+.\.venv\Scripts\python.exe scripts/train_mpnet_adapter_study.py
+.\.venv\Scripts\python.exe scripts/select_adapter_v2.py
+.\.venv\Scripts\python.exe scripts/run_reserved_v2.py
+```
+
+The selection process waits for complete training records, performs validation-only choices, and verifies the corrected runs reproduce the original weights at their previously selected epochs. It then seals all choices. The reserved runner waits for that seal, reuses completed row caches, permits at most two frozen-encoder jobs, and finally evaluates the locked models. Re-running completed evaluation verifies provenance rather than changing or reselecting a model. Resume files are local/self-generated; portable model weights use safetensors.
