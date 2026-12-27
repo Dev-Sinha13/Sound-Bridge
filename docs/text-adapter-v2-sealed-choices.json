@@ -1,0 +1,1089 @@
+{
+  "manifest_sha256": "004de305b05397eabe146d89438b4229db1f6c2a8b32c2b2f1cd23f7a8ca8a9d",
+  "protocol_sha256": "6be76a6e3338669948a6955ecdbd89b367920b0bd524efa83434a404c4a233b1",
+  "primary_adapter_arm": "full-good-p01",
+  "sealed_at_utc": "2026-12-27T03:30:30.743892+00:00",
+  "selection": "Every checkpoint, representation, map and primary adapter arm fixed on validation before reserved scoring",
+  "selection_lock_sha256": "d99b362e71687b14f2b149c87d5754b722d7490fc4c1741efc2b39ed36679e16",
+  "models": [
+    {
+      "name": "corrected-seed7",
+      "family": "corrected",
+      "seed": 7,
+      "representation": {
+        "layer": 0,
+        "pooling": "mean"
+      },
+      "encoder": {
+        "backend": "jepa",
+        "audio_model": "ltuncay/Audio-JEPA-base",
+        "audio_revision": "e5d4bcf5a3ce2ea48fb425869b5a1b68bf1a7017",
+        "text_model": "sound-bridge/text-jepa",
+        "text_revision": "bb2ab2282c6dc6da0a4b339d3cacf7768ebfede05acc3e87fc008a6a096b07f7",
+        "text_pooling": "mean",
+        "sample_rate": 16000,
+        "text_layer": 0,
+        "text_config_sha256": "ef7591b8816bb6c30dfc8ea166235f667b629e5d902ad2ae55a0792a98853b40"
+      },
+      "validation": {
+        "text_to_audio": {
+          "recall@1": 0.034,
+          "recall@5": 0.12,
+          "recall@10": 0.196,
+          "median_rank": 41.0,
+          "queries": 1000,
+          "candidates": 200
+        },
+        "audio_to_text": {
+          "recall@1": 0.06,
+          "recall@5": 0.16,
+          "recall@10": 0.22,
+          "median_rank": 42.0,
+          "queries": 200,
+          "candidates": 1000
+        }
+      },
+      "assets": [
+        {
+          "file": "best-0_mean.safetensors",
+          "sha256": "bb2ab2282c6dc6da0a4b339d3cacf7768ebfede05acc3e87fc008a6a096b07f7"
+        },
+        {
+          "file": "config.json",
+          "sha256": "ef7591b8816bb6c30dfc8ea166235f667b629e5d902ad2ae55a0792a98853b40"
+        },
+        {
+          "file": "selected.npz",
+          "sha256": "895798bce1a7e6b71270933b3246be60c5c44f7120f9c7b7d7cfdf178723190a"
+        },
+        {
+          "file": "selected.json",
+          "sha256": "3ebf55aca04758f74cafd5d0e65c72919ea4a8a2be209fd5866d6733e032d9d7"
+        }
+      ]
+    },
+    {
+      "name": "old-text-seed7",
+      "family": "old_text",
+      "seed": 7,
+      "representation": {
+        "layer": 0,
+        "pooling": "mean"
+      },
+      "encoder": {
+        "backend": "jepa",
+        "audio_model": "ltuncay/Audio-JEPA-base",
+        "audio_revision": "e5d4bcf5a3ce2ea48fb425869b5a1b68bf1a7017",
+        "text_model": "sound-bridge/text-jepa",
+        "text_revision": "5800fced22e562bc972bf1980d8873180d8a26471991cf7e149245360308e5c7",
+        "text_pooling": "mean",
+        "sample_rate": 16000,
+        "text_layer": 0,
+        "text_config_sha256": "8239989098ada6a0b68ce350e101310a17e90da5539ea41d6c23648fa86b2256"
+      },
+      "validation": {
+        "text_to_audio": {
+          "recall@1": 0.032,
+          "recall@5": 0.106,
+          "recall@10": 0.181,
+          "median_rank": 47.0,
+          "queries": 1000,
+          "candidates": 200
+        },
+        "audio_to_text": {
+          "recall@1": 0.04,
+          "recall@5": 0.125,
+          "recall@10": 0.23,
+          "median_rank": 44.5,
+          "queries": 200,
+          "candidates": 1000
+        }
+      },
+      "assets": [
+        {
+          "file": "selected.npz",
+          "sha256": "a7a4b62f2afb43308393c2ab7416bfcb24f6bdadb52326f1e02eba37f250bccf"
+        },
+        {
+          "file": "best.safetensors",
+          "sha256": "5800fced22e562bc972bf1980d8873180d8a26471991cf7e149245360308e5c7"
+        },
+        {
+          "file": "config.json",
+          "sha256": "8239989098ada6a0b68ce350e101310a17e90da5539ea41d6c23648fa86b2256"
+        }
+      ]
+    },
+    {
+      "name": "corrected-seed23",
+      "family": "corrected",
+      "seed": 23,
+      "representation": {
+        "layer": 0,
+        "pooling": "mean"
+      },
+      "encoder": {
+        "backend": "jepa",
+        "audio_model": "ltuncay/Audio-JEPA-base",
+        "audio_revision": "e5d4bcf5a3ce2ea48fb425869b5a1b68bf1a7017",
+        "text_model": "sound-bridge/text-jepa",
+        "text_revision": "77eafbbfef656e5e5b4129e6c06a7b072d9de8038b2751a1a6fe2805a9070e39",
+        "text_pooling": "mean",
+        "sample_rate": 16000,
+        "text_layer": 0,
+        "text_config_sha256": "747f977355dcffd9927e00a106e13f8f5ac7365c0b42d79a746ceefddea1a2ff"
+      },
+      "validation": {
+        "text_to_audio": {
+          "recall@1": 0.042,
+          "recall@5": 0.121,
+          "recall@10": 0.187,
+          "median_rank": 45.0,
+          "queries": 1000,
+          "candidates": 200
+        },
+        "audio_to_text": {
+          "recall@1": 0.04,
+          "recall@5": 0.15,
+          "recall@10": 0.24,
+          "median_rank": 37.0,
+          "queries": 200,
+          "candidates": 1000
+        }
+      },
+      "assets": [
+        {
+          "file": "best-0_mean.safetensors",
+          "sha256": "77eafbbfef656e5e5b4129e6c06a7b072d9de8038b2751a1a6fe2805a9070e39"
+        },
+        {
+          "file": "config.json",
+          "sha256": "747f977355dcffd9927e00a106e13f8f5ac7365c0b42d79a746ceefddea1a2ff"
+        },
+        {
+          "file": "selected.npz",
+          "sha256": "8862f88fdfb257c06e464c904af154ba09431553f48e2fd6f8e99e169d01d93a"
+        },
+        {
+          "file": "selected.json",
+          "sha256": "7c72a30ef8d33cbdd7aa0e4df00330f6d542203a959c261d1d643e2413a3370b"
+        }
+      ]
+    },
+    {
+      "name": "old-text-seed23",
+      "family": "old_text",
+      "seed": 23,
+      "representation": {
+        "layer": 2,
+        "pooling": "mean"
+      },
+      "encoder": {
+        "backend": "jepa",
+        "audio_model": "ltuncay/Audio-JEPA-base",
+        "audio_revision": "e5d4bcf5a3ce2ea48fb425869b5a1b68bf1a7017",
+        "text_model": "sound-bridge/text-jepa",
+        "text_revision": "5bb028650167ecda5bc1624a9fd70e8f9980de541143a0bb0497be8f07f266a4",
+        "text_pooling": "mean",
+        "sample_rate": 16000,
+        "text_layer": 2,
+        "text_config_sha256": "34bda33420c61477a2e7fa0323ef654a2e26a4060bd3619e968012fc8d0abc21"
+      },
+      "validation": {
+        "text_to_audio": {
+          "recall@1": 0.034,
+          "recall@5": 0.116,
+          "recall@10": 0.187,
+          "median_rank": 44.0,
+          "queries": 1000,
+          "candidates": 200
+        },
+        "audio_to_text": {
+          "recall@1": 0.025,
+          "recall@5": 0.15,
+          "recall@10": 0.24,
+          "median_rank": 40.5,
+          "queries": 200,
+          "candidates": 1000
+        }
+      },
+      "assets": [
+        {
+          "file": "selected.npz",
+          "sha256": "7f8ff19d90575c5840aed7ef77e49df9760485b6a166a1c737c89d4b428b1b98"
+        },
+        {
+          "file": "best.safetensors",
+          "sha256": "5bb028650167ecda5bc1624a9fd70e8f9980de541143a0bb0497be8f07f266a4"
+        },
+        {
+          "file": "config.json",
+          "sha256": "34bda33420c61477a2e7fa0323ef654a2e26a4060bd3619e968012fc8d0abc21"
+        }
+      ]
+    },
+    {
+      "name": "corrected-seed42",
+      "family": "corrected",
+      "seed": 42,
+      "representation": {
+        "layer": -1,
+        "pooling": "mean"
+      },
+      "encoder": {
+        "backend": "jepa",
+        "audio_model": "ltuncay/Audio-JEPA-base",
+        "audio_revision": "e5d4bcf5a3ce2ea48fb425869b5a1b68bf1a7017",
+        "text_model": "sound-bridge/text-jepa",
+        "text_revision": "2056a9c7c00cf30ed887a8a759dd6f99554a1ae75d8651b4cb459be2f10b3f8e",
+        "text_pooling": "mean",
+        "sample_rate": 16000,
+        "text_layer": -1,
+        "text_config_sha256": "6c61a2b6fae20bb3c9902fa9dac8fa9622ddcb940a0b9a7b80399709d2eefe49"
+      },
+      "validation": {
+        "text_to_audio": {
+          "recall@1": 0.036,
+          "recall@5": 0.109,
+          "recall@10": 0.185,
+          "median_rank": 44.0,
+          "queries": 1000,
+          "candidates": 200
+        },
+        "audio_to_text": {
+          "recall@1": 0.035,
+          "recall@5": 0.13,
+          "recall@10": 0.24,
+          "median_rank": 41.5,
+          "queries": 200,
+          "candidates": 1000
+        }
+      },
+      "assets": [
+        {
+          "file": "best--1_mean.safetensors",
+          "sha256": "2056a9c7c00cf30ed887a8a759dd6f99554a1ae75d8651b4cb459be2f10b3f8e"
+        },
+        {
+          "file": "config.json",
+          "sha256": "6c61a2b6fae20bb3c9902fa9dac8fa9622ddcb940a0b9a7b80399709d2eefe49"
+        },
+        {
+          "file": "selected.npz",
+          "sha256": "9958a22124ca511d341a8d53560c2cafb976dd90bc4f9de8e23349922a49822c"
+        },
+        {
+          "file": "selected.json",
+          "sha256": "e7774465b34edac3d935ad1208cf9a727bbfc8b0acf146621de2ad52b62e9b77"
+        }
+      ]
+    },
+    {
+      "name": "old-text-seed42",
+      "family": "old_text",
+      "seed": 42,
+      "representation": {
+        "layer": 0,
+        "pooling": "mean"
+      },
+      "encoder": {
+        "backend": "jepa",
+        "audio_model": "ltuncay/Audio-JEPA-base",
+        "audio_revision": "e5d4bcf5a3ce2ea48fb425869b5a1b68bf1a7017",
+        "text_model": "sound-bridge/text-jepa",
+        "text_revision": "f4988413acc85907b05e799797e2befb237e808a71594a0fa2999c551f9baf8a",
+        "text_pooling": "mean",
+        "sample_rate": 16000,
+        "text_layer": 0,
+        "text_config_sha256": "a60f2c38e75c10f84c819a4dcd6471e3ffa13f29ae636d5e96b5e66a40f2a142"
+      },
+      "validation": {
+        "text_to_audio": {
+          "recall@1": 0.034,
+          "recall@5": 0.118,
+          "recall@10": 0.197,
+          "median_rank": 45.0,
+          "queries": 1000,
+          "candidates": 200
+        },
+        "audio_to_text": {
+          "recall@1": 0.035,
+          "recall@5": 0.135,
+          "recall@10": 0.26,
+          "median_rank": 34.5,
+          "queries": 200,
+          "candidates": 1000
+        }
+      },
+      "assets": [
+        {
+          "file": "selected.npz",
+          "sha256": "42da39f796c824827d19210c9d1eb7c548b31641f7210d3bb17e5de5a4c9f004"
+        },
+        {
+          "file": "best.safetensors",
+          "sha256": "f4988413acc85907b05e799797e2befb237e808a71594a0fa2999c551f9baf8a"
+        },
+        {
+          "file": "config.json",
+          "sha256": "a60f2c38e75c10f84c819a4dcd6471e3ffa13f29ae636d5e96b5e66a40f2a142"
+        }
+      ]
+    },
+    {
+      "name": "adapter-full-good-p1-seed7",
+      "family": "adapter",
+      "seed": 7,
+      "arm": "full-good-p1",
+      "representation": {
+        "layer": -1,
+        "pooling": "masked-mean-384+residual"
+      },
+      "encoder": {
+        "backend": "jepa",
+        "audio_model": "ltuncay/Audio-JEPA-base",
+        "audio_revision": "e5d4bcf5a3ce2ea48fb425869b5a1b68bf1a7017",
+        "text_model": "sentence-transformers/all-mpnet-base-v2",
+        "text_revision": "e8c3b32edf5434bc2275fc9bab85f82640a19130",
+        "text_pooling": "masked-mean-384",
+        "sample_rate": 16000,
+        "text_adapter_sha256": "367e3054c7703a19f048d36ef930265790baa014b10061158c15b4a8d027c8c6",
+        "text_adapter_config_sha256": "11293a7c34f6bf34443986403ddfb7612b4a1380a9607ba2a7a555f10f722f97"
+      },
+      "validation": {
+        "text_to_audio": {
+          "recall@1": 0.122,
+          "recall@5": 0.309,
+          "recall@10": 0.477,
+          "median_rank": 12.0,
+          "queries": 1000,
+          "candidates": 200
+        },
+        "audio_to_text": {
+          "recall@1": 0.11,
+          "recall@5": 0.27,
+          "recall@10": 0.38,
+          "median_rank": 17.0,
+          "queries": 200,
+          "candidates": 1000
+        }
+      },
+      "assets": [
+        {
+          "file": "best.safetensors",
+          "sha256": "367e3054c7703a19f048d36ef930265790baa014b10061158c15b4a8d027c8c6"
+        },
+        {
+          "file": "adapter_config.json",
+          "sha256": "11293a7c34f6bf34443986403ddfb7612b4a1380a9607ba2a7a555f10f722f97"
+        },
+        {
+          "file": "selected.npz",
+          "sha256": "652d0a744143152214e481f732b02f8b05092bcc4ee88687408f7fa9d346d229"
+        },
+        {
+          "file": "selected.json",
+          "sha256": "c83e67913848df467ac4c7cd38e95880e7ceb5772583910b51be0648f90ac028"
+        }
+      ]
+    },
+    {
+      "name": "adapter-full-good-p1-seed23",
+      "family": "adapter",
+      "seed": 23,
+      "arm": "full-good-p1",
+      "representation": {
+        "layer": -1,
+        "pooling": "masked-mean-384+residual"
+      },
+      "encoder": {
+        "backend": "jepa",
+        "audio_model": "ltuncay/Audio-JEPA-base",
+        "audio_revision": "e5d4bcf5a3ce2ea48fb425869b5a1b68bf1a7017",
+        "text_model": "sentence-transformers/all-mpnet-base-v2",
+        "text_revision": "e8c3b32edf5434bc2275fc9bab85f82640a19130",
+        "text_pooling": "masked-mean-384",
+        "sample_rate": 16000,
+        "text_adapter_sha256": "8e7e537a38ced2f5817f2a3aaa56c314524e4c52d6a36b9ebc2628fe54346b49",
+        "text_adapter_config_sha256": "6b7095816bcf5c19c54dfa1412d422467f380605a89bc7b3fe6391f74c0353a5"
+      },
+      "validation": {
+        "text_to_audio": {
+          "recall@1": 0.119,
+          "recall@5": 0.317,
+          "recall@10": 0.474,
+          "median_rank": 12.0,
+          "queries": 1000,
+          "candidates": 200
+        },
+        "audio_to_text": {
+          "recall@1": 0.12,
+          "recall@5": 0.275,
+          "recall@10": 0.39,
+          "median_rank": 18.0,
+          "queries": 200,
+          "candidates": 1000
+        }
+      },
+      "assets": [
+        {
+          "file": "best.safetensors",
+          "sha256": "8e7e537a38ced2f5817f2a3aaa56c314524e4c52d6a36b9ebc2628fe54346b49"
+        },
+        {
+          "file": "adapter_config.json",
+          "sha256": "6b7095816bcf5c19c54dfa1412d422467f380605a89bc7b3fe6391f74c0353a5"
+        },
+        {
+          "file": "selected.npz",
+          "sha256": "5ca36a31c44f50ffc3c35b04f6d998e41ce9d5cc463a3327b34424aad12f31ad"
+        },
+        {
+          "file": "selected.json",
+          "sha256": "0f845f6ec9e784b4c3b1736038d031f80f4d736992ccfc81824622ab09907e57"
+        }
+      ]
+    },
+    {
+      "name": "adapter-full-good-p1-seed42",
+      "family": "adapter",
+      "seed": 42,
+      "arm": "full-good-p1",
+      "representation": {
+        "layer": -1,
+        "pooling": "masked-mean-384+residual"
+      },
+      "encoder": {
+        "backend": "jepa",
+        "audio_model": "ltuncay/Audio-JEPA-base",
+        "audio_revision": "e5d4bcf5a3ce2ea48fb425869b5a1b68bf1a7017",
+        "text_model": "sentence-transformers/all-mpnet-base-v2",
+        "text_revision": "e8c3b32edf5434bc2275fc9bab85f82640a19130",
+        "text_pooling": "masked-mean-384",
+        "sample_rate": 16000,
+        "text_adapter_sha256": "0e9037472cad32bb85b6c3e2049e633939bee0ce7aa975b2114e0fe15ca96942",
+        "text_adapter_config_sha256": "1824b43d25c15d39b0b231153dd4ea8209097cb792521e65d1e5b4a8bb232e12"
+      },
+      "validation": {
+        "text_to_audio": {
+          "recall@1": 0.12,
+          "recall@5": 0.312,
+          "recall@10": 0.468,
+          "median_rank": 12.0,
+          "queries": 1000,
+          "candidates": 200
+        },
+        "audio_to_text": {
+          "recall@1": 0.115,
+          "recall@5": 0.275,
+          "recall@10": 0.39,
+          "median_rank": 19.0,
+          "queries": 200,
+          "candidates": 1000
+        }
+      },
+      "assets": [
+        {
+          "file": "best.safetensors",
+          "sha256": "0e9037472cad32bb85b6c3e2049e633939bee0ce7aa975b2114e0fe15ca96942"
+        },
+        {
+          "file": "adapter_config.json",
+          "sha256": "1824b43d25c15d39b0b231153dd4ea8209097cb792521e65d1e5b4a8bb232e12"
+        },
+        {
+          "file": "selected.npz",
+          "sha256": "b3e33b43e0e7c5cb6a61b91205a69ff658cbc64777dc308b9440633b1dcd2231"
+        },
+        {
+          "file": "selected.json",
+          "sha256": "b87822d3030ca637e28b1cef694c836077981ee69dcb1d771f4620275f5f4e7f"
+        }
+      ]
+    },
+    {
+      "name": "adapter-full-good-p01-seed7",
+      "family": "adapter",
+      "seed": 7,
+      "arm": "full-good-p01",
+      "representation": {
+        "layer": -1,
+        "pooling": "masked-mean-384+residual"
+      },
+      "encoder": {
+        "backend": "jepa",
+        "audio_model": "ltuncay/Audio-JEPA-base",
+        "audio_revision": "e5d4bcf5a3ce2ea48fb425869b5a1b68bf1a7017",
+        "text_model": "sentence-transformers/all-mpnet-base-v2",
+        "text_revision": "e8c3b32edf5434bc2275fc9bab85f82640a19130",
+        "text_pooling": "masked-mean-384",
+        "sample_rate": 16000,
+        "text_adapter_sha256": "3b9568150729482fbd80af4d82cee73388af67802de572f7fc1859187b698436",
+        "text_adapter_config_sha256": "e70190ac1f3e43644eb2a516b0e12ee7fefd798228fb4f3e37d170bf22096a2f"
+      },
+      "validation": {
+        "text_to_audio": {
+          "recall@1": 0.121,
+          "recall@5": 0.312,
+          "recall@10": 0.472,
+          "median_rank": 11.5,
+          "queries": 1000,
+          "candidates": 200
+        },
+        "audio_to_text": {
+          "recall@1": 0.115,
+          "recall@5": 0.27,
+          "recall@10": 0.38,
+          "median_rank": 18.0,
+          "queries": 200,
+          "candidates": 1000
+        }
+      },
+      "assets": [
+        {
+          "file": "best.safetensors",
+          "sha256": "3b9568150729482fbd80af4d82cee73388af67802de572f7fc1859187b698436"
+        },
+        {
+          "file": "adapter_config.json",
+          "sha256": "e70190ac1f3e43644eb2a516b0e12ee7fefd798228fb4f3e37d170bf22096a2f"
+        },
+        {
+          "file": "selected.npz",
+          "sha256": "276bcf209baa75ac3ef45c9adb29e234daf85c3ebaf357b03023d0c0b54e2bcf"
+        },
+        {
+          "file": "selected.json",
+          "sha256": "ae2c41522f1e40dd14fa7676cedb0034b9cf2825b044b1a3c1b3d9ac9fc17efa"
+        }
+      ]
+    },
+    {
+      "name": "adapter-full-good-p01-seed23",
+      "family": "adapter",
+      "seed": 23,
+      "arm": "full-good-p01",
+      "representation": {
+        "layer": -1,
+        "pooling": "masked-mean-384+residual"
+      },
+      "encoder": {
+        "backend": "jepa",
+        "audio_model": "ltuncay/Audio-JEPA-base",
+        "audio_revision": "e5d4bcf5a3ce2ea48fb425869b5a1b68bf1a7017",
+        "text_model": "sentence-transformers/all-mpnet-base-v2",
+        "text_revision": "e8c3b32edf5434bc2275fc9bab85f82640a19130",
+        "text_pooling": "masked-mean-384",
+        "sample_rate": 16000,
+        "text_adapter_sha256": "f55c7b269c9a06751ed70ef3e3eb5b56c56419ead86d9eafacfe535c8ff12ac9",
+        "text_adapter_config_sha256": "ff19207a496ae41192720e87e745bb721d052d328ea486f61213813f9c0306fd"
+      },
+      "validation": {
+        "text_to_audio": {
+          "recall@1": 0.119,
+          "recall@5": 0.32,
+          "recall@10": 0.477,
+          "median_rank": 11.0,
+          "queries": 1000,
+          "candidates": 200
+        },
+        "audio_to_text": {
+          "recall@1": 0.13,
+          "recall@5": 0.28,
+          "recall@10": 0.38,
+          "median_rank": 19.0,
+          "queries": 200,
+          "candidates": 1000
+        }
+      },
+      "assets": [
+        {
+          "file": "best.safetensors",
+          "sha256": "f55c7b269c9a06751ed70ef3e3eb5b56c56419ead86d9eafacfe535c8ff12ac9"
+        },
+        {
+          "file": "adapter_config.json",
+          "sha256": "ff19207a496ae41192720e87e745bb721d052d328ea486f61213813f9c0306fd"
+        },
+        {
+          "file": "selected.npz",
+          "sha256": "e5d9ca7f5464c9e42e9eead7cacc6d26902a9775cee3d0f650df071e444fa652"
+        },
+        {
+          "file": "selected.json",
+          "sha256": "428ebe42bba8829fe02f6e9526c71c9dfb40fddcb816569d6ce908ee0605309a"
+        }
+      ]
+    },
+    {
+      "name": "adapter-full-good-p01-seed42",
+      "family": "adapter",
+      "seed": 42,
+      "arm": "full-good-p01",
+      "representation": {
+        "layer": -1,
+        "pooling": "masked-mean-384+residual"
+      },
+      "encoder": {
+        "backend": "jepa",
+        "audio_model": "ltuncay/Audio-JEPA-base",
+        "audio_revision": "e5d4bcf5a3ce2ea48fb425869b5a1b68bf1a7017",
+        "text_model": "sentence-transformers/all-mpnet-base-v2",
+        "text_revision": "e8c3b32edf5434bc2275fc9bab85f82640a19130",
+        "text_pooling": "masked-mean-384",
+        "sample_rate": 16000,
+        "text_adapter_sha256": "3273f1b8757cc5b9687e64311cfb9305f44276007c3fc71819f40b3c93816c85",
+        "text_adapter_config_sha256": "d9d5872c18f9b5eeb80c71cde9478cfb41b65ba55e58619a76532dd33ff23734"
+      },
+      "validation": {
+        "text_to_audio": {
+          "recall@1": 0.122,
+          "recall@5": 0.314,
+          "recall@10": 0.477,
+          "median_rank": 12.0,
+          "queries": 1000,
+          "candidates": 200
+        },
+        "audio_to_text": {
+          "recall@1": 0.125,
+          "recall@5": 0.28,
+          "recall@10": 0.395,
+          "median_rank": 19.0,
+          "queries": 200,
+          "candidates": 1000
+        }
+      },
+      "assets": [
+        {
+          "file": "best.safetensors",
+          "sha256": "3273f1b8757cc5b9687e64311cfb9305f44276007c3fc71819f40b3c93816c85"
+        },
+        {
+          "file": "adapter_config.json",
+          "sha256": "d9d5872c18f9b5eeb80c71cde9478cfb41b65ba55e58619a76532dd33ff23734"
+        },
+        {
+          "file": "selected.npz",
+          "sha256": "f4c42496e98059b670b6668f9b7fa30ab82f8f55adec7e6f569cbac32ce352a9"
+        },
+        {
+          "file": "selected.json",
+          "sha256": "b894cf1411bdcc6ff8948ecb4ca43e842aba775eee1ea22b292c2224cd9b3007"
+        }
+      ]
+    },
+    {
+      "name": "adapter-full-bad-p1-seed7",
+      "family": "adapter",
+      "seed": 7,
+      "arm": "full-bad-p1",
+      "representation": {
+        "layer": -1,
+        "pooling": "masked-mean-384+residual"
+      },
+      "encoder": {
+        "backend": "jepa",
+        "audio_model": "ltuncay/Audio-JEPA-base",
+        "audio_revision": "e5d4bcf5a3ce2ea48fb425869b5a1b68bf1a7017",
+        "text_model": "sentence-transformers/all-mpnet-base-v2",
+        "text_revision": "e8c3b32edf5434bc2275fc9bab85f82640a19130",
+        "text_pooling": "masked-mean-384",
+        "sample_rate": 16000,
+        "text_adapter_sha256": "25f5c7b58614c43508dc38f0b21b3685be33b2428bd39228701e65d9777732f2",
+        "text_adapter_config_sha256": "72859433cda9932c58733cfd5fea103db02d691f3967239d9aa1e2d9b6feff73"
+      },
+      "validation": {
+        "text_to_audio": {
+          "recall@1": 0.118,
+          "recall@5": 0.309,
+          "recall@10": 0.471,
+          "median_rank": 12.0,
+          "queries": 1000,
+          "candidates": 200
+        },
+        "audio_to_text": {
+          "recall@1": 0.11,
+          "recall@5": 0.28,
+          "recall@10": 0.39,
+          "median_rank": 19.0,
+          "queries": 200,
+          "candidates": 1000
+        }
+      },
+      "assets": [
+        {
+          "file": "best.safetensors",
+          "sha256": "25f5c7b58614c43508dc38f0b21b3685be33b2428bd39228701e65d9777732f2"
+        },
+        {
+          "file": "adapter_config.json",
+          "sha256": "72859433cda9932c58733cfd5fea103db02d691f3967239d9aa1e2d9b6feff73"
+        },
+        {
+          "file": "selected.npz",
+          "sha256": "aafb7cc3581c679822d6a6e88c82c1c82e1d7990496c536e4b57593f5c84f52d"
+        },
+        {
+          "file": "selected.json",
+          "sha256": "0f738ddbb846380fb4a669f4cd05a2072461f42b9bd472a7842e1bf2a0d2b59a"
+        }
+      ]
+    },
+    {
+      "name": "adapter-full-bad-p1-seed23",
+      "family": "adapter",
+      "seed": 23,
+      "arm": "full-bad-p1",
+      "representation": {
+        "layer": -1,
+        "pooling": "masked-mean-384+residual"
+      },
+      "encoder": {
+        "backend": "jepa",
+        "audio_model": "ltuncay/Audio-JEPA-base",
+        "audio_revision": "e5d4bcf5a3ce2ea48fb425869b5a1b68bf1a7017",
+        "text_model": "sentence-transformers/all-mpnet-base-v2",
+        "text_revision": "e8c3b32edf5434bc2275fc9bab85f82640a19130",
+        "text_pooling": "masked-mean-384",
+        "sample_rate": 16000,
+        "text_adapter_sha256": "8fe7f0985a2951d93b08ada6a61044ea945ab4a090bbb7e482c0b4f2721ea99c",
+        "text_adapter_config_sha256": "44d4d248af369a89f71577673e09ae18dbd29fddea2019e3a22ff0773507e86b"
+      },
+      "validation": {
+        "text_to_audio": {
+          "recall@1": 0.118,
+          "recall@5": 0.309,
+          "recall@10": 0.471,
+          "median_rank": 12.0,
+          "queries": 1000,
+          "candidates": 200
+        },
+        "audio_to_text": {
+          "recall@1": 0.11,
+          "recall@5": 0.28,
+          "recall@10": 0.39,
+          "median_rank": 19.0,
+          "queries": 200,
+          "candidates": 1000
+        }
+      },
+      "assets": [
+        {
+          "file": "best.safetensors",
+          "sha256": "8fe7f0985a2951d93b08ada6a61044ea945ab4a090bbb7e482c0b4f2721ea99c"
+        },
+        {
+          "file": "adapter_config.json",
+          "sha256": "44d4d248af369a89f71577673e09ae18dbd29fddea2019e3a22ff0773507e86b"
+        },
+        {
+          "file": "selected.npz",
+          "sha256": "aafb7cc3581c679822d6a6e88c82c1c82e1d7990496c536e4b57593f5c84f52d"
+        },
+        {
+          "file": "selected.json",
+          "sha256": "443ea7c873209c450865d0e5014cf70f445ea0bdfd695dae5f2b734f85c33e45"
+        }
+      ]
+    },
+    {
+      "name": "adapter-full-bad-p1-seed42",
+      "family": "adapter",
+      "seed": 42,
+      "arm": "full-bad-p1",
+      "representation": {
+        "layer": -1,
+        "pooling": "masked-mean-384+residual"
+      },
+      "encoder": {
+        "backend": "jepa",
+        "audio_model": "ltuncay/Audio-JEPA-base",
+        "audio_revision": "e5d4bcf5a3ce2ea48fb425869b5a1b68bf1a7017",
+        "text_model": "sentence-transformers/all-mpnet-base-v2",
+        "text_revision": "e8c3b32edf5434bc2275fc9bab85f82640a19130",
+        "text_pooling": "masked-mean-384",
+        "sample_rate": 16000,
+        "text_adapter_sha256": "e9a4b61442047219225f1965d27668710b289dc7a78abb89a48f27a249470fcb",
+        "text_adapter_config_sha256": "d87a882c934c2d5f815e000aae181a88a1f0c5ef0556cda771190fad934d5255"
+      },
+      "validation": {
+        "text_to_audio": {
+          "recall@1": 0.119,
+          "recall@5": 0.309,
+          "recall@10": 0.47,
+          "median_rank": 12.0,
+          "queries": 1000,
+          "candidates": 200
+        },
+        "audio_to_text": {
+          "recall@1": 0.11,
+          "recall@5": 0.28,
+          "recall@10": 0.385,
+          "median_rank": 18.0,
+          "queries": 200,
+          "candidates": 1000
+        }
+      },
+      "assets": [
+        {
+          "file": "best.safetensors",
+          "sha256": "e9a4b61442047219225f1965d27668710b289dc7a78abb89a48f27a249470fcb"
+        },
+        {
+          "file": "adapter_config.json",
+          "sha256": "d87a882c934c2d5f815e000aae181a88a1f0c5ef0556cda771190fad934d5255"
+        },
+        {
+          "file": "selected.npz",
+          "sha256": "ee5aa7819fbdb31d40f21081816a492ad0ce46c4b0d5f23cbb43124a155d4781"
+        },
+        {
+          "file": "selected.json",
+          "sha256": "180e801a3913ebfb6c1f66a45608f1a141e600cacf85f259769b341bb8f61e88"
+        }
+      ]
+    },
+    {
+      "name": "adapter-pilot-good-p1-seed7",
+      "family": "adapter",
+      "seed": 7,
+      "arm": "pilot-good-p1",
+      "representation": {
+        "layer": -1,
+        "pooling": "masked-mean-384+residual"
+      },
+      "encoder": {
+        "backend": "jepa",
+        "audio_model": "ltuncay/Audio-JEPA-base",
+        "audio_revision": "e5d4bcf5a3ce2ea48fb425869b5a1b68bf1a7017",
+        "text_model": "sentence-transformers/all-mpnet-base-v2",
+        "text_revision": "e8c3b32edf5434bc2275fc9bab85f82640a19130",
+        "text_pooling": "masked-mean-384",
+        "sample_rate": 16000,
+        "text_adapter_sha256": "25f5c7b58614c43508dc38f0b21b3685be33b2428bd39228701e65d9777732f2",
+        "text_adapter_config_sha256": "5aaaf2ef8daaf4657506df9401a23858a8ce6cc2ca038374954d732956725106"
+      },
+      "validation": {
+        "text_to_audio": {
+          "recall@1": 0.118,
+          "recall@5": 0.309,
+          "recall@10": 0.471,
+          "median_rank": 12.0,
+          "queries": 1000,
+          "candidates": 200
+        },
+        "audio_to_text": {
+          "recall@1": 0.11,
+          "recall@5": 0.28,
+          "recall@10": 0.39,
+          "median_rank": 19.0,
+          "queries": 200,
+          "candidates": 1000
+        }
+      },
+      "assets": [
+        {
+          "file": "best.safetensors",
+          "sha256": "25f5c7b58614c43508dc38f0b21b3685be33b2428bd39228701e65d9777732f2"
+        },
+        {
+          "file": "adapter_config.json",
+          "sha256": "5aaaf2ef8daaf4657506df9401a23858a8ce6cc2ca038374954d732956725106"
+        },
+        {
+          "file": "selected.npz",
+          "sha256": "aafb7cc3581c679822d6a6e88c82c1c82e1d7990496c536e4b57593f5c84f52d"
+        },
+        {
+          "file": "selected.json",
+          "sha256": "d21a1fcbb30756edd2bcf21cd0b7d5e8f8f0fef2364d1370faa64954e04c994e"
+        }
+      ]
+    },
+    {
+      "name": "adapter-pilot-good-p1-seed23",
+      "family": "adapter",
+      "seed": 23,
+      "arm": "pilot-good-p1",
+      "representation": {
+        "layer": -1,
+        "pooling": "masked-mean-384+residual"
+      },
+      "encoder": {
+        "backend": "jepa",
+        "audio_model": "ltuncay/Audio-JEPA-base",
+        "audio_revision": "e5d4bcf5a3ce2ea48fb425869b5a1b68bf1a7017",
+        "text_model": "sentence-transformers/all-mpnet-base-v2",
+        "text_revision": "e8c3b32edf5434bc2275fc9bab85f82640a19130",
+        "text_pooling": "masked-mean-384",
+        "sample_rate": 16000,
+        "text_adapter_sha256": "8fe7f0985a2951d93b08ada6a61044ea945ab4a090bbb7e482c0b4f2721ea99c",
+        "text_adapter_config_sha256": "fb5da7cb38a4aae3e10bac9452004c2df75b7b39967e923c82093a1a77ef8329"
+      },
+      "validation": {
+        "text_to_audio": {
+          "recall@1": 0.118,
+          "recall@5": 0.309,
+          "recall@10": 0.471,
+          "median_rank": 12.0,
+          "queries": 1000,
+          "candidates": 200
+        },
+        "audio_to_text": {
+          "recall@1": 0.11,
+          "recall@5": 0.28,
+          "recall@10": 0.39,
+          "median_rank": 19.0,
+          "queries": 200,
+          "candidates": 1000
+        }
+      },
+      "assets": [
+        {
+          "file": "best.safetensors",
+          "sha256": "8fe7f0985a2951d93b08ada6a61044ea945ab4a090bbb7e482c0b4f2721ea99c"
+        },
+        {
+          "file": "adapter_config.json",
+          "sha256": "fb5da7cb38a4aae3e10bac9452004c2df75b7b39967e923c82093a1a77ef8329"
+        },
+        {
+          "file": "selected.npz",
+          "sha256": "aafb7cc3581c679822d6a6e88c82c1c82e1d7990496c536e4b57593f5c84f52d"
+        },
+        {
+          "file": "selected.json",
+          "sha256": "30b2be8de8d27480fe56f5ca109bb669749318fb1dca911857fac70d65c20d8c"
+        }
+      ]
+    },
+    {
+      "name": "adapter-pilot-good-p1-seed42",
+      "family": "adapter",
+      "seed": 42,
+      "arm": "pilot-good-p1",
+      "representation": {
+        "layer": -1,
+        "pooling": "masked-mean-384+residual"
+      },
+      "encoder": {
+        "backend": "jepa",
+        "audio_model": "ltuncay/Audio-JEPA-base",
+        "audio_revision": "e5d4bcf5a3ce2ea48fb425869b5a1b68bf1a7017",
+        "text_model": "sentence-transformers/all-mpnet-base-v2",
+        "text_revision": "e8c3b32edf5434bc2275fc9bab85f82640a19130",
+        "text_pooling": "masked-mean-384",
+        "sample_rate": 16000,
+        "text_adapter_sha256": "33a229aaa019f9d0ac10f22f40958808bd20d209ef4d3ecec3ec49ad67a7c578",
+        "text_adapter_config_sha256": "b937cba5db29eb3706259a2840004b3770dfcf09c369613c48b7c554d381c64a"
+      },
+      "validation": {
+        "text_to_audio": {
+          "recall@1": 0.118,
+          "recall@5": 0.309,
+          "recall@10": 0.471,
+          "median_rank": 12.0,
+          "queries": 1000,
+          "candidates": 200
+        },
+        "audio_to_text": {
+          "recall@1": 0.11,
+          "recall@5": 0.28,
+          "recall@10": 0.39,
+          "median_rank": 19.0,
+          "queries": 200,
+          "candidates": 1000
+        }
+      },
+      "assets": [
+        {
+          "file": "best.safetensors",
+          "sha256": "33a229aaa019f9d0ac10f22f40958808bd20d209ef4d3ecec3ec49ad67a7c578"
+        },
+        {
+          "file": "adapter_config.json",
+          "sha256": "b937cba5db29eb3706259a2840004b3770dfcf09c369613c48b7c554d381c64a"
+        },
+        {
+          "file": "selected.npz",
+          "sha256": "aafb7cc3581c679822d6a6e88c82c1c82e1d7990496c536e4b57593f5c84f52d"
+        },
+        {
+          "file": "selected.json",
+          "sha256": "2bca67c96ce4456a6cc92f4ddaf4e7365ed2b4f793932fe1c2ef6e69fdb4248c"
+        }
+      ]
+    },
+    {
+      "name": "mpnet",
+      "family": "mpnet",
+      "encoder": {
+        "backend": "jepa",
+        "audio_model": "ltuncay/Audio-JEPA-base",
+        "audio_revision": "e5d4bcf5a3ce2ea48fb425869b5a1b68bf1a7017",
+        "text_model": "sentence-transformers/all-mpnet-base-v2",
+        "text_revision": "e8c3b32edf5434bc2275fc9bab85f82640a19130",
+        "text_pooling": "masked-mean-384",
+        "sample_rate": 16000
+      },
+      "validation": {
+        "text_to_audio": {
+          "recall@1": 0.118,
+          "recall@5": 0.309,
+          "recall@10": 0.471,
+          "median_rank": 12.0,
+          "queries": 1000,
+          "candidates": 200
+        },
+        "audio_to_text": {
+          "recall@1": 0.11,
+          "recall@5": 0.28,
+          "recall@10": 0.39,
+          "median_rank": 19.0,
+          "queries": 200,
+          "candidates": 1000
+        }
+      },
+      "assets": [
+        {
+          "file": "selected.npz",
+          "sha256": "658668a4015181dc8952e352a3fe73775063e52b6098e5c2e5c4c8418c761ca1"
+        }
+      ]
+    },
+    {
+      "name": "clap",
+      "family": "native",
+      "encoder": {
+        "backend": "clap",
+        "model": "laion/clap-htsat-unfused",
+        "revision": "8fa0f1c6d0433df6e97c127f64b2a1d6c0dcda8a"
+      },
+      "assets": [
+        {
+          "file": "report.json",
+          "sha256": "8cf0aba8ba33712890269e5694beb9c08001308603713a09720679883cb06113"
+        }
+      ]
+    },
+    {
+      "name": "finelap",
+      "family": "native",
+      "encoder": {
+        "backend": "finelap",
+        "model": "AndreasXi/FineLAP",
+        "revision": "b419aa22947d29907a5567f21b81bf3b39a40449",
+        "text_model": "FacebookAI/roberta-base",
+        "text_revision": "e2da8e2f811d1448a5b465c236feacd80ffbac7b",
+        "frontend": "kaldi128-1024-frames-v1",
+        "pooling": "global"
+      },
+      "assets": [
+        {
+          "file": "report.json",
+          "sha256": "06fca3b05634dfa10c477aea4aa4ed4175377342633d6b7c78ad375a454ad0b8"
+        }
+      ]
+    }
+  ]
+}
