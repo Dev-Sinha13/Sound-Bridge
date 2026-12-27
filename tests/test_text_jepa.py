@@ -79,6 +79,11 @@ def test_training_resume_matches_uninterrupted_and_excludes_test(tmp_path, monke
     assert set(choices) == {"-1_cls", "-1_mean"}
     assert (tmp_path / "full/epoch-002.safetensors").exists()
     assert choices == read_json(tmp_path / "resume/best-representations.json")
+    from sonic_bridge.util import write_json
+    startup = tmp_path / "startup"
+    write_json(startup / "config.json", read_json(tmp_path / "full/config.json"))
+    restarted = train_text_jepa(arrays, info, startup, config, resume=True, progress=lambda s: None)
+    assert restarted["weights_sha256"] == full["weights_sha256"]
     left = torch.load(tmp_path / "full/resume.pt", weights_only=True)
     right = torch.load(tmp_path / "resume/resume.pt", weights_only=True)
     for key in left["model"]:

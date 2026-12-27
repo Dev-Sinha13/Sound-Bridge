@@ -2,6 +2,17 @@
 from .util import digest
 
 
+def verify_frozen_audio(rows, registered, require_test_hashes=False):
+    """Detect changed audio bytes even when the manifest path and text stay unchanged."""
+    expected = {r["id"]: r.get("sha") for r in registered}
+    for row in rows:
+        original = expected.get(row["id"])
+        if require_test_hashes and row["split"] == "test" and not original:
+            raise ValueError("Reserved test recordings require frozen content hashes")
+        if original and original != row["sha"]:
+            raise ValueError("Frozen audio content changed after reservation")
+
+
 def unseen_gallery(rows, seen_rows, excluded_groups=(), count=200, tag="adapter-v2"):
     if count < 1:
         raise ValueError("Holdout count must be positive")

@@ -6,7 +6,8 @@ import numpy as np
 
 from sonic_bridge.encoders import make_encoder
 from sonic_bridge.experiments import extract, load_manifest
-from sonic_bridge.research_data import cached_baseline
+from sonic_bridge.holdouts import verify_frozen_audio
+from sonic_bridge.research_data import cached_baseline, caption_rows
 from sonic_bridge.util import file_digest, save_npz, write_json
 
 
@@ -20,6 +21,7 @@ def main():
     args = parser.parse_args()
     root = args.root
     rows = load_manifest(root / args.manifest)
+    verify_frozen_audio(rows, caption_rows(root / args.manifest), require_test_hashes=args.prefix == "reserved")
     test = [r for r in rows if r["split"] == "test"]
     config = Path("configs/jepa.json") if args.backend == "jepa" else (
         Path("configs/finelap.json") if args.backend == "finelap" else None)

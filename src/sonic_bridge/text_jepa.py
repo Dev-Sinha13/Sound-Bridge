@@ -207,8 +207,9 @@ def save_model(path, model):
 def train_text_jepa(arrays, info, output, config, good=True, resume=False, progress=print, max_steps=None):
     """Train on train captions only. Validation retrieval selects checkpoints; test is never read here."""
     output = Path(output)
-    if output.exists() and any(output.iterdir()) and not resume:
-        raise ValueError("Training output must be new; use resume for an existing run")
+    nonempty = output.exists() and any(output.iterdir())
+    if resume and not (output / "resume.pt").is_file():
+        resume = False
     output.mkdir(parents=True, exist_ok=True)
     torch.set_num_threads(config.threads)
     torch.manual_seed(config.seed)
@@ -227,6 +228,10 @@ def train_text_jepa(arrays, info, output, config, good=True, resume=False, progr
     probe = ValidationProbe(arrays["audio"][train_mask], arrays["audio"][val_mask], [len(g) for g in groups],
                             arrays["ids"][val_mask], np.repeat([r["id"] for r in val_rows], [len(g) for g in val_groups]))
     signature = {"config": asdict(config), "good_views": good, "manifest_sha": info["manifest_sha"]}
+    if nonempty and not resume:
+        previous = read_json(output / "config.json") if (output / "config.json").is_file() else None
+        if previous != signature or (output / "resume.pt").exists() or (output / "history.json").exists():
+            raise ValueError("Training output must be new; use resume for an existing run")
     if resume and read_json(output / "config.json") != signature:
         raise ValueError("Resume configuration or data differs")
     write_json(output / "config.json", signature)

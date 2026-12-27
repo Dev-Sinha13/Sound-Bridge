@@ -8,7 +8,9 @@ from sonic_bridge.alignment import Alignment
 from sonic_bridge.bundles import export_alignment, publish_experiment
 from sonic_bridge.evaluation_lock import verify_choices
 from sonic_bridge.experiments import load_manifest, retrieval
+from sonic_bridge.holdouts import verify_frozen_audio
 from sonic_bridge.mpnet_adapter import adapt_features, load_adapter
+from sonic_bridge.research_data import caption_rows
 from sonic_bridge.study import paired_difference, recording_success
 from sonic_bridge.text_jepa import embed_captions, load_text_jepa, tokenize_groups
 from sonic_bridge.util import file_digest, read_json, save_npz, write_json
@@ -21,7 +23,9 @@ def main():
     lock = verify_choices(ROOT / "selection-lock.json", ROOT / "reserved-manifest.jsonl", PROTOCOL)
     lock_sha = file_digest(ROOT / "selection-lock.json")
     torch.set_num_threads(2)
-    rows = [r for r in load_manifest(ROOT / "reserved-manifest.jsonl") if r["split"] == "test"]
+    manifest_rows = load_manifest(ROOT / "reserved-manifest.jsonl")
+    verify_frozen_audio(manifest_rows, caption_rows(ROOT / "reserved-manifest.jsonl"), require_test_hashes=True)
+    rows = [r for r in manifest_rows if r["split"] == "test"]
     ids = np.array([r["id"] for r in rows])
     tids = np.repeat(ids, [len(r["captions"]) for r in rows])
     features, feature_shas = {}, {}
