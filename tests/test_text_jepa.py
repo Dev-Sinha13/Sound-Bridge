@@ -97,3 +97,38 @@ def test_single_pass_representations_match_individual_extraction():
         layer, pooling = (-1, "projector") if name == "projector" else name.split("_")
         direct = embed_captions(model, groups, tokenizer, int(layer), pooling)
         np.testing.assert_allclose(features[name], direct, atol=1e-6, rtol=1e-5)
+
+
+def test_cls_and_mean_can_keep_different_epochs(tmp_path, monkeypatch):
+    from sonic_bridge.text_jepa import train_text_jepa
+    from sonic_bridge.util import file_digest, read_json
+
+    class Tokenizer:
+        pad_token_id, cls_token_id, sep_token_id, mask_token_id = 0, 1, 2, 3
+
+        def __len__(self):
+            return 16
+
+        def __call__(self, text, **kwargs):
+            return {"input_ids": [4, 5, 6]}
+
+    class Probe:
+        def __init__(self, *args):
+            self.values = iter([.8, .1, .2, .9])
+
+        def score(self, *args):
+            return {"validation": {"text_to_audio": {"recall@1": next(self.values)}},
+                    "caption_recall1": .5, "raw_geometry": {"effective_rank": 2., "mean_coordinate_std": .1, "norm_mean": 1.}}, None
+
+    monkeypatch.setattr("sonic_bridge.text_jepa.AutoTokenizer.from_pretrained", lambda *a, **k: Tokenizer())
+    monkeypatch.setattr("sonic_bridge.text_jepa.ValidationProbe", Probe)
+    rows = [{"id": str(i), "split": "train" if i < 4 else "val", "captions": ["one", "two"]} for i in range(6)]
+    arrays = {"audio": np.eye(6), "ids": np.array([r["id"] for r in rows]), "splits": np.array([r["split"] for r in rows])}
+    config = TextJepaConfig(width=8, layers=1, projector_width=8, projection=4, slices=2, batch_size=4,
+                            epochs=2, threads=2, validation_every=1, checkpoint_representations=["-1_cls", "-1_mean"])
+    train_text_jepa(arrays, {"rows": rows, "manifest_sha": "fixture"}, tmp_path / "run", config, progress=lambda _: None)
+    kept = read_json(tmp_path / "run/best-representations.json")
+    assert kept["-1_cls"]["epoch"] == 1
+    assert kept["-1_mean"]["epoch"] == 2
+    assert read_json(tmp_path / "run/best.json")["representation"] == "-1_mean"
+    assert file_digest(tmp_path / "run/best--1_cls.safetensors") != file_digest(tmp_path / "run/best--1_mean.safetensors")
