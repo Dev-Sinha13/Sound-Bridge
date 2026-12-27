@@ -1,0 +1,5018 @@
+{
+  "selection_lock_sha256": "d99b362e71687b14f2b149c87d5754b722d7490fc4c1741efc2b39ed36679e16",
+  "manifest_sha256": "004de305b05397eabe146d89438b4229db1f6c2a8b32c2b2f1cd23f7a8ca8a9d",
+  "feature_shas": {
+    "jepa": "eeb0de973fb73d6863471e8f739c9b4eca4b90d9a324c212dc2f674abbfafb83",
+    "clap": "cf7add728b8ec604883b7411e2b8d9a31bbc5a919374368784771cf0dd035a78",
+    "finelap": "dd4859af38510b2cb0c3fea8f2c5627be171838421bed25a535b2596fab3748e"
+  },
+  "primary_adapter_arm": "full-good-p01",
+  "comparisons": {
+    "primary_adapter_minus_mpnet": {
+      "delta_recall1": 0.002666666666666666,
+      "ci95": [
+        -0.005666666666666668,
+        0.012333333333333332
+      ],
+      "per_seed_delta": [
+        0.0009999999999999987,
+        -8.326672684688674e-19,
+        0.006999999999999999
+      ],
+      "uncertainty": "Paired recording bootstrap; all captions stay together; fixed candidate gallery. Seed-average interval is conditional on the observed seeds, not seed uncertainty."
+    },
+    "corrected_minus_old_text": {
+      "delta_recall1": 0.0013333333333333335,
+      "ci95": [
+        -0.004333333333333333,
+        0.006666666666666666
+      ],
+      "per_seed_delta": [
+        -0.0010000000000000007,
+        0.0030000000000000005,
+        0.002
+      ],
+      "uncertainty": "Paired recording bootstrap; all captions stay together; fixed candidate gallery. Seed-average interval is conditional on the observed seeds, not seed uncertainty."
+    },
+    "full_good_minus_same_caption": {
+      "delta_recall1": 0.0009999999999999998,
+      "ci95": [
+        -0.0020000000000000005,
+        0.004333333333333334
+      ],
+      "per_seed_delta": [
+        -0.0010000000000000002,
+        0.0019999999999999996,
+        0.002
+      ],
+      "uncertainty": "Paired recording bootstrap; all captions stay together; fixed candidate gallery. Seed-average interval is conditional on the observed seeds, not seed uncertainty."
+    },
+    "full_minus_pilot": {
+      "delta_recall1": 0.0009999999999999996,
+      "ci95": [
+        -0.0030000000000000005,
+        0.005
+      ],
+      "per_seed_delta": [
+        -0.0010000000000000002,
+        0.0019999999999999996,
+        0.002
+      ],
+      "uncertainty": "Paired recording bootstrap; all captions stay together; fixed candidate gallery. Seed-average interval is conditional on the observed seeds, not seed uncertainty."
+    },
+    "strong_minus_weak_preservation": {
+      "delta_recall1": -0.0016666666666666666,
+      "ci95": [
+        -0.009333333333333334,
+        0.005
+      ],
+      "per_seed_delta": [
+        -0.001999999999999999,
+        0.0020000000000000005,
+        -0.004999999999999999
+      ],
+      "uncertainty": "Paired recording bootstrap; all captions stay together; fixed candidate gallery. Seed-average interval is conditional on the observed seeds, not seed uncertainty."
+    }
+  },
+  "recordings": 200,
+  "captions": 1000,
+  "scope": "Single reserved internal gallery; paired recording intervals conditional on observed seeds; descriptive, no multiple-comparison correction",
+  "protocol_sha256": "6be76a6e3338669948a6955ecdbd89b367920b0bd524efa83434a404c4a233b1",
+  "sealed_at_utc": "2026-12-27T03:30:30.743892+00:00",
+  "records": [
+    {
+      "name": "corrected-seed7",
+      "family": "corrected",
+      "seed": 7,
+      "arm": null,
+      "encoder": {
+        "backend": "jepa",
+        "audio_model": "ltuncay/Audio-JEPA-base",
+        "audio_revision": "e5d4bcf5a3ce2ea48fb425869b5a1b68bf1a7017",
+        "text_model": "sound-bridge/text-jepa",
+        "text_revision": "bb2ab2282c6dc6da0a4b339d3cacf7768ebfede05acc3e87fc008a6a096b07f7",
+        "text_pooling": "mean",
+        "sample_rate": 16000,
+        "text_layer": 0,
+        "text_config_sha256": "ef7591b8816bb6c30dfc8ea166235f667b629e5d902ad2ae55a0792a98853b40"
+      },
+      "test": {
+        "text_to_audio": {
+          "recall@1": 0.034,
+          "recall@5": 0.133,
+          "recall@10": 0.208,
+          "median_rank": 41.0,
+          "queries": 1000,
+          "candidates": 200,
+          "recall_ci95": {
+            "recall@1": [
+              0.022,
+              0.049
+            ],
+            "recall@5": [
+              0.108,
+              0.162
+            ],
+            "recall@10": [
+              0.177,
+              0.243
+            ]
+          }
+        },
+        "audio_to_text": {
+          "recall@1": 0.065,
+          "recall@5": 0.175,
+          "recall@10": 0.28,
+          "median_rank": 37.0,
+          "queries": 200,
+          "candidates": 1000,
+          "recall_ci95": {
+            "recall@1": [
+              0.035,
+              0.105
+            ],
+            "recall@5": [
+              0.125,
+              0.225
+            ],
+            "recall@10": [
+              0.22,
+              0.345
+            ]
+          }
+        }
+      },
+      "selection_lock_sha256": "d99b362e71687b14f2b149c87d5754b722d7490fc4c1741efc2b39ed36679e16",
+      "feature_shas": {
+        "jepa": "eeb0de973fb73d6863471e8f739c9b4eca4b90d9a324c212dc2f674abbfafb83",
+        "clap": "cf7add728b8ec604883b7411e2b8d9a31bbc5a919374368784771cf0dd035a78",
+        "finelap": "dd4859af38510b2cb0c3fea8f2c5627be171838421bed25a535b2596fab3748e"
+      },
+      "validation": {
+        "text_to_audio": {
+          "recall@1": 0.034,
+          "recall@5": 0.12,
+          "recall@10": 0.196,
+          "median_rank": 41.0,
+          "queries": 1000,
+          "candidates": 200
+        },
+        "audio_to_text": {
+          "recall@1": 0.06,
+          "recall@5": 0.16,
+          "recall@10": 0.22,
+          "median_rank": 42.0,
+          "queries": 200,
+          "candidates": 1000
+        }
+      },
+      "scope": "Reserved Clotho gallery, fixed before training; model/map choices sealed before scoring. Upstream overlap unknown."
+    },
+    {
+      "name": "old-text-seed7",
+      "family": "old_text",
+      "seed": 7,
+      "arm": null,
+      "encoder": {
+        "backend": "jepa",
+        "audio_model": "ltuncay/Audio-JEPA-base",
+        "audio_revision": "e5d4bcf5a3ce2ea48fb425869b5a1b68bf1a7017",
+        "text_model": "sound-bridge/text-jepa",
+        "text_revision": "5800fced22e562bc972bf1980d8873180d8a26471991cf7e149245360308e5c7",
+        "text_pooling": "mean",
+        "sample_rate": 16000,
+        "text_layer": 0,
+        "text_config_sha256": "8239989098ada6a0b68ce350e101310a17e90da5539ea41d6c23648fa86b2256"
+      },
+      "test": {
+        "text_to_audio": {
+          "recall@1": 0.035,
+          "recall@5": 0.117,
+          "recall@10": 0.205,
+          "median_rank": 46.0,
+          "queries": 1000,
+          "candidates": 200,
+          "recall_ci95": {
+            "recall@1": [
+              0.022975000000000002,
+              0.05
+            ],
+            "recall@5": [
+              0.092,
+              0.145
+            ],
+            "recall@10": [
+              0.172,
+              0.24
+            ]
+          }
+        },
+        "audio_to_text": {
+          "recall@1": 0.04,
+          "recall@5": 0.16,
+          "recall@10": 0.235,
+          "median_rank": 36.5,
+          "queries": 200,
+          "candidates": 1000,
+          "recall_ci95": {
+            "recall@1": [
+              0.015,
+              0.07
+            ],
+            "recall@5": [
+              0.11,
+              0.21
+            ],
+            "recall@10": [
+              0.18,
+              0.295
+            ]
+          }
+        }
+      },
+      "selection_lock_sha256": "d99b362e71687b14f2b149c87d5754b722d7490fc4c1741efc2b39ed36679e16",
+      "feature_shas": {
+        "jepa": "eeb0de973fb73d6863471e8f739c9b4eca4b90d9a324c212dc2f674abbfafb83",
+        "clap": "cf7add728b8ec604883b7411e2b8d9a31bbc5a919374368784771cf0dd035a78",
+        "finelap": "dd4859af38510b2cb0c3fea8f2c5627be171838421bed25a535b2596fab3748e"
+      },
+      "validation": {
+        "text_to_audio": {
+          "recall@1": 0.032,
+          "recall@5": 0.106,
+          "recall@10": 0.181,
+          "median_rank": 47.0,
+          "queries": 1000,
+          "candidates": 200
+        },
+        "audio_to_text": {
+          "recall@1": 0.04,
+          "recall@5": 0.125,
+          "recall@10": 0.23,
+          "median_rank": 44.5,
+          "queries": 200,
+          "candidates": 1000
+        }
+      },
+      "scope": "Reserved Clotho gallery, fixed before training; model/map choices sealed before scoring. Upstream overlap unknown."
+    },
+    {
+      "name": "corrected-seed23",
+      "family": "corrected",
+      "seed": 23,
+      "arm": null,
+      "encoder": {
+        "backend": "jepa",
+        "audio_model": "ltuncay/Audio-JEPA-base",
+        "audio_revision": "e5d4bcf5a3ce2ea48fb425869b5a1b68bf1a7017",
+        "text_model": "sound-bridge/text-jepa",
+        "text_revision": "77eafbbfef656e5e5b4129e6c06a7b072d9de8038b2751a1a6fe2805a9070e39",
+        "text_pooling": "mean",
+        "sample_rate": 16000,
+        "text_layer": 0,
+        "text_config_sha256": "747f977355dcffd9927e00a106e13f8f5ac7365c0b42d79a746ceefddea1a2ff"
+      },
+      "test": {
+        "text_to_audio": {
+          "recall@1": 0.038,
+          "recall@5": 0.127,
+          "recall@10": 0.217,
+          "median_rank": 39.0,
+          "queries": 1000,
+          "candidates": 200,
+          "recall_ci95": {
+            "recall@1": [
+              0.025,
+              0.054
+            ],
+            "recall@5": [
+              0.099,
+              0.156
+            ],
+            "recall@10": [
+              0.183975,
+              0.250025
+            ]
+          }
+        },
+        "audio_to_text": {
+          "recall@1": 0.045,
+          "recall@5": 0.145,
+          "recall@10": 0.21,
+          "median_rank": 44.0,
+          "queries": 200,
+          "candidates": 1000,
+          "recall_ci95": {
+            "recall@1": [
+              0.02,
+              0.075
+            ],
+            "recall@5": [
+              0.1,
+              0.2
+            ],
+            "recall@10": [
+              0.155,
+              0.265
+            ]
+          }
+        }
+      },
+      "selection_lock_sha256": "d99b362e71687b14f2b149c87d5754b722d7490fc4c1741efc2b39ed36679e16",
+      "feature_shas": {
+        "jepa": "eeb0de973fb73d6863471e8f739c9b4eca4b90d9a324c212dc2f674abbfafb83",
+        "clap": "cf7add728b8ec604883b7411e2b8d9a31bbc5a919374368784771cf0dd035a78",
+        "finelap": "dd4859af38510b2cb0c3fea8f2c5627be171838421bed25a535b2596fab3748e"
+      },
+      "validation": {
+        "text_to_audio": {
+          "recall@1": 0.042,
+          "recall@5": 0.121,
+          "recall@10": 0.187,
+          "median_rank": 45.0,
+          "queries": 1000,
+          "candidates": 200
+        },
+        "audio_to_text": {
+          "recall@1": 0.04,
+          "recall@5": 0.15,
+          "recall@10": 0.24,
+          "median_rank": 37.0,
+          "queries": 200,
+          "candidates": 1000
+        }
+      },
+      "scope": "Reserved Clotho gallery, fixed before training; model/map choices sealed before scoring. Upstream overlap unknown."
+    },
+    {
+      "name": "old-text-seed23",
+      "family": "old_text",
+      "seed": 23,
+      "arm": null,
+      "encoder": {
+        "backend": "jepa",
+        "audio_model": "ltuncay/Audio-JEPA-base",
+        "audio_revision": "e5d4bcf5a3ce2ea48fb425869b5a1b68bf1a7017",
+        "text_model": "sound-bridge/text-jepa",
+        "text_revision": "5bb028650167ecda5bc1624a9fd70e8f9980de541143a0bb0497be8f07f266a4",
+        "text_pooling": "mean",
+        "sample_rate": 16000,
+        "text_layer": 2,
+        "text_config_sha256": "34bda33420c61477a2e7fa0323ef654a2e26a4060bd3619e968012fc8d0abc21"
+      },
+      "test": {
+        "text_to_audio": {
+          "recall@1": 0.035,
+          "recall@5": 0.125,
+          "recall@10": 0.202,
+          "median_rank": 41.0,
+          "queries": 1000,
+          "candidates": 200,
+          "recall_ci95": {
+            "recall@1": [
+              0.022,
+              0.05
+            ],
+            "recall@5": [
+              0.098,
+              0.155
+            ],
+            "recall@10": [
+              0.167975,
+              0.23502499999999996
+            ]
+          }
+        },
+        "audio_to_text": {
+          "recall@1": 0.06,
+          "recall@5": 0.14,
+          "recall@10": 0.22,
+          "median_rank": 46.5,
+          "queries": 200,
+          "candidates": 1000,
+          "recall_ci95": {
+            "recall@1": [
+              0.03,
+              0.095
+            ],
+            "recall@5": [
+              0.095,
+              0.19
+            ],
+            "recall@10": [
+              0.165,
+              0.275
+            ]
+          }
+        }
+      },
+      "selection_lock_sha256": "d99b362e71687b14f2b149c87d5754b722d7490fc4c1741efc2b39ed36679e16",
+      "feature_shas": {
+        "jepa": "eeb0de973fb73d6863471e8f739c9b4eca4b90d9a324c212dc2f674abbfafb83",
+        "clap": "cf7add728b8ec604883b7411e2b8d9a31bbc5a919374368784771cf0dd035a78",
+        "finelap": "dd4859af38510b2cb0c3fea8f2c5627be171838421bed25a535b2596fab3748e"
+      },
+      "validation": {
+        "text_to_audio": {
+          "recall@1": 0.034,
+          "recall@5": 0.116,
+          "recall@10": 0.187,
+          "median_rank": 44.0,
+          "queries": 1000,
+          "candidates": 200
+        },
+        "audio_to_text": {
+          "recall@1": 0.025,
+          "recall@5": 0.15,
+          "recall@10": 0.24,
+          "median_rank": 40.5,
+          "queries": 200,
+          "candidates": 1000
+        }
+      },
+      "scope": "Reserved Clotho gallery, fixed before training; model/map choices sealed before scoring. Upstream overlap unknown."
+    },
+    {
+      "name": "corrected-seed42",
+      "family": "corrected",
+      "seed": 42,
+      "arm": null,
+      "encoder": {
+        "backend": "jepa",
+        "audio_model": "ltuncay/Audio-JEPA-base",
+        "audio_revision": "e5d4bcf5a3ce2ea48fb425869b5a1b68bf1a7017",
+        "text_model": "sound-bridge/text-jepa",
+        "text_revision": "2056a9c7c00cf30ed887a8a759dd6f99554a1ae75d8651b4cb459be2f10b3f8e",
+        "text_pooling": "mean",
+        "sample_rate": 16000,
+        "text_layer": -1,
+        "text_config_sha256": "6c61a2b6fae20bb3c9902fa9dac8fa9622ddcb940a0b9a7b80399709d2eefe49"
+      },
+      "test": {
+        "text_to_audio": {
+          "recall@1": 0.032,
+          "recall@5": 0.147,
+          "recall@10": 0.256,
+          "median_rank": 37.0,
+          "queries": 1000,
+          "candidates": 200,
+          "recall_ci95": {
+            "recall@1": [
+              0.020975000000000004,
+              0.043
+            ],
+            "recall@5": [
+              0.119975,
+              0.175
+            ],
+            "recall@10": [
+              0.219975,
+              0.293
+            ]
+          }
+        },
+        "audio_to_text": {
+          "recall@1": 0.06,
+          "recall@5": 0.195,
+          "recall@10": 0.315,
+          "median_rank": 27.0,
+          "queries": 200,
+          "candidates": 1000,
+          "recall_ci95": {
+            "recall@1": [
+              0.03,
+              0.09
+            ],
+            "recall@5": [
+              0.14,
+              0.255
+            ],
+            "recall@10": [
+              0.25,
+              0.3801249999999999
+            ]
+          }
+        }
+      },
+      "selection_lock_sha256": "d99b362e71687b14f2b149c87d5754b722d7490fc4c1741efc2b39ed36679e16",
+      "feature_shas": {
+        "jepa": "eeb0de973fb73d6863471e8f739c9b4eca4b90d9a324c212dc2f674abbfafb83",
+        "clap": "cf7add728b8ec604883b7411e2b8d9a31bbc5a919374368784771cf0dd035a78",
+        "finelap": "dd4859af38510b2cb0c3fea8f2c5627be171838421bed25a535b2596fab3748e"
+      },
+      "validation": {
+        "text_to_audio": {
+          "recall@1": 0.036,
+          "recall@5": 0.109,
+          "recall@10": 0.185,
+          "median_rank": 44.0,
+          "queries": 1000,
+          "candidates": 200
+        },
+        "audio_to_text": {
+          "recall@1": 0.035,
+          "recall@5": 0.13,
+          "recall@10": 0.24,
+          "median_rank": 41.5,
+          "queries": 200,
+          "candidates": 1000
+        }
+      },
+      "scope": "Reserved Clotho gallery, fixed before training; model/map choices sealed before scoring. Upstream overlap unknown."
+    },
+    {
+      "name": "old-text-seed42",
+      "family": "old_text",
+      "seed": 42,
+      "arm": null,
+      "encoder": {
+        "backend": "jepa",
+        "audio_model": "ltuncay/Audio-JEPA-base",
+        "audio_revision": "e5d4bcf5a3ce2ea48fb425869b5a1b68bf1a7017",
+        "text_model": "sound-bridge/text-jepa",
+        "text_revision": "f4988413acc85907b05e799797e2befb237e808a71594a0fa2999c551f9baf8a",
+        "text_pooling": "mean",
+        "sample_rate": 16000,
+        "text_layer": 0,
+        "text_config_sha256": "a60f2c38e75c10f84c819a4dcd6471e3ffa13f29ae636d5e96b5e66a40f2a142"
+      },
+      "test": {
+        "text_to_audio": {
+          "recall@1": 0.03,
+          "recall@5": 0.143,
+          "recall@10": 0.247,
+          "median_rank": 38.0,
+          "queries": 1000,
+          "candidates": 200,
+          "recall_ci95": {
+            "recall@1": [
+              0.019,
+              0.04202499999999998
+            ],
+            "recall@5": [
+              0.116,
+              0.17102499999999998
+            ],
+            "recall@10": [
+              0.212,
+              0.28202499999999997
+            ]
+          }
+        },
+        "audio_to_text": {
+          "recall@1": 0.045,
+          "recall@5": 0.19,
+          "recall@10": 0.32,
+          "median_rank": 27.0,
+          "queries": 200,
+          "candidates": 1000,
+          "recall_ci95": {
+            "recall@1": [
+              0.02,
+              0.075
+            ],
+            "recall@5": [
+              0.14,
+              0.25
+            ],
+            "recall@10": [
+              0.26,
+              0.39
+            ]
+          }
+        }
+      },
+      "selection_lock_sha256": "d99b362e71687b14f2b149c87d5754b722d7490fc4c1741efc2b39ed36679e16",
+      "feature_shas": {
+        "jepa": "eeb0de973fb73d6863471e8f739c9b4eca4b90d9a324c212dc2f674abbfafb83",
+        "clap": "cf7add728b8ec604883b7411e2b8d9a31bbc5a919374368784771cf0dd035a78",
+        "finelap": "dd4859af38510b2cb0c3fea8f2c5627be171838421bed25a535b2596fab3748e"
+      },
+      "validation": {
+        "text_to_audio": {
+          "recall@1": 0.034,
+          "recall@5": 0.118,
+          "recall@10": 0.197,
+          "median_rank": 45.0,
+          "queries": 1000,
+          "candidates": 200
+        },
+        "audio_to_text": {
+          "recall@1": 0.035,
+          "recall@5": 0.135,
+          "recall@10": 0.26,
+          "median_rank": 34.5,
+          "queries": 200,
+          "candidates": 1000
+        }
+      },
+      "scope": "Reserved Clotho gallery, fixed before training; model/map choices sealed before scoring. Upstream overlap unknown."
+    },
+    {
+      "name": "adapter-full-good-p1-seed7",
+      "family": "adapter",
+      "seed": 7,
+      "arm": "full-good-p1",
+      "encoder": {
+        "backend": "jepa",
+        "audio_model": "ltuncay/Audio-JEPA-base",
+        "audio_revision": "e5d4bcf5a3ce2ea48fb425869b5a1b68bf1a7017",
+        "text_model": "sentence-transformers/all-mpnet-base-v2",
+        "text_revision": "e8c3b32edf5434bc2275fc9bab85f82640a19130",
+        "text_pooling": "masked-mean-384",
+        "sample_rate": 16000,
+        "text_adapter_sha256": "367e3054c7703a19f048d36ef930265790baa014b10061158c15b4a8d027c8c6",
+        "text_adapter_config_sha256": "11293a7c34f6bf34443986403ddfb7612b4a1380a9607ba2a7a555f10f722f97"
+      },
+      "test": {
+        "text_to_audio": {
+          "recall@1": 0.116,
+          "recall@5": 0.337,
+          "recall@10": 0.503,
+          "median_rank": 10.0,
+          "queries": 1000,
+          "candidates": 200,
+          "recall_ci95": {
+            "recall@1": [
+              0.086,
+              0.148
+            ],
+            "recall@5": [
+              0.286,
+              0.39
+            ],
+            "recall@10": [
+              0.442975,
+              0.556025
+            ]
+          }
+        },
+        "audio_to_text": {
+          "recall@1": 0.095,
+          "recall@5": 0.315,
+          "recall@10": 0.41,
+          "median_rank": 15.0,
+          "queries": 200,
+          "candidates": 1000,
+          "recall_ci95": {
+            "recall@1": [
+              0.055,
+              0.14
+            ],
+            "recall@5": [
+              0.254875,
+              0.3801249999999999
+            ],
+            "recall@10": [
+              0.345,
+              0.48
+            ]
+          }
+        }
+      },
+      "selection_lock_sha256": "d99b362e71687b14f2b149c87d5754b722d7490fc4c1741efc2b39ed36679e16",
+      "feature_shas": {
+        "jepa": "eeb0de973fb73d6863471e8f739c9b4eca4b90d9a324c212dc2f674abbfafb83",
+        "clap": "cf7add728b8ec604883b7411e2b8d9a31bbc5a919374368784771cf0dd035a78",
+        "finelap": "dd4859af38510b2cb0c3fea8f2c5627be171838421bed25a535b2596fab3748e"
+      },
+      "validation": {
+        "text_to_audio": {
+          "recall@1": 0.122,
+          "recall@5": 0.309,
+          "recall@10": 0.477,
+          "median_rank": 12.0,
+          "queries": 1000,
+          "candidates": 200
+        },
+        "audio_to_text": {
+          "recall@1": 0.11,
+          "recall@5": 0.27,
+          "recall@10": 0.38,
+          "median_rank": 17.0,
+          "queries": 200,
+          "candidates": 1000
+        }
+      },
+      "scope": "Reserved Clotho gallery, fixed before training; model/map choices sealed before scoring. Upstream overlap unknown."
+    },
+    {
+      "name": "adapter-full-good-p1-seed23",
+      "family": "adapter",
+      "seed": 23,
+      "arm": "full-good-p1",
+      "encoder": {
+        "backend": "jepa",
+        "audio_model": "ltuncay/Audio-JEPA-base",
+        "audio_revision": "e5d4bcf5a3ce2ea48fb425869b5a1b68bf1a7017",
+        "text_model": "sentence-transformers/all-mpnet-base-v2",
+        "text_revision": "e8c3b32edf5434bc2275fc9bab85f82640a19130",
+        "text_pooling": "masked-mean-384",
+        "sample_rate": 16000,
+        "text_adapter_sha256": "8e7e537a38ced2f5817f2a3aaa56c314524e4c52d6a36b9ebc2628fe54346b49",
+        "text_adapter_config_sha256": "6b7095816bcf5c19c54dfa1412d422467f380605a89bc7b3fe6391f74c0353a5"
+      },
+      "test": {
+        "text_to_audio": {
+          "recall@1": 0.119,
+          "recall@5": 0.341,
+          "recall@10": 0.505,
+          "median_rank": 10.0,
+          "queries": 1000,
+          "candidates": 200,
+          "recall_ci95": {
+            "recall@1": [
+              0.089,
+              0.151
+            ],
+            "recall@5": [
+              0.288,
+              0.393
+            ],
+            "recall@10": [
+              0.445,
+              0.556025
+            ]
+          }
+        },
+        "audio_to_text": {
+          "recall@1": 0.1,
+          "recall@5": 0.32,
+          "recall@10": 0.41,
+          "median_rank": 15.0,
+          "queries": 200,
+          "candidates": 1000,
+          "recall_ci95": {
+            "recall@1": [
+              0.06,
+              0.145
+            ],
+            "recall@5": [
+              0.26,
+              0.385
+            ],
+            "recall@10": [
+              0.345,
+              0.475
+            ]
+          }
+        }
+      },
+      "selection_lock_sha256": "d99b362e71687b14f2b149c87d5754b722d7490fc4c1741efc2b39ed36679e16",
+      "feature_shas": {
+        "jepa": "eeb0de973fb73d6863471e8f739c9b4eca4b90d9a324c212dc2f674abbfafb83",
+        "clap": "cf7add728b8ec604883b7411e2b8d9a31bbc5a919374368784771cf0dd035a78",
+        "finelap": "dd4859af38510b2cb0c3fea8f2c5627be171838421bed25a535b2596fab3748e"
+      },
+      "validation": {
+        "text_to_audio": {
+          "recall@1": 0.119,
+          "recall@5": 0.317,
+          "recall@10": 0.474,
+          "median_rank": 12.0,
+          "queries": 1000,
+          "candidates": 200
+        },
+        "audio_to_text": {
+          "recall@1": 0.12,
+          "recall@5": 0.275,
+          "recall@10": 0.39,
+          "median_rank": 18.0,
+          "queries": 200,
+          "candidates": 1000
+        }
+      },
+      "scope": "Reserved Clotho gallery, fixed before training; model/map choices sealed before scoring. Upstream overlap unknown."
+    },
+    {
+      "name": "adapter-full-good-p1-seed42",
+      "family": "adapter",
+      "seed": 42,
+      "arm": "full-good-p1",
+      "encoder": {
+        "backend": "jepa",
+        "audio_model": "ltuncay/Audio-JEPA-base",
+        "audio_revision": "e5d4bcf5a3ce2ea48fb425869b5a1b68bf1a7017",
+        "text_model": "sentence-transformers/all-mpnet-base-v2",
+        "text_revision": "e8c3b32edf5434bc2275fc9bab85f82640a19130",
+        "text_pooling": "masked-mean-384",
+        "sample_rate": 16000,
+        "text_adapter_sha256": "0e9037472cad32bb85b6c3e2049e633939bee0ce7aa975b2114e0fe15ca96942",
+        "text_adapter_config_sha256": "1824b43d25c15d39b0b231153dd4ea8209097cb792521e65d1e5b4a8bb232e12"
+      },
+      "test": {
+        "text_to_audio": {
+          "recall@1": 0.119,
+          "recall@5": 0.336,
+          "recall@10": 0.501,
+          "median_rank": 10.0,
+          "queries": 1000,
+          "candidates": 200,
+          "recall_ci95": {
+            "recall@1": [
+              0.089975,
+              0.15102499999999996
+            ],
+            "recall@5": [
+              0.284,
+              0.388
+            ],
+            "recall@10": [
+              0.441,
+              0.553
+            ]
+          }
+        },
+        "audio_to_text": {
+          "recall@1": 0.095,
+          "recall@5": 0.31,
+          "recall@10": 0.415,
+          "median_rank": 15.0,
+          "queries": 200,
+          "candidates": 1000,
+          "recall_ci95": {
+            "recall@1": [
+              0.055,
+              0.14
+            ],
+            "recall@5": [
+              0.25,
+              0.375
+            ],
+            "recall@10": [
+              0.35,
+              0.485
+            ]
+          }
+        }
+      },
+      "selection_lock_sha256": "d99b362e71687b14f2b149c87d5754b722d7490fc4c1741efc2b39ed36679e16",
+      "feature_shas": {
+        "jepa": "eeb0de973fb73d6863471e8f739c9b4eca4b90d9a324c212dc2f674abbfafb83",
+        "clap": "cf7add728b8ec604883b7411e2b8d9a31bbc5a919374368784771cf0dd035a78",
+        "finelap": "dd4859af38510b2cb0c3fea8f2c5627be171838421bed25a535b2596fab3748e"
+      },
+      "validation": {
+        "text_to_audio": {
+          "recall@1": 0.12,
+          "recall@5": 0.312,
+          "recall@10": 0.468,
+          "median_rank": 12.0,
+          "queries": 1000,
+          "candidates": 200
+        },
+        "audio_to_text": {
+          "recall@1": 0.115,
+          "recall@5": 0.275,
+          "recall@10": 0.39,
+          "median_rank": 19.0,
+          "queries": 200,
+          "candidates": 1000
+        }
+      },
+      "scope": "Reserved Clotho gallery, fixed before training; model/map choices sealed before scoring. Upstream overlap unknown."
+    },
+    {
+      "name": "adapter-full-good-p01-seed7",
+      "family": "adapter",
+      "seed": 7,
+      "arm": "full-good-p01",
+      "encoder": {
+        "backend": "jepa",
+        "audio_model": "ltuncay/Audio-JEPA-base",
+        "audio_revision": "e5d4bcf5a3ce2ea48fb425869b5a1b68bf1a7017",
+        "text_model": "sentence-transformers/all-mpnet-base-v2",
+        "text_revision": "e8c3b32edf5434bc2275fc9bab85f82640a19130",
+        "text_pooling": "masked-mean-384",
+        "sample_rate": 16000,
+        "text_adapter_sha256": "3b9568150729482fbd80af4d82cee73388af67802de572f7fc1859187b698436",
+        "text_adapter_config_sha256": "e70190ac1f3e43644eb2a516b0e12ee7fefd798228fb4f3e37d170bf22096a2f"
+      },
+      "test": {
+        "text_to_audio": {
+          "recall@1": 0.118,
+          "recall@5": 0.337,
+          "recall@10": 0.515,
+          "median_rank": 10.0,
+          "queries": 1000,
+          "candidates": 200,
+          "recall_ci95": {
+            "recall@1": [
+              0.089,
+              0.152
+            ],
+            "recall@5": [
+              0.286,
+              0.391
+            ],
+            "recall@10": [
+              0.458,
+              0.5680249999999999
+            ]
+          }
+        },
+        "audio_to_text": {
+          "recall@1": 0.105,
+          "recall@5": 0.325,
+          "recall@10": 0.425,
+          "median_rank": 15.0,
+          "queries": 200,
+          "candidates": 1000,
+          "recall_ci95": {
+            "recall@1": [
+              0.065,
+              0.155
+            ],
+            "recall@5": [
+              0.265,
+              0.395
+            ],
+            "recall@10": [
+              0.36,
+              0.49
+            ]
+          }
+        }
+      },
+      "selection_lock_sha256": "d99b362e71687b14f2b149c87d5754b722d7490fc4c1741efc2b39ed36679e16",
+      "feature_shas": {
+        "jepa": "eeb0de973fb73d6863471e8f739c9b4eca4b90d9a324c212dc2f674abbfafb83",
+        "clap": "cf7add728b8ec604883b7411e2b8d9a31bbc5a919374368784771cf0dd035a78",
+        "finelap": "dd4859af38510b2cb0c3fea8f2c5627be171838421bed25a535b2596fab3748e"
+      },
+      "validation": {
+        "text_to_audio": {
+          "recall@1": 0.121,
+          "recall@5": 0.312,
+          "recall@10": 0.472,
+          "median_rank": 11.5,
+          "queries": 1000,
+          "candidates": 200
+        },
+        "audio_to_text": {
+          "recall@1": 0.115,
+          "recall@5": 0.27,
+          "recall@10": 0.38,
+          "median_rank": 18.0,
+          "queries": 200,
+          "candidates": 1000
+        }
+      },
+      "scope": "Reserved Clotho gallery, fixed before training; model/map choices sealed before scoring. Upstream overlap unknown."
+    },
+    {
+      "name": "adapter-full-good-p01-seed23",
+      "family": "adapter",
+      "seed": 23,
+      "arm": "full-good-p01",
+      "encoder": {
+        "backend": "jepa",
+        "audio_model": "ltuncay/Audio-JEPA-base",
+        "audio_revision": "e5d4bcf5a3ce2ea48fb425869b5a1b68bf1a7017",
+        "text_model": "sentence-transformers/all-mpnet-base-v2",
+        "text_revision": "e8c3b32edf5434bc2275fc9bab85f82640a19130",
+        "text_pooling": "masked-mean-384",
+        "sample_rate": 16000,
+        "text_adapter_sha256": "f55c7b269c9a06751ed70ef3e3eb5b56c56419ead86d9eafacfe535c8ff12ac9",
+        "text_adapter_config_sha256": "ff19207a496ae41192720e87e745bb721d052d328ea486f61213813f9c0306fd"
+      },
+      "test": {
+        "text_to_audio": {
+          "recall@1": 0.117,
+          "recall@5": 0.345,
+          "recall@10": 0.513,
+          "median_rank": 10.0,
+          "queries": 1000,
+          "candidates": 200,
+          "recall_ci95": {
+            "recall@1": [
+              0.086975,
+              0.14902499999999996
+            ],
+            "recall@5": [
+              0.292975,
+              0.398
+            ],
+            "recall@10": [
+              0.454,
+              0.5650249999999999
+            ]
+          }
+        },
+        "audio_to_text": {
+          "recall@1": 0.1,
+          "recall@5": 0.33,
+          "recall@10": 0.43,
+          "median_rank": 15.0,
+          "queries": 200,
+          "candidates": 1000,
+          "recall_ci95": {
+            "recall@1": [
+              0.06,
+              0.15
+            ],
+            "recall@5": [
+              0.265,
+              0.395
+            ],
+            "recall@10": [
+              0.364875,
+              0.49512499999999987
+            ]
+          }
+        }
+      },
+      "selection_lock_sha256": "d99b362e71687b14f2b149c87d5754b722d7490fc4c1741efc2b39ed36679e16",
+      "feature_shas": {
+        "jepa": "eeb0de973fb73d6863471e8f739c9b4eca4b90d9a324c212dc2f674abbfafb83",
+        "clap": "cf7add728b8ec604883b7411e2b8d9a31bbc5a919374368784771cf0dd035a78",
+        "finelap": "dd4859af38510b2cb0c3fea8f2c5627be171838421bed25a535b2596fab3748e"
+      },
+      "validation": {
+        "text_to_audio": {
+          "recall@1": 0.119,
+          "recall@5": 0.32,
+          "recall@10": 0.477,
+          "median_rank": 11.0,
+          "queries": 1000,
+          "candidates": 200
+        },
+        "audio_to_text": {
+          "recall@1": 0.13,
+          "recall@5": 0.28,
+          "recall@10": 0.38,
+          "median_rank": 19.0,
+          "queries": 200,
+          "candidates": 1000
+        }
+      },
+      "scope": "Reserved Clotho gallery, fixed before training; model/map choices sealed before scoring. Upstream overlap unknown."
+    },
+    {
+      "name": "adapter-full-good-p01-seed42",
+      "family": "adapter",
+      "seed": 42,
+      "arm": "full-good-p01",
+      "encoder": {
+        "backend": "jepa",
+        "audio_model": "ltuncay/Audio-JEPA-base",
+        "audio_revision": "e5d4bcf5a3ce2ea48fb425869b5a1b68bf1a7017",
+        "text_model": "sentence-transformers/all-mpnet-base-v2",
+        "text_revision": "e8c3b32edf5434bc2275fc9bab85f82640a19130",
+        "text_pooling": "masked-mean-384",
+        "sample_rate": 16000,
+        "text_adapter_sha256": "3273f1b8757cc5b9687e64311cfb9305f44276007c3fc71819f40b3c93816c85",
+        "text_adapter_config_sha256": "d9d5872c18f9b5eeb80c71cde9478cfb41b65ba55e58619a76532dd33ff23734"
+      },
+      "test": {
+        "text_to_audio": {
+          "recall@1": 0.124,
+          "recall@5": 0.34,
+          "recall@10": 0.516,
+          "median_rank": 10.0,
+          "queries": 1000,
+          "candidates": 200,
+          "recall_ci95": {
+            "recall@1": [
+              0.092,
+              0.158
+            ],
+            "recall@5": [
+              0.285,
+              0.394
+            ],
+            "recall@10": [
+              0.458,
+              0.568
+            ]
+          }
+        },
+        "audio_to_text": {
+          "recall@1": 0.095,
+          "recall@5": 0.32,
+          "recall@10": 0.415,
+          "median_rank": 15.0,
+          "queries": 200,
+          "candidates": 1000,
+          "recall_ci95": {
+            "recall@1": [
+              0.06,
+              0.13512499999999988
+            ],
+            "recall@5": [
+              0.255,
+              0.385
+            ],
+            "recall@10": [
+              0.35,
+              0.48
+            ]
+          }
+        }
+      },
+      "selection_lock_sha256": "d99b362e71687b14f2b149c87d5754b722d7490fc4c1741efc2b39ed36679e16",
+      "feature_shas": {
+        "jepa": "eeb0de973fb73d6863471e8f739c9b4eca4b90d9a324c212dc2f674abbfafb83",
+        "clap": "cf7add728b8ec604883b7411e2b8d9a31bbc5a919374368784771cf0dd035a78",
+        "finelap": "dd4859af38510b2cb0c3fea8f2c5627be171838421bed25a535b2596fab3748e"
+      },
+      "validation": {
+        "text_to_audio": {
+          "recall@1": 0.122,
+          "recall@5": 0.314,
+          "recall@10": 0.477,
+          "median_rank": 12.0,
+          "queries": 1000,
+          "candidates": 200
+        },
+        "audio_to_text": {
+          "recall@1": 0.125,
+          "recall@5": 0.28,
+          "recall@10": 0.395,
+          "median_rank": 19.0,
+          "queries": 200,
+          "candidates": 1000
+        }
+      },
+      "scope": "Reserved Clotho gallery, fixed before training; model/map choices sealed before scoring. Upstream overlap unknown."
+    },
+    {
+      "name": "adapter-full-bad-p1-seed7",
+      "family": "adapter",
+      "seed": 7,
+      "arm": "full-bad-p1",
+      "encoder": {
+        "backend": "jepa",
+        "audio_model": "ltuncay/Audio-JEPA-base",
+        "audio_revision": "e5d4bcf5a3ce2ea48fb425869b5a1b68bf1a7017",
+        "text_model": "sentence-transformers/all-mpnet-base-v2",
+        "text_revision": "e8c3b32edf5434bc2275fc9bab85f82640a19130",
+        "text_pooling": "masked-mean-384",
+        "sample_rate": 16000,
+        "text_adapter_sha256": "25f5c7b58614c43508dc38f0b21b3685be33b2428bd39228701e65d9777732f2",
+        "text_adapter_config_sha256": "72859433cda9932c58733cfd5fea103db02d691f3967239d9aa1e2d9b6feff73"
+      },
+      "test": {
+        "text_to_audio": {
+          "recall@1": 0.117,
+          "recall@5": 0.336,
+          "recall@10": 0.498,
+          "median_rank": 11.0,
+          "queries": 1000,
+          "candidates": 200,
+          "recall_ci95": {
+            "recall@1": [
+              0.089,
+              0.149
+            ],
+            "recall@5": [
+              0.283,
+              0.387
+            ],
+            "recall@10": [
+              0.437,
+              0.551
+            ]
+          }
+        },
+        "audio_to_text": {
+          "recall@1": 0.09,
+          "recall@5": 0.315,
+          "recall@10": 0.405,
+          "median_rank": 14.5,
+          "queries": 200,
+          "candidates": 1000,
+          "recall_ci95": {
+            "recall@1": [
+              0.055,
+              0.135
+            ],
+            "recall@5": [
+              0.255,
+              0.38
+            ],
+            "recall@10": [
+              0.34,
+              0.47
+            ]
+          }
+        }
+      },
+      "selection_lock_sha256": "d99b362e71687b14f2b149c87d5754b722d7490fc4c1741efc2b39ed36679e16",
+      "feature_shas": {
+        "jepa": "eeb0de973fb73d6863471e8f739c9b4eca4b90d9a324c212dc2f674abbfafb83",
+        "clap": "cf7add728b8ec604883b7411e2b8d9a31bbc5a919374368784771cf0dd035a78",
+        "finelap": "dd4859af38510b2cb0c3fea8f2c5627be171838421bed25a535b2596fab3748e"
+      },
+      "validation": {
+        "text_to_audio": {
+          "recall@1": 0.118,
+          "recall@5": 0.309,
+          "recall@10": 0.471,
+          "median_rank": 12.0,
+          "queries": 1000,
+          "candidates": 200
+        },
+        "audio_to_text": {
+          "recall@1": 0.11,
+          "recall@5": 0.28,
+          "recall@10": 0.39,
+          "median_rank": 19.0,
+          "queries": 200,
+          "candidates": 1000
+        }
+      },
+      "scope": "Reserved Clotho gallery, fixed before training; model/map choices sealed before scoring. Upstream overlap unknown."
+    },
+    {
+      "name": "adapter-full-bad-p1-seed23",
+      "family": "adapter",
+      "seed": 23,
+      "arm": "full-bad-p1",
+      "encoder": {
+        "backend": "jepa",
+        "audio_model": "ltuncay/Audio-JEPA-base",
+        "audio_revision": "e5d4bcf5a3ce2ea48fb425869b5a1b68bf1a7017",
+        "text_model": "sentence-transformers/all-mpnet-base-v2",
+        "text_revision": "e8c3b32edf5434bc2275fc9bab85f82640a19130",
+        "text_pooling": "masked-mean-384",
+        "sample_rate": 16000,
+        "text_adapter_sha256": "8fe7f0985a2951d93b08ada6a61044ea945ab4a090bbb7e482c0b4f2721ea99c",
+        "text_adapter_config_sha256": "44d4d248af369a89f71577673e09ae18dbd29fddea2019e3a22ff0773507e86b"
+      },
+      "test": {
+        "text_to_audio": {
+          "recall@1": 0.117,
+          "recall@5": 0.336,
+          "recall@10": 0.498,
+          "median_rank": 11.0,
+          "queries": 1000,
+          "candidates": 200,
+          "recall_ci95": {
+            "recall@1": [
+              0.089,
+              0.149
+            ],
+            "recall@5": [
+              0.283,
+              0.387
+            ],
+            "recall@10": [
+              0.437,
+              0.551
+            ]
+          }
+        },
+        "audio_to_text": {
+          "recall@1": 0.09,
+          "recall@5": 0.315,
+          "recall@10": 0.405,
+          "median_rank": 14.5,
+          "queries": 200,
+          "candidates": 1000,
+          "recall_ci95": {
+            "recall@1": [
+              0.055,
+              0.135
+            ],
+            "recall@5": [
+              0.255,
+              0.38
+            ],
+            "recall@10": [
+              0.34,
+              0.47
+            ]
+          }
+        }
+      },
+      "selection_lock_sha256": "d99b362e71687b14f2b149c87d5754b722d7490fc4c1741efc2b39ed36679e16",
+      "feature_shas": {
+        "jepa": "eeb0de973fb73d6863471e8f739c9b4eca4b90d9a324c212dc2f674abbfafb83",
+        "clap": "cf7add728b8ec604883b7411e2b8d9a31bbc5a919374368784771cf0dd035a78",
+        "finelap": "dd4859af38510b2cb0c3fea8f2c5627be171838421bed25a535b2596fab3748e"
+      },
+      "validation": {
+        "text_to_audio": {
+          "recall@1": 0.118,
+          "recall@5": 0.309,
+          "recall@10": 0.471,
+          "median_rank": 12.0,
+          "queries": 1000,
+          "candidates": 200
+        },
+        "audio_to_text": {
+          "recall@1": 0.11,
+          "recall@5": 0.28,
+          "recall@10": 0.39,
+          "median_rank": 19.0,
+          "queries": 200,
+          "candidates": 1000
+        }
+      },
+      "scope": "Reserved Clotho gallery, fixed before training; model/map choices sealed before scoring. Upstream overlap unknown."
+    },
+    {
+      "name": "adapter-full-bad-p1-seed42",
+      "family": "adapter",
+      "seed": 42,
+      "arm": "full-bad-p1",
+      "encoder": {
+        "backend": "jepa",
+        "audio_model": "ltuncay/Audio-JEPA-base",
+        "audio_revision": "e5d4bcf5a3ce2ea48fb425869b5a1b68bf1a7017",
+        "text_model": "sentence-transformers/all-mpnet-base-v2",
+        "text_revision": "e8c3b32edf5434bc2275fc9bab85f82640a19130",
+        "text_pooling": "masked-mean-384",
+        "sample_rate": 16000,
+        "text_adapter_sha256": "e9a4b61442047219225f1965d27668710b289dc7a78abb89a48f27a249470fcb",
+        "text_adapter_config_sha256": "d87a882c934c2d5f815e000aae181a88a1f0c5ef0556cda771190fad934d5255"
+      },
+      "test": {
+        "text_to_audio": {
+          "recall@1": 0.117,
+          "recall@5": 0.335,
+          "recall@10": 0.499,
+          "median_rank": 11.0,
+          "queries": 1000,
+          "candidates": 200,
+          "recall_ci95": {
+            "recall@1": [
+              0.088,
+              0.149
+            ],
+            "recall@5": [
+              0.282,
+              0.386
+            ],
+            "recall@10": [
+              0.439975,
+              0.55105
+            ]
+          }
+        },
+        "audio_to_text": {
+          "recall@1": 0.09,
+          "recall@5": 0.315,
+          "recall@10": 0.41,
+          "median_rank": 14.0,
+          "queries": 200,
+          "candidates": 1000,
+          "recall_ci95": {
+            "recall@1": [
+              0.055,
+              0.135
+            ],
+            "recall@5": [
+              0.255,
+              0.38
+            ],
+            "recall@10": [
+              0.345,
+              0.475
+            ]
+          }
+        }
+      },
+      "selection_lock_sha256": "d99b362e71687b14f2b149c87d5754b722d7490fc4c1741efc2b39ed36679e16",
+      "feature_shas": {
+        "jepa": "eeb0de973fb73d6863471e8f739c9b4eca4b90d9a324c212dc2f674abbfafb83",
+        "clap": "cf7add728b8ec604883b7411e2b8d9a31bbc5a919374368784771cf0dd035a78",
+        "finelap": "dd4859af38510b2cb0c3fea8f2c5627be171838421bed25a535b2596fab3748e"
+      },
+      "validation": {
+        "text_to_audio": {
+          "recall@1": 0.119,
+          "recall@5": 0.309,
+          "recall@10": 0.47,
+          "median_rank": 12.0,
+          "queries": 1000,
+          "candidates": 200
+        },
+        "audio_to_text": {
+          "recall@1": 0.11,
+          "recall@5": 0.28,
+          "recall@10": 0.385,
+          "median_rank": 18.0,
+          "queries": 200,
+          "candidates": 1000
+        }
+      },
+      "scope": "Reserved Clotho gallery, fixed before training; model/map choices sealed before scoring. Upstream overlap unknown."
+    },
+    {
+      "name": "adapter-pilot-good-p1-seed7",
+      "family": "adapter",
+      "seed": 7,
+      "arm": "pilot-good-p1",
+      "encoder": {
+        "backend": "jepa",
+        "audio_model": "ltuncay/Audio-JEPA-base",
+        "audio_revision": "e5d4bcf5a3ce2ea48fb425869b5a1b68bf1a7017",
+        "text_model": "sentence-transformers/all-mpnet-base-v2",
+        "text_revision": "e8c3b32edf5434bc2275fc9bab85f82640a19130",
+        "text_pooling": "masked-mean-384",
+        "sample_rate": 16000,
+        "text_adapter_sha256": "25f5c7b58614c43508dc38f0b21b3685be33b2428bd39228701e65d9777732f2",
+        "text_adapter_config_sha256": "5aaaf2ef8daaf4657506df9401a23858a8ce6cc2ca038374954d732956725106"
+      },
+      "test": {
+        "text_to_audio": {
+          "recall@1": 0.117,
+          "recall@5": 0.336,
+          "recall@10": 0.498,
+          "median_rank": 11.0,
+          "queries": 1000,
+          "candidates": 200,
+          "recall_ci95": {
+            "recall@1": [
+              0.089,
+              0.149
+            ],
+            "recall@5": [
+              0.283,
+              0.387
+            ],
+            "recall@10": [
+              0.437,
+              0.551
+            ]
+          }
+        },
+        "audio_to_text": {
+          "recall@1": 0.09,
+          "recall@5": 0.315,
+          "recall@10": 0.405,
+          "median_rank": 14.5,
+          "queries": 200,
+          "candidates": 1000,
+          "recall_ci95": {
+            "recall@1": [
+              0.055,
+              0.135
+            ],
+            "recall@5": [
+              0.255,
+              0.38
+            ],
+            "recall@10": [
+              0.34,
+              0.47
+            ]
+          }
+        }
+      },
+      "selection_lock_sha256": "d99b362e71687b14f2b149c87d5754b722d7490fc4c1741efc2b39ed36679e16",
+      "feature_shas": {
+        "jepa": "eeb0de973fb73d6863471e8f739c9b4eca4b90d9a324c212dc2f674abbfafb83",
+        "clap": "cf7add728b8ec604883b7411e2b8d9a31bbc5a919374368784771cf0dd035a78",
+        "finelap": "dd4859af38510b2cb0c3fea8f2c5627be171838421bed25a535b2596fab3748e"
+      },
+      "validation": {
+        "text_to_audio": {
+          "recall@1": 0.118,
+          "recall@5": 0.309,
+          "recall@10": 0.471,
+          "median_rank": 12.0,
+          "queries": 1000,
+          "candidates": 200
+        },
+        "audio_to_text": {
+          "recall@1": 0.11,
+          "recall@5": 0.28,
+          "recall@10": 0.39,
+          "median_rank": 19.0,
+          "queries": 200,
+          "candidates": 1000
+        }
+      },
+      "scope": "Reserved Clotho gallery, fixed before training; model/map choices sealed before scoring. Upstream overlap unknown."
+    },
+    {
+      "name": "adapter-pilot-good-p1-seed23",
+      "family": "adapter",
+      "seed": 23,
+      "arm": "pilot-good-p1",
+      "encoder": {
+        "backend": "jepa",
+        "audio_model": "ltuncay/Audio-JEPA-base",
+        "audio_revision": "e5d4bcf5a3ce2ea48fb425869b5a1b68bf1a7017",
+        "text_model": "sentence-transformers/all-mpnet-base-v2",
+        "text_revision": "e8c3b32edf5434bc2275fc9bab85f82640a19130",
+        "text_pooling": "masked-mean-384",
+        "sample_rate": 16000,
+        "text_adapter_sha256": "8fe7f0985a2951d93b08ada6a61044ea945ab4a090bbb7e482c0b4f2721ea99c",
+        "text_adapter_config_sha256": "fb5da7cb38a4aae3e10bac9452004c2df75b7b39967e923c82093a1a77ef8329"
+      },
+      "test": {
+        "text_to_audio": {
+          "recall@1": 0.117,
+          "recall@5": 0.336,
+          "recall@10": 0.498,
+          "median_rank": 11.0,
+          "queries": 1000,
+          "candidates": 200,
+          "recall_ci95": {
+            "recall@1": [
+              0.089,
+              0.149
+            ],
+            "recall@5": [
+              0.283,
+              0.387
+            ],
+            "recall@10": [
+              0.437,
+              0.551
+            ]
+          }
+        },
+        "audio_to_text": {
+          "recall@1": 0.09,
+          "recall@5": 0.315,
+          "recall@10": 0.405,
+          "median_rank": 14.5,
+          "queries": 200,
+          "candidates": 1000,
+          "recall_ci95": {
+            "recall@1": [
+              0.055,
+              0.135
+            ],
+            "recall@5": [
+              0.255,
+              0.38
+            ],
+            "recall@10": [
+              0.34,
+              0.47
+            ]
+          }
+        }
+      },
+      "selection_lock_sha256": "d99b362e71687b14f2b149c87d5754b722d7490fc4c1741efc2b39ed36679e16",
+      "feature_shas": {
+        "jepa": "eeb0de973fb73d6863471e8f739c9b4eca4b90d9a324c212dc2f674abbfafb83",
+        "clap": "cf7add728b8ec604883b7411e2b8d9a31bbc5a919374368784771cf0dd035a78",
+        "finelap": "dd4859af38510b2cb0c3fea8f2c5627be171838421bed25a535b2596fab3748e"
+      },
+      "validation": {
+        "text_to_audio": {
+          "recall@1": 0.118,
+          "recall@5": 0.309,
+          "recall@10": 0.471,
+          "median_rank": 12.0,
+          "queries": 1000,
+          "candidates": 200
+        },
+        "audio_to_text": {
+          "recall@1": 0.11,
+          "recall@5": 0.28,
+          "recall@10": 0.39,
+          "median_rank": 19.0,
+          "queries": 200,
+          "candidates": 1000
+        }
+      },
+      "scope": "Reserved Clotho gallery, fixed before training; model/map choices sealed before scoring. Upstream overlap unknown."
+    },
+    {
+      "name": "adapter-pilot-good-p1-seed42",
+      "family": "adapter",
+      "seed": 42,
+      "arm": "pilot-good-p1",
+      "encoder": {
+        "backend": "jepa",
+        "audio_model": "ltuncay/Audio-JEPA-base",
+        "audio_revision": "e5d4bcf5a3ce2ea48fb425869b5a1b68bf1a7017",
+        "text_model": "sentence-transformers/all-mpnet-base-v2",
+        "text_revision": "e8c3b32edf5434bc2275fc9bab85f82640a19130",
+        "text_pooling": "masked-mean-384",
+        "sample_rate": 16000,
+        "text_adapter_sha256": "33a229aaa019f9d0ac10f22f40958808bd20d209ef4d3ecec3ec49ad67a7c578",
+        "text_adapter_config_sha256": "b937cba5db29eb3706259a2840004b3770dfcf09c369613c48b7c554d381c64a"
+      },
+      "test": {
+        "text_to_audio": {
+          "recall@1": 0.117,
+          "recall@5": 0.336,
+          "recall@10": 0.498,
+          "median_rank": 11.0,
+          "queries": 1000,
+          "candidates": 200,
+          "recall_ci95": {
+            "recall@1": [
+              0.089,
+              0.149
+            ],
+            "recall@5": [
+              0.283,
+              0.387
+            ],
+            "recall@10": [
+              0.437,
+              0.551
+            ]
+          }
+        },
+        "audio_to_text": {
+          "recall@1": 0.09,
+          "recall@5": 0.315,
+          "recall@10": 0.405,
+          "median_rank": 14.5,
+          "queries": 200,
+          "candidates": 1000,
+          "recall_ci95": {
+            "recall@1": [
+              0.055,
+              0.135
+            ],
+            "recall@5": [
+              0.255,
+              0.38
+            ],
+            "recall@10": [
+              0.34,
+              0.47
+            ]
+          }
+        }
+      },
+      "selection_lock_sha256": "d99b362e71687b14f2b149c87d5754b722d7490fc4c1741efc2b39ed36679e16",
+      "feature_shas": {
+        "jepa": "eeb0de973fb73d6863471e8f739c9b4eca4b90d9a324c212dc2f674abbfafb83",
+        "clap": "cf7add728b8ec604883b7411e2b8d9a31bbc5a919374368784771cf0dd035a78",
+        "finelap": "dd4859af38510b2cb0c3fea8f2c5627be171838421bed25a535b2596fab3748e"
+      },
+      "validation": {
+        "text_to_audio": {
+          "recall@1": 0.118,
+          "recall@5": 0.309,
+          "recall@10": 0.471,
+          "median_rank": 12.0,
+          "queries": 1000,
+          "candidates": 200
+        },
+        "audio_to_text": {
+          "recall@1": 0.11,
+          "recall@5": 0.28,
+          "recall@10": 0.39,
+          "median_rank": 19.0,
+          "queries": 200,
+          "candidates": 1000
+        }
+      },
+      "scope": "Reserved Clotho gallery, fixed before training; model/map choices sealed before scoring. Upstream overlap unknown."
+    },
+    {
+      "name": "mpnet",
+      "family": "mpnet",
+      "seed": null,
+      "arm": null,
+      "encoder": {
+        "backend": "jepa",
+        "audio_model": "ltuncay/Audio-JEPA-base",
+        "audio_revision": "e5d4bcf5a3ce2ea48fb425869b5a1b68bf1a7017",
+        "text_model": "sentence-transformers/all-mpnet-base-v2",
+        "text_revision": "e8c3b32edf5434bc2275fc9bab85f82640a19130",
+        "text_pooling": "masked-mean-384",
+        "sample_rate": 16000
+      },
+      "test": {
+        "text_to_audio": {
+          "recall@1": 0.117,
+          "recall@5": 0.336,
+          "recall@10": 0.498,
+          "median_rank": 11.0,
+          "queries": 1000,
+          "candidates": 200,
+          "recall_ci95": {
+            "recall@1": [
+              0.089,
+              0.149
+            ],
+            "recall@5": [
+              0.283,
+              0.387
+            ],
+            "recall@10": [
+              0.437,
+              0.551
+            ]
+          }
+        },
+        "audio_to_text": {
+          "recall@1": 0.09,
+          "recall@5": 0.315,
+          "recall@10": 0.405,
+          "median_rank": 14.5,
+          "queries": 200,
+          "candidates": 1000,
+          "recall_ci95": {
+            "recall@1": [
+              0.055,
+              0.135
+            ],
+            "recall@5": [
+              0.255,
+              0.38
+            ],
+            "recall@10": [
+              0.34,
+              0.47
+            ]
+          }
+        }
+      },
+      "selection_lock_sha256": "d99b362e71687b14f2b149c87d5754b722d7490fc4c1741efc2b39ed36679e16",
+      "feature_shas": {
+        "jepa": "eeb0de973fb73d6863471e8f739c9b4eca4b90d9a324c212dc2f674abbfafb83",
+        "clap": "cf7add728b8ec604883b7411e2b8d9a31bbc5a919374368784771cf0dd035a78",
+        "finelap": "dd4859af38510b2cb0c3fea8f2c5627be171838421bed25a535b2596fab3748e"
+      },
+      "validation": {
+        "text_to_audio": {
+          "recall@1": 0.118,
+          "recall@5": 0.309,
+          "recall@10": 0.471,
+          "median_rank": 12.0,
+          "queries": 1000,
+          "candidates": 200
+        },
+        "audio_to_text": {
+          "recall@1": 0.11,
+          "recall@5": 0.28,
+          "recall@10": 0.39,
+          "median_rank": 19.0,
+          "queries": 200,
+          "candidates": 1000
+        }
+      },
+      "scope": "Reserved Clotho gallery, fixed before training; model/map choices sealed before scoring. Upstream overlap unknown."
+    },
+    {
+      "name": "clap",
+      "family": "native",
+      "seed": null,
+      "arm": null,
+      "encoder": {
+        "backend": "clap",
+        "model": "laion/clap-htsat-unfused",
+        "revision": "8fa0f1c6d0433df6e97c127f64b2a1d6c0dcda8a"
+      },
+      "test": {
+        "text_to_audio": {
+          "recall@1": 0.344,
+          "recall@5": 0.702,
+          "recall@10": 0.815,
+          "median_rank": 3.0,
+          "queries": 1000,
+          "candidates": 200,
+          "recall_ci95": {
+            "recall@1": [
+              0.297,
+              0.388025
+            ],
+            "recall@5": [
+              0.656,
+              0.7450249999999999
+            ],
+            "recall@10": [
+              0.774975,
+              0.852
+            ]
+          }
+        },
+        "audio_to_text": {
+          "recall@1": 0.435,
+          "recall@5": 0.755,
+          "recall@10": 0.85,
+          "median_rank": 2.0,
+          "queries": 200,
+          "candidates": 1000,
+          "recall_ci95": {
+            "recall@1": [
+              0.365,
+              0.5
+            ],
+            "recall@5": [
+              0.695,
+              0.815
+            ],
+            "recall@10": [
+              0.799875,
+              0.895
+            ]
+          }
+        }
+      },
+      "selection_lock_sha256": "d99b362e71687b14f2b149c87d5754b722d7490fc4c1741efc2b39ed36679e16",
+      "feature_shas": {
+        "jepa": "eeb0de973fb73d6863471e8f739c9b4eca4b90d9a324c212dc2f674abbfafb83",
+        "clap": "cf7add728b8ec604883b7411e2b8d9a31bbc5a919374368784771cf0dd035a78",
+        "finelap": "dd4859af38510b2cb0c3fea8f2c5627be171838421bed25a535b2596fab3748e"
+      },
+      "validation": null,
+      "scope": "Reserved Clotho gallery, fixed before training; model/map choices sealed before scoring. Upstream overlap unknown."
+    },
+    {
+      "name": "finelap",
+      "family": "native",
+      "seed": null,
+      "arm": null,
+      "encoder": {
+        "backend": "finelap",
+        "model": "AndreasXi/FineLAP",
+        "revision": "b419aa22947d29907a5567f21b81bf3b39a40449",
+        "text_model": "FacebookAI/roberta-base",
+        "text_revision": "e2da8e2f811d1448a5b465c236feacd80ffbac7b",
+        "frontend": "kaldi128-1024-frames-v1",
+        "pooling": "global"
+      },
+      "test": {
+        "text_to_audio": {
+          "recall@1": 0.38,
+          "recall@5": 0.725,
+          "recall@10": 0.852,
+          "median_rank": 2.0,
+          "queries": 1000,
+          "candidates": 200,
+          "recall_ci95": {
+            "recall@1": [
+              0.332,
+              0.431025
+            ],
+            "recall@5": [
+              0.682,
+              0.767025
+            ],
+            "recall@10": [
+              0.815,
+              0.888025
+            ]
+          }
+        },
+        "audio_to_text": {
+          "recall@1": 0.49,
+          "recall@5": 0.82,
+          "recall@10": 0.895,
+          "median_rank": 2.0,
+          "queries": 200,
+          "candidates": 1000,
+          "recall_ci95": {
+            "recall@1": [
+              0.42,
+              0.555
+            ],
+            "recall@5": [
+              0.765,
+              0.875
+            ],
+            "recall@10": [
+              0.85,
+              0.935
+            ]
+          }
+        }
+      },
+      "selection_lock_sha256": "d99b362e71687b14f2b149c87d5754b722d7490fc4c1741efc2b39ed36679e16",
+      "feature_shas": {
+        "jepa": "eeb0de973fb73d6863471e8f739c9b4eca4b90d9a324c212dc2f674abbfafb83",
+        "clap": "cf7add728b8ec604883b7411e2b8d9a31bbc5a919374368784771cf0dd035a78",
+        "finelap": "dd4859af38510b2cb0c3fea8f2c5627be171838421bed25a535b2596fab3748e"
+      },
+      "validation": null,
+      "scope": "Reserved Clotho gallery, fixed before training; model/map choices sealed before scoring. Upstream overlap unknown."
+    }
+  ],
+  "selected_choices": [
+    {
+      "name": "corrected-seed7",
+      "family": "corrected",
+      "encoder": {
+        "backend": "jepa",
+        "audio_model": "ltuncay/Audio-JEPA-base",
+        "audio_revision": "e5d4bcf5a3ce2ea48fb425869b5a1b68bf1a7017",
+        "text_model": "sound-bridge/text-jepa",
+        "text_revision": "bb2ab2282c6dc6da0a4b339d3cacf7768ebfede05acc3e87fc008a6a096b07f7",
+        "text_pooling": "mean",
+        "sample_rate": 16000,
+        "text_layer": 0,
+        "text_config_sha256": "ef7591b8816bb6c30dfc8ea166235f667b629e5d902ad2ae55a0792a98853b40"
+      },
+      "seed": 7,
+      "representation": {
+        "layer": 0,
+        "pooling": "mean"
+      },
+      "selected": {
+        "method": "ridge",
+        "parameter": 1.0,
+        "validation": {
+          "text_to_audio": {
+            "recall@1": 0.034,
+            "recall@5": 0.12,
+            "recall@10": 0.196,
+            "median_rank": 41.0,
+            "queries": 1000,
+            "candidates": 200
+          },
+          "audio_to_text": {
+            "recall@1": 0.06,
+            "recall@5": 0.16,
+            "recall@10": 0.22,
+            "median_rank": 42.0,
+            "queries": 200,
+            "candidates": 1000
+          }
+        }
+      },
+      "validation": {
+        "text_to_audio": {
+          "recall@1": 0.034,
+          "recall@5": 0.12,
+          "recall@10": 0.196,
+          "median_rank": 41.0,
+          "queries": 1000,
+          "candidates": 200
+        },
+        "audio_to_text": {
+          "recall@1": 0.06,
+          "recall@5": 0.16,
+          "recall@10": 0.22,
+          "median_rank": 42.0,
+          "queries": 200,
+          "candidates": 1000
+        }
+      },
+      "training": {
+        "config": {
+          "tokenizer": "sentence-transformers/all-mpnet-base-v2",
+          "tokenizer_revision": "e8c3b32edf5434bc2275fc9bab85f82640a19130",
+          "width": 96,
+          "layers": 2,
+          "heads": 4,
+          "projector_width": 256,
+          "projection": 64,
+          "max_length": 64,
+          "global_views": 2,
+          "local_views": 2,
+          "mask_ratio": 0.15,
+          "sigreg_weight": 0.02,
+          "slices": 128,
+          "batch_size": 128,
+          "learning_rate": 0.0005,
+          "epochs": 60,
+          "seed": 7,
+          "threads": 4,
+          "validation_every": 5,
+          "checkpoint_representations": [
+            "-1_cls",
+            "-1_mean",
+            "0_mean",
+            "1_cls",
+            "1_mean",
+            "projector"
+          ],
+          "keep_epoch_checkpoints": true
+        },
+        "good_views": true,
+        "manifest_sha": "d09f8f0bd78156f661bc98b11d033428f0e251aabb2721d014478733ec635e53",
+        "epochs_completed": 60,
+        "steps": 480,
+        "seconds_this_invocation": 48222.646363399996,
+        "parameter_count": 3268896,
+        "peak_memory_bytes": 838160384,
+        "best_validation_recall1": 0.034,
+        "training_recordings": 1000,
+        "training_captions": 5000,
+        "tokenizer_pretrained": true,
+        "encoder_pretrained": false,
+        "audio_seen_in_training": false,
+        "test_seen_in_training_or_selection": false,
+        "objective": "Per-view sliced Gaussian SIGReg + global-view mean invariance",
+        "weights_sha256": "bb2ab2282c6dc6da0a4b339d3cacf7768ebfede05acc3e87fc008a6a096b07f7"
+      },
+      "training_checkpoint_probe": {
+        "epoch": 35,
+        "representation": "0_mean",
+        "validation": {
+          "text_to_audio": {
+            "recall@1": 0.034,
+            "recall@5": 0.12,
+            "recall@10": 0.196,
+            "median_rank": 41.0,
+            "queries": 1000,
+            "candidates": 200
+          },
+          "audio_to_text": {
+            "recall@1": 0.06,
+            "recall@5": 0.16,
+            "recall@10": 0.22,
+            "median_rank": 42.0,
+            "queries": 200,
+            "candidates": 1000
+          }
+        },
+        "caption_recall1": 0.497,
+        "raw_geometry": {
+          "rows": 1000,
+          "dimensions": 96,
+          "effective_rank": 58.54046088424812,
+          "participation_ratio": 35.524363108751544,
+          "norm_mean": 6.374591354045335,
+          "mean_coordinate_std": 0.14170073542094863,
+          "numerical_rank": 96,
+          "variance_90_dimensions": 63
+        },
+        "checkpoint": "best-0_mean.safetensors",
+        "checkpoint_selection": "Joint validation checkpoint/representation selection; fixed train-fitted ridge alpha=1"
+      },
+      "checkpoint_representations": {
+        "-1_cls": {
+          "epoch": 15,
+          "representation": "-1_cls",
+          "validation": {
+            "text_to_audio": {
+              "recall@1": 0.023,
+              "recall@5": 0.077,
+              "recall@10": 0.127,
+              "median_rank": 61.0,
+              "queries": 1000,
+              "candidates": 200
+            },
+            "audio_to_text": {
+              "recall@1": 0.02,
+              "recall@5": 0.12,
+              "recall@10": 0.2,
+              "median_rank": 55.5,
+              "queries": 200,
+              "candidates": 1000
+            }
+          },
+          "caption_recall1": 0.344,
+          "raw_geometry": {
+            "rows": 1000,
+            "dimensions": 96,
+            "effective_rank": 19.883420601637262,
+            "participation_ratio": 10.60651264099972,
+            "norm_mean": 9.78759672592108,
+            "mean_coordinate_std": 0.015485604434588893,
+            "numerical_rank": 96,
+            "variance_90_dimensions": 23
+          },
+          "checkpoint": "best--1_cls.safetensors"
+        },
+        "-1_mean": {
+          "epoch": 35,
+          "representation": "-1_mean",
+          "validation": {
+            "text_to_audio": {
+              "recall@1": 0.032,
+              "recall@5": 0.104,
+              "recall@10": 0.203,
+              "median_rank": 42.0,
+              "queries": 1000,
+              "candidates": 200
+            },
+            "audio_to_text": {
+              "recall@1": 0.055,
+              "recall@5": 0.16,
+              "recall@10": 0.215,
+              "median_rank": 45.0,
+              "queries": 200,
+              "candidates": 1000
+            }
+          },
+          "caption_recall1": 0.49,
+          "raw_geometry": {
+            "rows": 1000,
+            "dimensions": 96,
+            "effective_rank": 56.21329531713748,
+            "participation_ratio": 33.19114782737773,
+            "norm_mean": 5.629614080770748,
+            "mean_coordinate_std": 0.15160299465952193,
+            "numerical_rank": 96,
+            "variance_90_dimensions": 61
+          },
+          "checkpoint": "best--1_mean.safetensors"
+        },
+        "0_mean": {
+          "epoch": 35,
+          "representation": "0_mean",
+          "validation": {
+            "text_to_audio": {
+              "recall@1": 0.034,
+              "recall@5": 0.12,
+              "recall@10": 0.196,
+              "median_rank": 41.0,
+              "queries": 1000,
+              "candidates": 200
+            },
+            "audio_to_text": {
+              "recall@1": 0.06,
+              "recall@5": 0.16,
+              "recall@10": 0.22,
+              "median_rank": 42.0,
+              "queries": 200,
+              "candidates": 1000
+            }
+          },
+          "caption_recall1": 0.497,
+          "raw_geometry": {
+            "rows": 1000,
+            "dimensions": 96,
+            "effective_rank": 58.54046088424812,
+            "participation_ratio": 35.524363108751544,
+            "norm_mean": 6.374591354045335,
+            "mean_coordinate_std": 0.14170073542094863,
+            "numerical_rank": 96,
+            "variance_90_dimensions": 63
+          },
+          "checkpoint": "best-0_mean.safetensors"
+        },
+        "1_cls": {
+          "epoch": 1,
+          "representation": "1_cls",
+          "validation": {
+            "text_to_audio": {
+              "recall@1": 0.023,
+              "recall@5": 0.085,
+              "recall@10": 0.155,
+              "median_rank": 60.5,
+              "queries": 1000,
+              "candidates": 200
+            },
+            "audio_to_text": {
+              "recall@1": 0.03,
+              "recall@5": 0.11,
+              "recall@10": 0.16,
+              "median_rank": 64.0,
+              "queries": 200,
+              "candidates": 1000
+            }
+          },
+          "caption_recall1": 0.399,
+          "raw_geometry": {
+            "rows": 1000,
+            "dimensions": 96,
+            "effective_rank": 28.428277653361935,
+            "participation_ratio": 16.37437424768428,
+            "norm_mean": 9.798031740478917,
+            "mean_coordinate_std": 0.005406299351569999,
+            "numerical_rank": 96,
+            "variance_90_dimensions": 29
+          },
+          "checkpoint": "best-1_cls.safetensors"
+        },
+        "1_mean": {
+          "epoch": 45,
+          "representation": "1_mean",
+          "validation": {
+            "text_to_audio": {
+              "recall@1": 0.033,
+              "recall@5": 0.115,
+              "recall@10": 0.2,
+              "median_rank": 41.0,
+              "queries": 1000,
+              "candidates": 200
+            },
+            "audio_to_text": {
+              "recall@1": 0.045,
+              "recall@5": 0.135,
+              "recall@10": 0.215,
+              "median_rank": 43.5,
+              "queries": 200,
+              "candidates": 1000
+            }
+          },
+          "caption_recall1": 0.496,
+          "raw_geometry": {
+            "rows": 1000,
+            "dimensions": 96,
+            "effective_rank": 57.39100975860832,
+            "participation_ratio": 34.44376069879365,
+            "norm_mean": 5.970345878441205,
+            "mean_coordinate_std": 0.1469170800640152,
+            "numerical_rank": 96,
+            "variance_90_dimensions": 62
+          },
+          "checkpoint": "best-1_mean.safetensors"
+        },
+        "projector": {
+          "epoch": 25,
+          "representation": "projector",
+          "validation": {
+            "text_to_audio": {
+              "recall@1": 0.021,
+              "recall@5": 0.081,
+              "recall@10": 0.145,
+              "median_rank": 66.0,
+              "queries": 1000,
+              "candidates": 200
+            },
+            "audio_to_text": {
+              "recall@1": 0.025,
+              "recall@5": 0.095,
+              "recall@10": 0.14,
+              "median_rank": 64.0,
+              "queries": 200,
+              "candidates": 1000
+            }
+          },
+          "caption_recall1": 0.222,
+          "raw_geometry": {
+            "rows": 1000,
+            "dimensions": 64,
+            "effective_rank": 8.622839259248241,
+            "participation_ratio": 4.971292988456493,
+            "norm_mean": 5.62670261454705,
+            "mean_coordinate_std": 0.040814199498107426,
+            "numerical_rank": 64,
+            "variance_90_dimensions": 9
+          },
+          "checkpoint": "best-projector.safetensors"
+        }
+      }
+    },
+    {
+      "name": "old-text-seed7",
+      "family": "old_text",
+      "encoder": {
+        "backend": "jepa",
+        "audio_model": "ltuncay/Audio-JEPA-base",
+        "audio_revision": "e5d4bcf5a3ce2ea48fb425869b5a1b68bf1a7017",
+        "text_model": "sound-bridge/text-jepa",
+        "text_revision": "5800fced22e562bc972bf1980d8873180d8a26471991cf7e149245360308e5c7",
+        "text_pooling": "mean",
+        "sample_rate": 16000,
+        "text_layer": 0,
+        "text_config_sha256": "8239989098ada6a0b68ce350e101310a17e90da5539ea41d6c23648fa86b2256"
+      },
+      "seed": 7,
+      "representation": {
+        "layer": 0,
+        "pooling": "mean"
+      },
+      "validation": {
+        "text_to_audio": {
+          "recall@1": 0.032,
+          "recall@5": 0.106,
+          "recall@10": 0.181,
+          "median_rank": 47.0,
+          "queries": 1000,
+          "candidates": 200
+        },
+        "audio_to_text": {
+          "recall@1": 0.04,
+          "recall@5": 0.125,
+          "recall@10": 0.23,
+          "median_rank": 44.5,
+          "queries": 200,
+          "candidates": 1000
+        }
+      }
+    },
+    {
+      "name": "corrected-seed23",
+      "family": "corrected",
+      "encoder": {
+        "backend": "jepa",
+        "audio_model": "ltuncay/Audio-JEPA-base",
+        "audio_revision": "e5d4bcf5a3ce2ea48fb425869b5a1b68bf1a7017",
+        "text_model": "sound-bridge/text-jepa",
+        "text_revision": "77eafbbfef656e5e5b4129e6c06a7b072d9de8038b2751a1a6fe2805a9070e39",
+        "text_pooling": "mean",
+        "sample_rate": 16000,
+        "text_layer": 0,
+        "text_config_sha256": "747f977355dcffd9927e00a106e13f8f5ac7365c0b42d79a746ceefddea1a2ff"
+      },
+      "seed": 23,
+      "representation": {
+        "layer": 0,
+        "pooling": "mean"
+      },
+      "selected": {
+        "method": "ridge",
+        "parameter": 1.0,
+        "validation": {
+          "text_to_audio": {
+            "recall@1": 0.042,
+            "recall@5": 0.121,
+            "recall@10": 0.187,
+            "median_rank": 45.0,
+            "queries": 1000,
+            "candidates": 200
+          },
+          "audio_to_text": {
+            "recall@1": 0.04,
+            "recall@5": 0.15,
+            "recall@10": 0.24,
+            "median_rank": 37.0,
+            "queries": 200,
+            "candidates": 1000
+          }
+        }
+      },
+      "validation": {
+        "text_to_audio": {
+          "recall@1": 0.042,
+          "recall@5": 0.121,
+          "recall@10": 0.187,
+          "median_rank": 45.0,
+          "queries": 1000,
+          "candidates": 200
+        },
+        "audio_to_text": {
+          "recall@1": 0.04,
+          "recall@5": 0.15,
+          "recall@10": 0.24,
+          "median_rank": 37.0,
+          "queries": 200,
+          "candidates": 1000
+        }
+      },
+      "training": {
+        "config": {
+          "tokenizer": "sentence-transformers/all-mpnet-base-v2",
+          "tokenizer_revision": "e8c3b32edf5434bc2275fc9bab85f82640a19130",
+          "width": 96,
+          "layers": 2,
+          "heads": 4,
+          "projector_width": 256,
+          "projection": 64,
+          "max_length": 64,
+          "global_views": 2,
+          "local_views": 2,
+          "mask_ratio": 0.15,
+          "sigreg_weight": 0.02,
+          "slices": 128,
+          "batch_size": 128,
+          "learning_rate": 0.0005,
+          "epochs": 60,
+          "seed": 23,
+          "threads": 4,
+          "validation_every": 5,
+          "checkpoint_representations": [
+            "-1_cls",
+            "-1_mean",
+            "0_mean",
+            "1_cls",
+            "1_mean",
+            "projector"
+          ],
+          "keep_epoch_checkpoints": true
+        },
+        "good_views": true,
+        "manifest_sha": "d09f8f0bd78156f661bc98b11d033428f0e251aabb2721d014478733ec635e53",
+        "epochs_completed": 60,
+        "steps": 480,
+        "seconds_this_invocation": 48222.6674102,
+        "parameter_count": 3268896,
+        "peak_memory_bytes": 842076160,
+        "best_validation_recall1": 0.042,
+        "training_recordings": 1000,
+        "training_captions": 5000,
+        "tokenizer_pretrained": true,
+        "encoder_pretrained": false,
+        "audio_seen_in_training": false,
+        "test_seen_in_training_or_selection": false,
+        "objective": "Per-view sliced Gaussian SIGReg + global-view mean invariance",
+        "weights_sha256": "a292549cb18b6ecd4d9ed507cb026b123fd4a14e74afee88bbb9ff421045322f"
+      },
+      "training_checkpoint_probe": {
+        "epoch": 5,
+        "representation": "1_mean",
+        "validation": {
+          "text_to_audio": {
+            "recall@1": 0.042,
+            "recall@5": 0.114,
+            "recall@10": 0.191,
+            "median_rank": 42.0,
+            "queries": 1000,
+            "candidates": 200
+          },
+          "audio_to_text": {
+            "recall@1": 0.03,
+            "recall@5": 0.135,
+            "recall@10": 0.23,
+            "median_rank": 35.5,
+            "queries": 200,
+            "candidates": 1000
+          }
+        },
+        "caption_recall1": 0.505,
+        "raw_geometry": {
+          "rows": 1000,
+          "dimensions": 96,
+          "effective_rank": 59.60420435776803,
+          "participation_ratio": 36.6723610445351,
+          "norm_mean": 5.920842545092655,
+          "mean_coordinate_std": 0.14310802542716106,
+          "numerical_rank": 96,
+          "variance_90_dimensions": 64
+        },
+        "checkpoint": "best-1_mean.safetensors",
+        "checkpoint_selection": "Joint validation checkpoint/representation selection; fixed train-fitted ridge alpha=1"
+      },
+      "checkpoint_representations": {
+        "-1_cls": {
+          "epoch": 1,
+          "representation": "-1_cls",
+          "validation": {
+            "text_to_audio": {
+              "recall@1": 0.024,
+              "recall@5": 0.087,
+              "recall@10": 0.141,
+              "median_rank": 55.0,
+              "queries": 1000,
+              "candidates": 200
+            },
+            "audio_to_text": {
+              "recall@1": 0.015,
+              "recall@5": 0.13,
+              "recall@10": 0.19,
+              "median_rank": 55.0,
+              "queries": 200,
+              "candidates": 1000
+            }
+          },
+          "caption_recall1": 0.428,
+          "raw_geometry": {
+            "rows": 1000,
+            "dimensions": 96,
+            "effective_rank": 37.50546176991028,
+            "participation_ratio": 25.476492368929794,
+            "norm_mean": 9.797626064231357,
+            "mean_coordinate_std": 0.007685410113201962,
+            "numerical_rank": 96,
+            "variance_90_dimensions": 35
+          },
+          "checkpoint": "best--1_cls.safetensors"
+        },
+        "-1_mean": {
+          "epoch": 5,
+          "representation": "-1_mean",
+          "validation": {
+            "text_to_audio": {
+              "recall@1": 0.041,
+              "recall@5": 0.108,
+              "recall@10": 0.191,
+              "median_rank": 43.0,
+              "queries": 1000,
+              "candidates": 200
+            },
+            "audio_to_text": {
+              "recall@1": 0.03,
+              "recall@5": 0.15,
+              "recall@10": 0.23,
+              "median_rank": 37.5,
+              "queries": 200,
+              "candidates": 1000
+            }
+          },
+          "caption_recall1": 0.5,
+          "raw_geometry": {
+            "rows": 1000,
+            "dimensions": 96,
+            "effective_rank": 59.17817923716827,
+            "participation_ratio": 36.32140742880386,
+            "norm_mean": 5.899719252426912,
+            "mean_coordinate_std": 0.1434412256061589,
+            "numerical_rank": 96,
+            "variance_90_dimensions": 63
+          },
+          "checkpoint": "best--1_mean.safetensors"
+        },
+        "0_mean": {
+          "epoch": 15,
+          "representation": "0_mean",
+          "validation": {
+            "text_to_audio": {
+              "recall@1": 0.042,
+              "recall@5": 0.121,
+              "recall@10": 0.187,
+              "median_rank": 45.0,
+              "queries": 1000,
+              "candidates": 200
+            },
+            "audio_to_text": {
+              "recall@1": 0.04,
+              "recall@5": 0.15,
+              "recall@10": 0.24,
+              "median_rank": 37.0,
+              "queries": 200,
+              "candidates": 1000
+            }
+          },
+          "caption_recall1": 0.494,
+          "raw_geometry": {
+            "rows": 1000,
+            "dimensions": 96,
+            "effective_rank": 58.7671379914818,
+            "participation_ratio": 35.45266661734137,
+            "norm_mean": 6.184745163505055,
+            "mean_coordinate_std": 0.1418760211136706,
+            "numerical_rank": 96,
+            "variance_90_dimensions": 63
+          },
+          "checkpoint": "best-0_mean.safetensors"
+        },
+        "1_cls": {
+          "epoch": 30,
+          "representation": "1_cls",
+          "validation": {
+            "text_to_audio": {
+              "recall@1": 0.018,
+              "recall@5": 0.076,
+              "recall@10": 0.123,
+              "median_rank": 58.0,
+              "queries": 1000,
+              "candidates": 200
+            },
+            "audio_to_text": {
+              "recall@1": 0.035,
+              "recall@5": 0.11,
+              "recall@10": 0.165,
+              "median_rank": 74.0,
+              "queries": 200,
+              "candidates": 1000
+            }
+          },
+          "caption_recall1": 0.311,
+          "raw_geometry": {
+            "rows": 1000,
+            "dimensions": 96,
+            "effective_rank": 16.927374241412423,
+            "participation_ratio": 8.756025974030479,
+            "norm_mean": 9.698057666780045,
+            "mean_coordinate_std": 0.011026101944190162,
+            "numerical_rank": 96,
+            "variance_90_dimensions": 20
+          },
+          "checkpoint": "best-1_cls.safetensors"
+        },
+        "1_mean": {
+          "epoch": 5,
+          "representation": "1_mean",
+          "validation": {
+            "text_to_audio": {
+              "recall@1": 0.042,
+              "recall@5": 0.114,
+              "recall@10": 0.191,
+              "median_rank": 42.0,
+              "queries": 1000,
+              "candidates": 200
+            },
+            "audio_to_text": {
+              "recall@1": 0.03,
+              "recall@5": 0.135,
+              "recall@10": 0.23,
+              "median_rank": 35.5,
+              "queries": 200,
+              "candidates": 1000
+            }
+          },
+          "caption_recall1": 0.505,
+          "raw_geometry": {
+            "rows": 1000,
+            "dimensions": 96,
+            "effective_rank": 59.60420435776803,
+            "participation_ratio": 36.6723610445351,
+            "norm_mean": 5.920842545092655,
+            "mean_coordinate_std": 0.14310802542716106,
+            "numerical_rank": 96,
+            "variance_90_dimensions": 64
+          },
+          "checkpoint": "best-1_mean.safetensors"
+        },
+        "projector": {
+          "epoch": 35,
+          "representation": "projector",
+          "validation": {
+            "text_to_audio": {
+              "recall@1": 0.017,
+              "recall@5": 0.071,
+              "recall@10": 0.118,
+              "median_rank": 70.0,
+              "queries": 1000,
+              "candidates": 200
+            },
+            "audio_to_text": {
+              "recall@1": 0.02,
+              "recall@5": 0.075,
+              "recall@10": 0.145,
+              "median_rank": 77.5,
+              "queries": 200,
+              "candidates": 1000
+            }
+          },
+          "caption_recall1": 0.2,
+          "raw_geometry": {
+            "rows": 1000,
+            "dimensions": 64,
+            "effective_rank": 6.887917347499693,
+            "participation_ratio": 3.423309076624475,
+            "norm_mean": 5.99508909978333,
+            "mean_coordinate_std": 0.051837220474386256,
+            "numerical_rank": 64,
+            "variance_90_dimensions": 9
+          },
+          "checkpoint": "best-projector.safetensors"
+        }
+      }
+    },
+    {
+      "name": "old-text-seed23",
+      "family": "old_text",
+      "encoder": {
+        "backend": "jepa",
+        "audio_model": "ltuncay/Audio-JEPA-base",
+        "audio_revision": "e5d4bcf5a3ce2ea48fb425869b5a1b68bf1a7017",
+        "text_model": "sound-bridge/text-jepa",
+        "text_revision": "5bb028650167ecda5bc1624a9fd70e8f9980de541143a0bb0497be8f07f266a4",
+        "text_pooling": "mean",
+        "sample_rate": 16000,
+        "text_layer": 2,
+        "text_config_sha256": "34bda33420c61477a2e7fa0323ef654a2e26a4060bd3619e968012fc8d0abc21"
+      },
+      "seed": 23,
+      "representation": {
+        "layer": 2,
+        "pooling": "mean"
+      },
+      "validation": {
+        "text_to_audio": {
+          "recall@1": 0.034,
+          "recall@5": 0.116,
+          "recall@10": 0.187,
+          "median_rank": 44.0,
+          "queries": 1000,
+          "candidates": 200
+        },
+        "audio_to_text": {
+          "recall@1": 0.025,
+          "recall@5": 0.15,
+          "recall@10": 0.24,
+          "median_rank": 40.5,
+          "queries": 200,
+          "candidates": 1000
+        }
+      }
+    },
+    {
+      "name": "corrected-seed42",
+      "family": "corrected",
+      "encoder": {
+        "backend": "jepa",
+        "audio_model": "ltuncay/Audio-JEPA-base",
+        "audio_revision": "e5d4bcf5a3ce2ea48fb425869b5a1b68bf1a7017",
+        "text_model": "sound-bridge/text-jepa",
+        "text_revision": "2056a9c7c00cf30ed887a8a759dd6f99554a1ae75d8651b4cb459be2f10b3f8e",
+        "text_pooling": "mean",
+        "sample_rate": 16000,
+        "text_layer": -1,
+        "text_config_sha256": "6c61a2b6fae20bb3c9902fa9dac8fa9622ddcb940a0b9a7b80399709d2eefe49"
+      },
+      "seed": 42,
+      "representation": {
+        "layer": -1,
+        "pooling": "mean"
+      },
+      "selected": {
+        "method": "ridge",
+        "parameter": 1.0,
+        "validation": {
+          "text_to_audio": {
+            "recall@1": 0.036,
+            "recall@5": 0.109,
+            "recall@10": 0.185,
+            "median_rank": 44.0,
+            "queries": 1000,
+            "candidates": 200
+          },
+          "audio_to_text": {
+            "recall@1": 0.035,
+            "recall@5": 0.13,
+            "recall@10": 0.24,
+            "median_rank": 41.5,
+            "queries": 200,
+            "candidates": 1000
+          }
+        }
+      },
+      "validation": {
+        "text_to_audio": {
+          "recall@1": 0.036,
+          "recall@5": 0.109,
+          "recall@10": 0.185,
+          "median_rank": 44.0,
+          "queries": 1000,
+          "candidates": 200
+        },
+        "audio_to_text": {
+          "recall@1": 0.035,
+          "recall@5": 0.13,
+          "recall@10": 0.24,
+          "median_rank": 41.5,
+          "queries": 200,
+          "candidates": 1000
+        }
+      },
+      "training": {
+        "config": {
+          "tokenizer": "sentence-transformers/all-mpnet-base-v2",
+          "tokenizer_revision": "e8c3b32edf5434bc2275fc9bab85f82640a19130",
+          "width": 96,
+          "layers": 2,
+          "heads": 4,
+          "projector_width": 256,
+          "projection": 64,
+          "max_length": 64,
+          "global_views": 2,
+          "local_views": 2,
+          "mask_ratio": 0.15,
+          "sigreg_weight": 0.02,
+          "slices": 128,
+          "batch_size": 128,
+          "learning_rate": 0.0005,
+          "epochs": 60,
+          "seed": 42,
+          "threads": 4,
+          "validation_every": 5,
+          "checkpoint_representations": [
+            "-1_cls",
+            "-1_mean",
+            "0_mean",
+            "1_cls",
+            "1_mean",
+            "projector"
+          ],
+          "keep_epoch_checkpoints": true
+        },
+        "good_views": true,
+        "manifest_sha": "d09f8f0bd78156f661bc98b11d033428f0e251aabb2721d014478733ec635e53",
+        "epochs_completed": 60,
+        "steps": 480,
+        "seconds_this_invocation": 767.156323800009,
+        "parameter_count": 3268896,
+        "peak_memory_bytes": 847425536,
+        "best_validation_recall1": 0.036,
+        "training_recordings": 1000,
+        "training_captions": 5000,
+        "tokenizer_pretrained": true,
+        "encoder_pretrained": false,
+        "audio_seen_in_training": false,
+        "test_seen_in_training_or_selection": false,
+        "objective": "Per-view sliced Gaussian SIGReg + global-view mean invariance",
+        "weights_sha256": "2056a9c7c00cf30ed887a8a759dd6f99554a1ae75d8651b4cb459be2f10b3f8e"
+      },
+      "training_checkpoint_probe": {
+        "epoch": 10,
+        "representation": "-1_mean",
+        "validation": {
+          "text_to_audio": {
+            "recall@1": 0.036,
+            "recall@5": 0.109,
+            "recall@10": 0.185,
+            "median_rank": 44.0,
+            "queries": 1000,
+            "candidates": 200
+          },
+          "audio_to_text": {
+            "recall@1": 0.035,
+            "recall@5": 0.13,
+            "recall@10": 0.24,
+            "median_rank": 41.5,
+            "queries": 200,
+            "candidates": 1000
+          }
+        },
+        "caption_recall1": 0.482,
+        "raw_geometry": {
+          "rows": 1000,
+          "dimensions": 96,
+          "effective_rank": 58.94615302856389,
+          "participation_ratio": 36.1961188418322,
+          "norm_mean": 6.716240626471772,
+          "mean_coordinate_std": 0.13426092748288151,
+          "numerical_rank": 96,
+          "variance_90_dimensions": 63
+        },
+        "checkpoint": "best--1_mean.safetensors",
+        "checkpoint_selection": "Joint validation checkpoint/representation selection; fixed train-fitted ridge alpha=1"
+      },
+      "checkpoint_representations": {
+        "-1_cls": {
+          "epoch": 5,
+          "representation": "-1_cls",
+          "validation": {
+            "text_to_audio": {
+              "recall@1": 0.028,
+              "recall@5": 0.089,
+              "recall@10": 0.143,
+              "median_rank": 53.0,
+              "queries": 1000,
+              "candidates": 200
+            },
+            "audio_to_text": {
+              "recall@1": 0.04,
+              "recall@5": 0.135,
+              "recall@10": 0.195,
+              "median_rank": 46.5,
+              "queries": 200,
+              "candidates": 1000
+            }
+          },
+          "caption_recall1": 0.395,
+          "raw_geometry": {
+            "rows": 1000,
+            "dimensions": 96,
+            "effective_rank": 30.122039320373315,
+            "participation_ratio": 17.8148461164091,
+            "norm_mean": 9.811397375852993,
+            "mean_coordinate_std": 0.00810689251930477,
+            "numerical_rank": 96,
+            "variance_90_dimensions": 31
+          },
+          "checkpoint": "best--1_cls.safetensors"
+        },
+        "-1_mean": {
+          "epoch": 10,
+          "representation": "-1_mean",
+          "validation": {
+            "text_to_audio": {
+              "recall@1": 0.036,
+              "recall@5": 0.109,
+              "recall@10": 0.185,
+              "median_rank": 44.0,
+              "queries": 1000,
+              "candidates": 200
+            },
+            "audio_to_text": {
+              "recall@1": 0.035,
+              "recall@5": 0.13,
+              "recall@10": 0.24,
+              "median_rank": 41.5,
+              "queries": 200,
+              "candidates": 1000
+            }
+          },
+          "caption_recall1": 0.482,
+          "raw_geometry": {
+            "rows": 1000,
+            "dimensions": 96,
+            "effective_rank": 58.94615302856389,
+            "participation_ratio": 36.1961188418322,
+            "norm_mean": 6.716240626471772,
+            "mean_coordinate_std": 0.13426092748288151,
+            "numerical_rank": 96,
+            "variance_90_dimensions": 63
+          },
+          "checkpoint": "best--1_mean.safetensors"
+        },
+        "0_mean": {
+          "epoch": 1,
+          "representation": "0_mean",
+          "validation": {
+            "text_to_audio": {
+              "recall@1": 0.034,
+              "recall@5": 0.118,
+              "recall@10": 0.197,
+              "median_rank": 45.0,
+              "queries": 1000,
+              "candidates": 200
+            },
+            "audio_to_text": {
+              "recall@1": 0.035,
+              "recall@5": 0.135,
+              "recall@10": 0.26,
+              "median_rank": 34.5,
+              "queries": 200,
+              "candidates": 1000
+            }
+          },
+          "caption_recall1": 0.482,
+          "raw_geometry": {
+            "rows": 1000,
+            "dimensions": 96,
+            "effective_rank": 61.59639384122816,
+            "participation_ratio": 39.85932010788791,
+            "norm_mean": 6.353176381153321,
+            "mean_coordinate_std": 0.13637500739646455,
+            "numerical_rank": 96,
+            "variance_90_dimensions": 64
+          },
+          "checkpoint": "best-0_mean.safetensors"
+        },
+        "1_cls": {
+          "epoch": 1,
+          "representation": "1_cls",
+          "validation": {
+            "text_to_audio": {
+              "recall@1": 0.032,
+              "recall@5": 0.081,
+              "recall@10": 0.151,
+              "median_rank": 53.0,
+              "queries": 1000,
+              "candidates": 200
+            },
+            "audio_to_text": {
+              "recall@1": 0.03,
+              "recall@5": 0.13,
+              "recall@10": 0.19,
+              "median_rank": 52.0,
+              "queries": 200,
+              "candidates": 1000
+            }
+          },
+          "caption_recall1": 0.39,
+          "raw_geometry": {
+            "rows": 1000,
+            "dimensions": 96,
+            "effective_rank": 31.286349159879123,
+            "participation_ratio": 20.97162776428085,
+            "norm_mean": 9.797609429635182,
+            "mean_coordinate_std": 0.005306805758995832,
+            "numerical_rank": 96,
+            "variance_90_dimensions": 30
+          },
+          "checkpoint": "best-1_cls.safetensors"
+        },
+        "1_mean": {
+          "epoch": 10,
+          "representation": "1_mean",
+          "validation": {
+            "text_to_audio": {
+              "recall@1": 0.035,
+              "recall@5": 0.113,
+              "recall@10": 0.191,
+              "median_rank": 43.0,
+              "queries": 1000,
+              "candidates": 200
+            },
+            "audio_to_text": {
+              "recall@1": 0.04,
+              "recall@5": 0.14,
+              "recall@10": 0.26,
+              "median_rank": 38.5,
+              "queries": 200,
+              "candidates": 1000
+            }
+          },
+          "caption_recall1": 0.488,
+          "raw_geometry": {
+            "rows": 1000,
+            "dimensions": 96,
+            "effective_rank": 59.702457010126246,
+            "participation_ratio": 37.01779327270779,
+            "norm_mean": 6.685877479998507,
+            "mean_coordinate_std": 0.13428499911922553,
+            "numerical_rank": 96,
+            "variance_90_dimensions": 64
+          },
+          "checkpoint": "best-1_mean.safetensors"
+        },
+        "projector": {
+          "epoch": 1,
+          "representation": "projector",
+          "validation": {
+            "text_to_audio": {
+              "recall@1": 0.019,
+              "recall@5": 0.077,
+              "recall@10": 0.133,
+              "median_rank": 60.0,
+              "queries": 1000,
+              "candidates": 200
+            },
+            "audio_to_text": {
+              "recall@1": 0.025,
+              "recall@5": 0.105,
+              "recall@10": 0.21,
+              "median_rank": 60.0,
+              "queries": 200,
+              "candidates": 1000
+            }
+          },
+          "caption_recall1": 0.324,
+          "raw_geometry": {
+            "rows": 1000,
+            "dimensions": 64,
+            "effective_rank": 19.851771630737318,
+            "participation_ratio": 13.435657086364587,
+            "norm_mean": 0.560272856629377,
+            "mean_coordinate_std": 0.0015938903666446818,
+            "numerical_rank": 64,
+            "variance_90_dimensions": 18
+          },
+          "checkpoint": "best-projector.safetensors"
+        }
+      }
+    },
+    {
+      "name": "old-text-seed42",
+      "family": "old_text",
+      "encoder": {
+        "backend": "jepa",
+        "audio_model": "ltuncay/Audio-JEPA-base",
+        "audio_revision": "e5d4bcf5a3ce2ea48fb425869b5a1b68bf1a7017",
+        "text_model": "sound-bridge/text-jepa",
+        "text_revision": "f4988413acc85907b05e799797e2befb237e808a71594a0fa2999c551f9baf8a",
+        "text_pooling": "mean",
+        "sample_rate": 16000,
+        "text_layer": 0,
+        "text_config_sha256": "a60f2c38e75c10f84c819a4dcd6471e3ffa13f29ae636d5e96b5e66a40f2a142"
+      },
+      "seed": 42,
+      "representation": {
+        "layer": 0,
+        "pooling": "mean"
+      },
+      "validation": {
+        "text_to_audio": {
+          "recall@1": 0.034,
+          "recall@5": 0.118,
+          "recall@10": 0.197,
+          "median_rank": 45.0,
+          "queries": 1000,
+          "candidates": 200
+        },
+        "audio_to_text": {
+          "recall@1": 0.035,
+          "recall@5": 0.135,
+          "recall@10": 0.26,
+          "median_rank": 34.5,
+          "queries": 200,
+          "candidates": 1000
+        }
+      }
+    },
+    {
+      "name": "adapter-full-good-p1-seed7",
+      "family": "adapter",
+      "encoder": {
+        "backend": "jepa",
+        "audio_model": "ltuncay/Audio-JEPA-base",
+        "audio_revision": "e5d4bcf5a3ce2ea48fb425869b5a1b68bf1a7017",
+        "text_model": "sentence-transformers/all-mpnet-base-v2",
+        "text_revision": "e8c3b32edf5434bc2275fc9bab85f82640a19130",
+        "text_pooling": "masked-mean-384",
+        "sample_rate": 16000,
+        "text_adapter_sha256": "367e3054c7703a19f048d36ef930265790baa014b10061158c15b4a8d027c8c6",
+        "text_adapter_config_sha256": "11293a7c34f6bf34443986403ddfb7612b4a1380a9607ba2a7a555f10f722f97"
+      },
+      "seed": 7,
+      "arm": "full-good-p1",
+      "representation": {
+        "layer": -1,
+        "pooling": "masked-mean-384+residual"
+      },
+      "selected": {
+        "method": "ridge",
+        "parameter": 1.0,
+        "validation": {
+          "text_to_audio": {
+            "recall@1": 0.122,
+            "recall@5": 0.309,
+            "recall@10": 0.477,
+            "median_rank": 12.0,
+            "queries": 1000,
+            "candidates": 200
+          },
+          "audio_to_text": {
+            "recall@1": 0.11,
+            "recall@5": 0.27,
+            "recall@10": 0.38,
+            "median_rank": 17.0,
+            "queries": 200,
+            "candidates": 1000
+          }
+        }
+      },
+      "validation": {
+        "text_to_audio": {
+          "recall@1": 0.122,
+          "recall@5": 0.309,
+          "recall@10": 0.477,
+          "median_rank": 12.0,
+          "queries": 1000,
+          "candidates": 200
+        },
+        "audio_to_text": {
+          "recall@1": 0.11,
+          "recall@5": 0.27,
+          "recall@10": 0.38,
+          "median_rank": 17.0,
+          "queries": 200,
+          "candidates": 1000
+        }
+      },
+      "training": {
+        "config": {
+          "dimensions": 768,
+          "bottleneck": 128,
+          "projection": 64,
+          "dropout": 0.1,
+          "batch_size": 128,
+          "steps": 900,
+          "learning_rate": 0.001,
+          "preservation_weight": 1.0,
+          "global_views": 2,
+          "sigreg_weight": 0.02,
+          "slices": 128,
+          "validation_every": 100,
+          "threads": 2,
+          "seed": 7
+        },
+        "good_views": true,
+        "calibration_manifest_sha256": "d09f8f0bd78156f661bc98b11d033428f0e251aabb2721d014478733ec635e53",
+        "corpus_sha256": "6c8934ac95f3947ea0f3266dd551556dbb226ecf838559fbedd8f3e5143f0673",
+        "base_encoder": {
+          "backend": "jepa",
+          "audio_model": "ltuncay/Audio-JEPA-base",
+          "audio_revision": "e5d4bcf5a3ce2ea48fb425869b5a1b68bf1a7017",
+          "text_model": "sentence-transformers/all-mpnet-base-v2",
+          "text_revision": "e8c3b32edf5434bc2275fc9bab85f82640a19130",
+          "text_pooling": "masked-mean-384",
+          "sample_rate": 16000
+        },
+        "steps_completed": 900,
+        "seconds_this_invocation": 120.31342370000493,
+        "parameter_count": 304448,
+        "peak_memory_bytes": 694116352,
+        "training_recordings": 3828,
+        "training_captions": 19140,
+        "calibration_recordings": 1000,
+        "best_validation_recall1": 0.122,
+        "best_step": 300,
+        "weights_sha256": "367e3054c7703a19f048d36ef930265790baa014b10061158c15b4a8d027c8c6",
+        "encoder_pretrained": true,
+        "base_encoder_updated": false,
+        "test_seen_in_training_or_selection": false
+      },
+      "training_checkpoint_probe": {
+        "step": 300,
+        "validation": {
+          "text_to_audio": {
+            "recall@1": 0.122,
+            "recall@5": 0.309,
+            "recall@10": 0.477,
+            "median_rank": 12.0,
+            "queries": 1000,
+            "candidates": 200
+          },
+          "audio_to_text": {
+            "recall@1": 0.11,
+            "recall@5": 0.27,
+            "recall@10": 0.38,
+            "median_rank": 17.0,
+            "queries": 200,
+            "candidates": 1000
+          }
+        },
+        "caption_recall1": 0.682,
+        "raw_geometry": {
+          "rows": 1000,
+          "dimensions": 768,
+          "effective_rank": 100.21159382208397,
+          "participation_ratio": 45.226245894972806,
+          "norm_mean": 0.9999999991313443,
+          "mean_coordinate_std": 0.030966661856369353,
+          "numerical_rank": 768,
+          "variance_90_dimensions": 120
+        },
+        "projector_geometry": {
+          "rows": 1000,
+          "dimensions": 64,
+          "effective_rank": 14.643794723343545,
+          "participation_ratio": 11.170150960994196,
+          "norm_mean": 7.145782944480953,
+          "mean_coordinate_std": 0.8993603262645564,
+          "numerical_rank": 64,
+          "variance_90_dimensions": 12
+        },
+        "selection": "Validation T2A R@1, fixed train-fitted ridge alpha=1; step-zero identity eligible"
+      }
+    },
+    {
+      "name": "adapter-full-good-p1-seed23",
+      "family": "adapter",
+      "encoder": {
+        "backend": "jepa",
+        "audio_model": "ltuncay/Audio-JEPA-base",
+        "audio_revision": "e5d4bcf5a3ce2ea48fb425869b5a1b68bf1a7017",
+        "text_model": "sentence-transformers/all-mpnet-base-v2",
+        "text_revision": "e8c3b32edf5434bc2275fc9bab85f82640a19130",
+        "text_pooling": "masked-mean-384",
+        "sample_rate": 16000,
+        "text_adapter_sha256": "8e7e537a38ced2f5817f2a3aaa56c314524e4c52d6a36b9ebc2628fe54346b49",
+        "text_adapter_config_sha256": "6b7095816bcf5c19c54dfa1412d422467f380605a89bc7b3fe6391f74c0353a5"
+      },
+      "seed": 23,
+      "arm": "full-good-p1",
+      "representation": {
+        "layer": -1,
+        "pooling": "masked-mean-384+residual"
+      },
+      "selected": {
+        "method": "ridge",
+        "parameter": 1.0,
+        "validation": {
+          "text_to_audio": {
+            "recall@1": 0.119,
+            "recall@5": 0.317,
+            "recall@10": 0.474,
+            "median_rank": 12.0,
+            "queries": 1000,
+            "candidates": 200
+          },
+          "audio_to_text": {
+            "recall@1": 0.12,
+            "recall@5": 0.275,
+            "recall@10": 0.39,
+            "median_rank": 18.0,
+            "queries": 200,
+            "candidates": 1000
+          }
+        }
+      },
+      "validation": {
+        "text_to_audio": {
+          "recall@1": 0.119,
+          "recall@5": 0.317,
+          "recall@10": 0.474,
+          "median_rank": 12.0,
+          "queries": 1000,
+          "candidates": 200
+        },
+        "audio_to_text": {
+          "recall@1": 0.12,
+          "recall@5": 0.275,
+          "recall@10": 0.39,
+          "median_rank": 18.0,
+          "queries": 200,
+          "candidates": 1000
+        }
+      },
+      "training": {
+        "config": {
+          "dimensions": 768,
+          "bottleneck": 128,
+          "projection": 64,
+          "dropout": 0.1,
+          "batch_size": 128,
+          "steps": 900,
+          "learning_rate": 0.001,
+          "preservation_weight": 1.0,
+          "global_views": 2,
+          "sigreg_weight": 0.02,
+          "slices": 128,
+          "validation_every": 100,
+          "threads": 2,
+          "seed": 23
+        },
+        "good_views": true,
+        "calibration_manifest_sha256": "d09f8f0bd78156f661bc98b11d033428f0e251aabb2721d014478733ec635e53",
+        "corpus_sha256": "6c8934ac95f3947ea0f3266dd551556dbb226ecf838559fbedd8f3e5143f0673",
+        "base_encoder": {
+          "backend": "jepa",
+          "audio_model": "ltuncay/Audio-JEPA-base",
+          "audio_revision": "e5d4bcf5a3ce2ea48fb425869b5a1b68bf1a7017",
+          "text_model": "sentence-transformers/all-mpnet-base-v2",
+          "text_revision": "e8c3b32edf5434bc2275fc9bab85f82640a19130",
+          "text_pooling": "masked-mean-384",
+          "sample_rate": 16000
+        },
+        "steps_completed": 900,
+        "seconds_this_invocation": 115.81009189999895,
+        "parameter_count": 304448,
+        "peak_memory_bytes": 691482624,
+        "training_recordings": 3828,
+        "training_captions": 19140,
+        "calibration_recordings": 1000,
+        "best_validation_recall1": 0.119,
+        "best_step": 200,
+        "weights_sha256": "8e7e537a38ced2f5817f2a3aaa56c314524e4c52d6a36b9ebc2628fe54346b49",
+        "encoder_pretrained": true,
+        "base_encoder_updated": false,
+        "test_seen_in_training_or_selection": false
+      },
+      "training_checkpoint_probe": {
+        "step": 200,
+        "validation": {
+          "text_to_audio": {
+            "recall@1": 0.119,
+            "recall@5": 0.317,
+            "recall@10": 0.474,
+            "median_rank": 12.0,
+            "queries": 1000,
+            "candidates": 200
+          },
+          "audio_to_text": {
+            "recall@1": 0.12,
+            "recall@5": 0.275,
+            "recall@10": 0.39,
+            "median_rank": 18.0,
+            "queries": 200,
+            "candidates": 1000
+          }
+        },
+        "caption_recall1": 0.681,
+        "raw_geometry": {
+          "rows": 1000,
+          "dimensions": 768,
+          "effective_rank": 99.87466357287836,
+          "participation_ratio": 45.108581012505965,
+          "norm_mean": 1.0000000015822001,
+          "mean_coordinate_std": 0.031058019767268116,
+          "numerical_rank": 768,
+          "variance_90_dimensions": 120
+        },
+        "projector_geometry": {
+          "rows": 1000,
+          "dimensions": 64,
+          "effective_rank": 13.605865528257391,
+          "participation_ratio": 10.365185231626711,
+          "norm_mean": 7.137988835153385,
+          "mean_coordinate_std": 0.8998533343255493,
+          "numerical_rank": 64,
+          "variance_90_dimensions": 11
+        },
+        "selection": "Validation T2A R@1, fixed train-fitted ridge alpha=1; step-zero identity eligible"
+      }
+    },
+    {
+      "name": "adapter-full-good-p1-seed42",
+      "family": "adapter",
+      "encoder": {
+        "backend": "jepa",
+        "audio_model": "ltuncay/Audio-JEPA-base",
+        "audio_revision": "e5d4bcf5a3ce2ea48fb425869b5a1b68bf1a7017",
+        "text_model": "sentence-transformers/all-mpnet-base-v2",
+        "text_revision": "e8c3b32edf5434bc2275fc9bab85f82640a19130",
+        "text_pooling": "masked-mean-384",
+        "sample_rate": 16000,
+        "text_adapter_sha256": "0e9037472cad32bb85b6c3e2049e633939bee0ce7aa975b2114e0fe15ca96942",
+        "text_adapter_config_sha256": "1824b43d25c15d39b0b231153dd4ea8209097cb792521e65d1e5b4a8bb232e12"
+      },
+      "seed": 42,
+      "arm": "full-good-p1",
+      "representation": {
+        "layer": -1,
+        "pooling": "masked-mean-384+residual"
+      },
+      "selected": {
+        "method": "ridge",
+        "parameter": 1.0,
+        "validation": {
+          "text_to_audio": {
+            "recall@1": 0.12,
+            "recall@5": 0.312,
+            "recall@10": 0.468,
+            "median_rank": 12.0,
+            "queries": 1000,
+            "candidates": 200
+          },
+          "audio_to_text": {
+            "recall@1": 0.115,
+            "recall@5": 0.275,
+            "recall@10": 0.39,
+            "median_rank": 19.0,
+            "queries": 200,
+            "candidates": 1000
+          }
+        }
+      },
+      "validation": {
+        "text_to_audio": {
+          "recall@1": 0.12,
+          "recall@5": 0.312,
+          "recall@10": 0.468,
+          "median_rank": 12.0,
+          "queries": 1000,
+          "candidates": 200
+        },
+        "audio_to_text": {
+          "recall@1": 0.115,
+          "recall@5": 0.275,
+          "recall@10": 0.39,
+          "median_rank": 19.0,
+          "queries": 200,
+          "candidates": 1000
+        }
+      },
+      "training": {
+        "config": {
+          "dimensions": 768,
+          "bottleneck": 128,
+          "projection": 64,
+          "dropout": 0.1,
+          "batch_size": 128,
+          "steps": 900,
+          "learning_rate": 0.001,
+          "preservation_weight": 1.0,
+          "global_views": 2,
+          "sigreg_weight": 0.02,
+          "slices": 128,
+          "validation_every": 100,
+          "threads": 2,
+          "seed": 42
+        },
+        "good_views": true,
+        "calibration_manifest_sha256": "d09f8f0bd78156f661bc98b11d033428f0e251aabb2721d014478733ec635e53",
+        "corpus_sha256": "6c8934ac95f3947ea0f3266dd551556dbb226ecf838559fbedd8f3e5143f0673",
+        "base_encoder": {
+          "backend": "jepa",
+          "audio_model": "ltuncay/Audio-JEPA-base",
+          "audio_revision": "e5d4bcf5a3ce2ea48fb425869b5a1b68bf1a7017",
+          "text_model": "sentence-transformers/all-mpnet-base-v2",
+          "text_revision": "e8c3b32edf5434bc2275fc9bab85f82640a19130",
+          "text_pooling": "masked-mean-384",
+          "sample_rate": 16000
+        },
+        "steps_completed": 900,
+        "seconds_this_invocation": 99.60999989999982,
+        "parameter_count": 304448,
+        "peak_memory_bytes": 700248064,
+        "training_recordings": 3828,
+        "training_captions": 19140,
+        "calibration_recordings": 1000,
+        "best_validation_recall1": 0.12,
+        "best_step": 300,
+        "weights_sha256": "0e9037472cad32bb85b6c3e2049e633939bee0ce7aa975b2114e0fe15ca96942",
+        "encoder_pretrained": true,
+        "base_encoder_updated": false,
+        "test_seen_in_training_or_selection": false
+      },
+      "training_checkpoint_probe": {
+        "step": 300,
+        "validation": {
+          "text_to_audio": {
+            "recall@1": 0.12,
+            "recall@5": 0.312,
+            "recall@10": 0.468,
+            "median_rank": 12.0,
+            "queries": 1000,
+            "candidates": 200
+          },
+          "audio_to_text": {
+            "recall@1": 0.115,
+            "recall@5": 0.275,
+            "recall@10": 0.39,
+            "median_rank": 19.0,
+            "queries": 200,
+            "candidates": 1000
+          }
+        },
+        "caption_recall1": 0.678,
+        "raw_geometry": {
+          "rows": 1000,
+          "dimensions": 768,
+          "effective_rank": 100.0312312246984,
+          "participation_ratio": 45.13251813307384,
+          "norm_mean": 1.0000000024037838,
+          "mean_coordinate_std": 0.03101383743252861,
+          "numerical_rank": 768,
+          "variance_90_dimensions": 120
+        },
+        "projector_geometry": {
+          "rows": 1000,
+          "dimensions": 64,
+          "effective_rank": 14.556252268985673,
+          "participation_ratio": 11.409516004654645,
+          "norm_mean": 7.171449323451489,
+          "mean_coordinate_std": 0.9033122742126625,
+          "numerical_rank": 64,
+          "variance_90_dimensions": 12
+        },
+        "selection": "Validation T2A R@1, fixed train-fitted ridge alpha=1; step-zero identity eligible"
+      }
+    },
+    {
+      "name": "adapter-full-good-p01-seed7",
+      "family": "adapter",
+      "encoder": {
+        "backend": "jepa",
+        "audio_model": "ltuncay/Audio-JEPA-base",
+        "audio_revision": "e5d4bcf5a3ce2ea48fb425869b5a1b68bf1a7017",
+        "text_model": "sentence-transformers/all-mpnet-base-v2",
+        "text_revision": "e8c3b32edf5434bc2275fc9bab85f82640a19130",
+        "text_pooling": "masked-mean-384",
+        "sample_rate": 16000,
+        "text_adapter_sha256": "3b9568150729482fbd80af4d82cee73388af67802de572f7fc1859187b698436",
+        "text_adapter_config_sha256": "e70190ac1f3e43644eb2a516b0e12ee7fefd798228fb4f3e37d170bf22096a2f"
+      },
+      "seed": 7,
+      "arm": "full-good-p01",
+      "representation": {
+        "layer": -1,
+        "pooling": "masked-mean-384+residual"
+      },
+      "selected": {
+        "method": "ridge",
+        "parameter": 1.0,
+        "validation": {
+          "text_to_audio": {
+            "recall@1": 0.121,
+            "recall@5": 0.312,
+            "recall@10": 0.472,
+            "median_rank": 11.5,
+            "queries": 1000,
+            "candidates": 200
+          },
+          "audio_to_text": {
+            "recall@1": 0.115,
+            "recall@5": 0.27,
+            "recall@10": 0.38,
+            "median_rank": 18.0,
+            "queries": 200,
+            "candidates": 1000
+          }
+        }
+      },
+      "validation": {
+        "text_to_audio": {
+          "recall@1": 0.121,
+          "recall@5": 0.312,
+          "recall@10": 0.472,
+          "median_rank": 11.5,
+          "queries": 1000,
+          "candidates": 200
+        },
+        "audio_to_text": {
+          "recall@1": 0.115,
+          "recall@5": 0.27,
+          "recall@10": 0.38,
+          "median_rank": 18.0,
+          "queries": 200,
+          "candidates": 1000
+        }
+      },
+      "training": {
+        "config": {
+          "dimensions": 768,
+          "bottleneck": 128,
+          "projection": 64,
+          "dropout": 0.1,
+          "batch_size": 128,
+          "steps": 900,
+          "learning_rate": 0.001,
+          "preservation_weight": 0.1,
+          "global_views": 2,
+          "sigreg_weight": 0.02,
+          "slices": 128,
+          "validation_every": 100,
+          "threads": 2,
+          "seed": 7
+        },
+        "good_views": true,
+        "calibration_manifest_sha256": "d09f8f0bd78156f661bc98b11d033428f0e251aabb2721d014478733ec635e53",
+        "corpus_sha256": "6c8934ac95f3947ea0f3266dd551556dbb226ecf838559fbedd8f3e5143f0673",
+        "base_encoder": {
+          "backend": "jepa",
+          "audio_model": "ltuncay/Audio-JEPA-base",
+          "audio_revision": "e5d4bcf5a3ce2ea48fb425869b5a1b68bf1a7017",
+          "text_model": "sentence-transformers/all-mpnet-base-v2",
+          "text_revision": "e8c3b32edf5434bc2275fc9bab85f82640a19130",
+          "text_pooling": "masked-mean-384",
+          "sample_rate": 16000
+        },
+        "steps_completed": 900,
+        "seconds_this_invocation": 104.97415340000589,
+        "parameter_count": 304448,
+        "peak_memory_bytes": 693968896,
+        "training_recordings": 3828,
+        "training_captions": 19140,
+        "calibration_recordings": 1000,
+        "best_validation_recall1": 0.121,
+        "best_step": 400,
+        "weights_sha256": "3b9568150729482fbd80af4d82cee73388af67802de572f7fc1859187b698436",
+        "encoder_pretrained": true,
+        "base_encoder_updated": false,
+        "test_seen_in_training_or_selection": false
+      },
+      "training_checkpoint_probe": {
+        "step": 400,
+        "validation": {
+          "text_to_audio": {
+            "recall@1": 0.121,
+            "recall@5": 0.312,
+            "recall@10": 0.472,
+            "median_rank": 11.5,
+            "queries": 1000,
+            "candidates": 200
+          },
+          "audio_to_text": {
+            "recall@1": 0.115,
+            "recall@5": 0.27,
+            "recall@10": 0.38,
+            "median_rank": 18.0,
+            "queries": 200,
+            "candidates": 1000
+          }
+        },
+        "caption_recall1": 0.683,
+        "raw_geometry": {
+          "rows": 1000,
+          "dimensions": 768,
+          "effective_rank": 99.21450516902256,
+          "participation_ratio": 45.38501702532213,
+          "norm_mean": 0.9999999974090856,
+          "mean_coordinate_std": 0.031071515425157844,
+          "numerical_rank": 768,
+          "variance_90_dimensions": 118
+        },
+        "projector_geometry": {
+          "rows": 1000,
+          "dimensions": 64,
+          "effective_rank": 15.014568080207905,
+          "participation_ratio": 11.82804132775778,
+          "norm_mean": 7.197299321917331,
+          "mean_coordinate_std": 0.9085510524768201,
+          "numerical_rank": 64,
+          "variance_90_dimensions": 12
+        },
+        "selection": "Validation T2A R@1, fixed train-fitted ridge alpha=1; step-zero identity eligible"
+      }
+    },
+    {
+      "name": "adapter-full-good-p01-seed23",
+      "family": "adapter",
+      "encoder": {
+        "backend": "jepa",
+        "audio_model": "ltuncay/Audio-JEPA-base",
+        "audio_revision": "e5d4bcf5a3ce2ea48fb425869b5a1b68bf1a7017",
+        "text_model": "sentence-transformers/all-mpnet-base-v2",
+        "text_revision": "e8c3b32edf5434bc2275fc9bab85f82640a19130",
+        "text_pooling": "masked-mean-384",
+        "sample_rate": 16000,
+        "text_adapter_sha256": "f55c7b269c9a06751ed70ef3e3eb5b56c56419ead86d9eafacfe535c8ff12ac9",
+        "text_adapter_config_sha256": "ff19207a496ae41192720e87e745bb721d052d328ea486f61213813f9c0306fd"
+      },
+      "seed": 23,
+      "arm": "full-good-p01",
+      "representation": {
+        "layer": -1,
+        "pooling": "masked-mean-384+residual"
+      },
+      "selected": {
+        "method": "ridge",
+        "parameter": 1.0,
+        "validation": {
+          "text_to_audio": {
+            "recall@1": 0.119,
+            "recall@5": 0.32,
+            "recall@10": 0.477,
+            "median_rank": 11.0,
+            "queries": 1000,
+            "candidates": 200
+          },
+          "audio_to_text": {
+            "recall@1": 0.13,
+            "recall@5": 0.28,
+            "recall@10": 0.38,
+            "median_rank": 19.0,
+            "queries": 200,
+            "candidates": 1000
+          }
+        }
+      },
+      "validation": {
+        "text_to_audio": {
+          "recall@1": 0.119,
+          "recall@5": 0.32,
+          "recall@10": 0.477,
+          "median_rank": 11.0,
+          "queries": 1000,
+          "candidates": 200
+        },
+        "audio_to_text": {
+          "recall@1": 0.13,
+          "recall@5": 0.28,
+          "recall@10": 0.38,
+          "median_rank": 19.0,
+          "queries": 200,
+          "candidates": 1000
+        }
+      },
+      "training": {
+        "config": {
+          "dimensions": 768,
+          "bottleneck": 128,
+          "projection": 64,
+          "dropout": 0.1,
+          "batch_size": 128,
+          "steps": 900,
+          "learning_rate": 0.001,
+          "preservation_weight": 0.1,
+          "global_views": 2,
+          "sigreg_weight": 0.02,
+          "slices": 128,
+          "validation_every": 100,
+          "threads": 2,
+          "seed": 23
+        },
+        "good_views": true,
+        "calibration_manifest_sha256": "d09f8f0bd78156f661bc98b11d033428f0e251aabb2721d014478733ec635e53",
+        "corpus_sha256": "6c8934ac95f3947ea0f3266dd551556dbb226ecf838559fbedd8f3e5143f0673",
+        "base_encoder": {
+          "backend": "jepa",
+          "audio_model": "ltuncay/Audio-JEPA-base",
+          "audio_revision": "e5d4bcf5a3ce2ea48fb425869b5a1b68bf1a7017",
+          "text_model": "sentence-transformers/all-mpnet-base-v2",
+          "text_revision": "e8c3b32edf5434bc2275fc9bab85f82640a19130",
+          "text_pooling": "masked-mean-384",
+          "sample_rate": 16000
+        },
+        "steps_completed": 900,
+        "seconds_this_invocation": 91.91810930000793,
+        "parameter_count": 304448,
+        "peak_memory_bytes": 700248064,
+        "training_recordings": 3828,
+        "training_captions": 19140,
+        "calibration_recordings": 1000,
+        "best_validation_recall1": 0.119,
+        "best_step": 800,
+        "weights_sha256": "f55c7b269c9a06751ed70ef3e3eb5b56c56419ead86d9eafacfe535c8ff12ac9",
+        "encoder_pretrained": true,
+        "base_encoder_updated": false,
+        "test_seen_in_training_or_selection": false
+      },
+      "training_checkpoint_probe": {
+        "step": 800,
+        "validation": {
+          "text_to_audio": {
+            "recall@1": 0.119,
+            "recall@5": 0.32,
+            "recall@10": 0.477,
+            "median_rank": 11.0,
+            "queries": 1000,
+            "candidates": 200
+          },
+          "audio_to_text": {
+            "recall@1": 0.13,
+            "recall@5": 0.28,
+            "recall@10": 0.38,
+            "median_rank": 19.0,
+            "queries": 200,
+            "candidates": 1000
+          }
+        },
+        "caption_recall1": 0.681,
+        "raw_geometry": {
+          "rows": 1000,
+          "dimensions": 768,
+          "effective_rank": 100.2645409228414,
+          "participation_ratio": 45.82715814366683,
+          "norm_mean": 1.0000000020887017,
+          "mean_coordinate_std": 0.03104902850483526,
+          "numerical_rank": 768,
+          "variance_90_dimensions": 119
+        },
+        "projector_geometry": {
+          "rows": 1000,
+          "dimensions": 64,
+          "effective_rank": 16.214623906134666,
+          "participation_ratio": 13.015771687883824,
+          "norm_mean": 7.226938325962284,
+          "mean_coordinate_std": 0.915080492453392,
+          "numerical_rank": 64,
+          "variance_90_dimensions": 13
+        },
+        "selection": "Validation T2A R@1, fixed train-fitted ridge alpha=1; step-zero identity eligible"
+      }
+    },
+    {
+      "name": "adapter-full-good-p01-seed42",
+      "family": "adapter",
+      "encoder": {
+        "backend": "jepa",
+        "audio_model": "ltuncay/Audio-JEPA-base",
+        "audio_revision": "e5d4bcf5a3ce2ea48fb425869b5a1b68bf1a7017",
+        "text_model": "sentence-transformers/all-mpnet-base-v2",
+        "text_revision": "e8c3b32edf5434bc2275fc9bab85f82640a19130",
+        "text_pooling": "masked-mean-384",
+        "sample_rate": 16000,
+        "text_adapter_sha256": "3273f1b8757cc5b9687e64311cfb9305f44276007c3fc71819f40b3c93816c85",
+        "text_adapter_config_sha256": "d9d5872c18f9b5eeb80c71cde9478cfb41b65ba55e58619a76532dd33ff23734"
+      },
+      "seed": 42,
+      "arm": "full-good-p01",
+      "representation": {
+        "layer": -1,
+        "pooling": "masked-mean-384+residual"
+      },
+      "selected": {
+        "method": "ridge",
+        "parameter": 1.0,
+        "validation": {
+          "text_to_audio": {
+            "recall@1": 0.122,
+            "recall@5": 0.314,
+            "recall@10": 0.477,
+            "median_rank": 12.0,
+            "queries": 1000,
+            "candidates": 200
+          },
+          "audio_to_text": {
+            "recall@1": 0.125,
+            "recall@5": 0.28,
+            "recall@10": 0.395,
+            "median_rank": 19.0,
+            "queries": 200,
+            "candidates": 1000
+          }
+        }
+      },
+      "validation": {
+        "text_to_audio": {
+          "recall@1": 0.122,
+          "recall@5": 0.314,
+          "recall@10": 0.477,
+          "median_rank": 12.0,
+          "queries": 1000,
+          "candidates": 200
+        },
+        "audio_to_text": {
+          "recall@1": 0.125,
+          "recall@5": 0.28,
+          "recall@10": 0.395,
+          "median_rank": 19.0,
+          "queries": 200,
+          "candidates": 1000
+        }
+      },
+      "training": {
+        "config": {
+          "dimensions": 768,
+          "bottleneck": 128,
+          "projection": 64,
+          "dropout": 0.1,
+          "batch_size": 128,
+          "steps": 900,
+          "learning_rate": 0.001,
+          "preservation_weight": 0.1,
+          "global_views": 2,
+          "sigreg_weight": 0.02,
+          "slices": 128,
+          "validation_every": 100,
+          "threads": 2,
+          "seed": 42
+        },
+        "good_views": true,
+        "calibration_manifest_sha256": "d09f8f0bd78156f661bc98b11d033428f0e251aabb2721d014478733ec635e53",
+        "corpus_sha256": "6c8934ac95f3947ea0f3266dd551556dbb226ecf838559fbedd8f3e5143f0673",
+        "base_encoder": {
+          "backend": "jepa",
+          "audio_model": "ltuncay/Audio-JEPA-base",
+          "audio_revision": "e5d4bcf5a3ce2ea48fb425869b5a1b68bf1a7017",
+          "text_model": "sentence-transformers/all-mpnet-base-v2",
+          "text_revision": "e8c3b32edf5434bc2275fc9bab85f82640a19130",
+          "text_pooling": "masked-mean-384",
+          "sample_rate": 16000
+        },
+        "steps_completed": 900,
+        "seconds_this_invocation": 91.21981350000715,
+        "parameter_count": 304448,
+        "peak_memory_bytes": 697839616,
+        "training_recordings": 3828,
+        "training_captions": 19140,
+        "calibration_recordings": 1000,
+        "best_validation_recall1": 0.122,
+        "best_step": 400,
+        "weights_sha256": "3273f1b8757cc5b9687e64311cfb9305f44276007c3fc71819f40b3c93816c85",
+        "encoder_pretrained": true,
+        "base_encoder_updated": false,
+        "test_seen_in_training_or_selection": false
+      },
+      "training_checkpoint_probe": {
+        "step": 400,
+        "validation": {
+          "text_to_audio": {
+            "recall@1": 0.122,
+            "recall@5": 0.314,
+            "recall@10": 0.477,
+            "median_rank": 12.0,
+            "queries": 1000,
+            "candidates": 200
+          },
+          "audio_to_text": {
+            "recall@1": 0.125,
+            "recall@5": 0.28,
+            "recall@10": 0.395,
+            "median_rank": 19.0,
+            "queries": 200,
+            "candidates": 1000
+          }
+        },
+        "caption_recall1": 0.681,
+        "raw_geometry": {
+          "rows": 1000,
+          "dimensions": 768,
+          "effective_rank": 99.77551335890897,
+          "participation_ratio": 45.877044960306065,
+          "norm_mean": 1.0000000034439964,
+          "mean_coordinate_std": 0.031106901484266165,
+          "numerical_rank": 768,
+          "variance_90_dimensions": 119
+        },
+        "projector_geometry": {
+          "rows": 1000,
+          "dimensions": 64,
+          "effective_rank": 14.839474759173864,
+          "participation_ratio": 11.854741636112283,
+          "norm_mean": 7.195968721234239,
+          "mean_coordinate_std": 0.9065221343340377,
+          "numerical_rank": 64,
+          "variance_90_dimensions": 12
+        },
+        "selection": "Validation T2A R@1, fixed train-fitted ridge alpha=1; step-zero identity eligible"
+      }
+    },
+    {
+      "name": "adapter-full-bad-p1-seed7",
+      "family": "adapter",
+      "encoder": {
+        "backend": "jepa",
+        "audio_model": "ltuncay/Audio-JEPA-base",
+        "audio_revision": "e5d4bcf5a3ce2ea48fb425869b5a1b68bf1a7017",
+        "text_model": "sentence-transformers/all-mpnet-base-v2",
+        "text_revision": "e8c3b32edf5434bc2275fc9bab85f82640a19130",
+        "text_pooling": "masked-mean-384",
+        "sample_rate": 16000,
+        "text_adapter_sha256": "25f5c7b58614c43508dc38f0b21b3685be33b2428bd39228701e65d9777732f2",
+        "text_adapter_config_sha256": "72859433cda9932c58733cfd5fea103db02d691f3967239d9aa1e2d9b6feff73"
+      },
+      "seed": 7,
+      "arm": "full-bad-p1",
+      "representation": {
+        "layer": -1,
+        "pooling": "masked-mean-384+residual"
+      },
+      "selected": {
+        "method": "ridge",
+        "parameter": 1.0,
+        "validation": {
+          "text_to_audio": {
+            "recall@1": 0.118,
+            "recall@5": 0.309,
+            "recall@10": 0.471,
+            "median_rank": 12.0,
+            "queries": 1000,
+            "candidates": 200
+          },
+          "audio_to_text": {
+            "recall@1": 0.11,
+            "recall@5": 0.28,
+            "recall@10": 0.39,
+            "median_rank": 19.0,
+            "queries": 200,
+            "candidates": 1000
+          }
+        }
+      },
+      "validation": {
+        "text_to_audio": {
+          "recall@1": 0.118,
+          "recall@5": 0.309,
+          "recall@10": 0.471,
+          "median_rank": 12.0,
+          "queries": 1000,
+          "candidates": 200
+        },
+        "audio_to_text": {
+          "recall@1": 0.11,
+          "recall@5": 0.28,
+          "recall@10": 0.39,
+          "median_rank": 19.0,
+          "queries": 200,
+          "candidates": 1000
+        }
+      },
+      "training": {
+        "config": {
+          "dimensions": 768,
+          "bottleneck": 128,
+          "projection": 64,
+          "dropout": 0.1,
+          "batch_size": 128,
+          "steps": 900,
+          "learning_rate": 0.001,
+          "preservation_weight": 1.0,
+          "global_views": 2,
+          "sigreg_weight": 0.02,
+          "slices": 128,
+          "validation_every": 100,
+          "threads": 2,
+          "seed": 7
+        },
+        "good_views": false,
+        "calibration_manifest_sha256": "d09f8f0bd78156f661bc98b11d033428f0e251aabb2721d014478733ec635e53",
+        "corpus_sha256": "6c8934ac95f3947ea0f3266dd551556dbb226ecf838559fbedd8f3e5143f0673",
+        "base_encoder": {
+          "backend": "jepa",
+          "audio_model": "ltuncay/Audio-JEPA-base",
+          "audio_revision": "e5d4bcf5a3ce2ea48fb425869b5a1b68bf1a7017",
+          "text_model": "sentence-transformers/all-mpnet-base-v2",
+          "text_revision": "e8c3b32edf5434bc2275fc9bab85f82640a19130",
+          "text_pooling": "masked-mean-384",
+          "sample_rate": 16000
+        },
+        "steps_completed": 900,
+        "seconds_this_invocation": 105.86537800000224,
+        "parameter_count": 304448,
+        "peak_memory_bytes": 700248064,
+        "training_recordings": 3828,
+        "training_captions": 19140,
+        "calibration_recordings": 1000,
+        "best_validation_recall1": 0.118,
+        "best_step": 0,
+        "weights_sha256": "25f5c7b58614c43508dc38f0b21b3685be33b2428bd39228701e65d9777732f2",
+        "encoder_pretrained": true,
+        "base_encoder_updated": false,
+        "test_seen_in_training_or_selection": false
+      },
+      "training_checkpoint_probe": {
+        "step": 0,
+        "validation": {
+          "text_to_audio": {
+            "recall@1": 0.118,
+            "recall@5": 0.309,
+            "recall@10": 0.471,
+            "median_rank": 12.0,
+            "queries": 1000,
+            "candidates": 200
+          },
+          "audio_to_text": {
+            "recall@1": 0.11,
+            "recall@5": 0.28,
+            "recall@10": 0.39,
+            "median_rank": 19.0,
+            "queries": 200,
+            "candidates": 1000
+          }
+        },
+        "caption_recall1": 0.679,
+        "raw_geometry": {
+          "rows": 1000,
+          "dimensions": 768,
+          "effective_rank": 100.06016434647286,
+          "participation_ratio": 45.0013494890889,
+          "norm_mean": 1.0000000312408401,
+          "mean_coordinate_std": 0.03099935806434879,
+          "numerical_rank": 766,
+          "variance_90_dimensions": 120
+        },
+        "projector_geometry": {
+          "rows": 1000,
+          "dimensions": 64,
+          "effective_rank": 31.54433677431046,
+          "participation_ratio": 22.63814885210854,
+          "norm_mean": 0.40750358018617716,
+          "mean_coordinate_std": 0.00690708896154907,
+          "numerical_rank": 64,
+          "variance_90_dimensions": 29
+        },
+        "selection": "Validation T2A R@1, fixed train-fitted ridge alpha=1; step-zero identity eligible"
+      }
+    },
+    {
+      "name": "adapter-full-bad-p1-seed23",
+      "family": "adapter",
+      "encoder": {
+        "backend": "jepa",
+        "audio_model": "ltuncay/Audio-JEPA-base",
+        "audio_revision": "e5d4bcf5a3ce2ea48fb425869b5a1b68bf1a7017",
+        "text_model": "sentence-transformers/all-mpnet-base-v2",
+        "text_revision": "e8c3b32edf5434bc2275fc9bab85f82640a19130",
+        "text_pooling": "masked-mean-384",
+        "sample_rate": 16000,
+        "text_adapter_sha256": "8fe7f0985a2951d93b08ada6a61044ea945ab4a090bbb7e482c0b4f2721ea99c",
+        "text_adapter_config_sha256": "44d4d248af369a89f71577673e09ae18dbd29fddea2019e3a22ff0773507e86b"
+      },
+      "seed": 23,
+      "arm": "full-bad-p1",
+      "representation": {
+        "layer": -1,
+        "pooling": "masked-mean-384+residual"
+      },
+      "selected": {
+        "method": "ridge",
+        "parameter": 1.0,
+        "validation": {
+          "text_to_audio": {
+            "recall@1": 0.118,
+            "recall@5": 0.309,
+            "recall@10": 0.471,
+            "median_rank": 12.0,
+            "queries": 1000,
+            "candidates": 200
+          },
+          "audio_to_text": {
+            "recall@1": 0.11,
+            "recall@5": 0.28,
+            "recall@10": 0.39,
+            "median_rank": 19.0,
+            "queries": 200,
+            "candidates": 1000
+          }
+        }
+      },
+      "validation": {
+        "text_to_audio": {
+          "recall@1": 0.118,
+          "recall@5": 0.309,
+          "recall@10": 0.471,
+          "median_rank": 12.0,
+          "queries": 1000,
+          "candidates": 200
+        },
+        "audio_to_text": {
+          "recall@1": 0.11,
+          "recall@5": 0.28,
+          "recall@10": 0.39,
+          "median_rank": 19.0,
+          "queries": 200,
+          "candidates": 1000
+        }
+      },
+      "training": {
+        "config": {
+          "dimensions": 768,
+          "bottleneck": 128,
+          "projection": 64,
+          "dropout": 0.1,
+          "batch_size": 128,
+          "steps": 900,
+          "learning_rate": 0.001,
+          "preservation_weight": 1.0,
+          "global_views": 2,
+          "sigreg_weight": 0.02,
+          "slices": 128,
+          "validation_every": 100,
+          "threads": 2,
+          "seed": 23
+        },
+        "good_views": false,
+        "calibration_manifest_sha256": "d09f8f0bd78156f661bc98b11d033428f0e251aabb2721d014478733ec635e53",
+        "corpus_sha256": "6c8934ac95f3947ea0f3266dd551556dbb226ecf838559fbedd8f3e5143f0673",
+        "base_encoder": {
+          "backend": "jepa",
+          "audio_model": "ltuncay/Audio-JEPA-base",
+          "audio_revision": "e5d4bcf5a3ce2ea48fb425869b5a1b68bf1a7017",
+          "text_model": "sentence-transformers/all-mpnet-base-v2",
+          "text_revision": "e8c3b32edf5434bc2275fc9bab85f82640a19130",
+          "text_pooling": "masked-mean-384",
+          "sample_rate": 16000
+        },
+        "steps_completed": 900,
+        "seconds_this_invocation": 108.02433649999148,
+        "parameter_count": 304448,
+        "peak_memory_bytes": 697839616,
+        "training_recordings": 3828,
+        "training_captions": 19140,
+        "calibration_recordings": 1000,
+        "best_validation_recall1": 0.118,
+        "best_step": 0,
+        "weights_sha256": "8fe7f0985a2951d93b08ada6a61044ea945ab4a090bbb7e482c0b4f2721ea99c",
+        "encoder_pretrained": true,
+        "base_encoder_updated": false,
+        "test_seen_in_training_or_selection": false
+      },
+      "training_checkpoint_probe": {
+        "step": 0,
+        "validation": {
+          "text_to_audio": {
+            "recall@1": 0.118,
+            "recall@5": 0.309,
+            "recall@10": 0.471,
+            "median_rank": 12.0,
+            "queries": 1000,
+            "candidates": 200
+          },
+          "audio_to_text": {
+            "recall@1": 0.11,
+            "recall@5": 0.28,
+            "recall@10": 0.39,
+            "median_rank": 19.0,
+            "queries": 200,
+            "candidates": 1000
+          }
+        },
+        "caption_recall1": 0.679,
+        "raw_geometry": {
+          "rows": 1000,
+          "dimensions": 768,
+          "effective_rank": 100.06016434647286,
+          "participation_ratio": 45.0013494890889,
+          "norm_mean": 1.0000000312408401,
+          "mean_coordinate_std": 0.03099935806434879,
+          "numerical_rank": 766,
+          "variance_90_dimensions": 120
+        },
+        "projector_geometry": {
+          "rows": 1000,
+          "dimensions": 64,
+          "effective_rank": 29.983683270687795,
+          "participation_ratio": 20.02235273101542,
+          "norm_mean": 0.4416535000810179,
+          "mean_coordinate_std": 0.007191888149947202,
+          "numerical_rank": 64,
+          "variance_90_dimensions": 29
+        },
+        "selection": "Validation T2A R@1, fixed train-fitted ridge alpha=1; step-zero identity eligible"
+      }
+    },
+    {
+      "name": "adapter-full-bad-p1-seed42",
+      "family": "adapter",
+      "encoder": {
+        "backend": "jepa",
+        "audio_model": "ltuncay/Audio-JEPA-base",
+        "audio_revision": "e5d4bcf5a3ce2ea48fb425869b5a1b68bf1a7017",
+        "text_model": "sentence-transformers/all-mpnet-base-v2",
+        "text_revision": "e8c3b32edf5434bc2275fc9bab85f82640a19130",
+        "text_pooling": "masked-mean-384",
+        "sample_rate": 16000,
+        "text_adapter_sha256": "e9a4b61442047219225f1965d27668710b289dc7a78abb89a48f27a249470fcb",
+        "text_adapter_config_sha256": "d87a882c934c2d5f815e000aae181a88a1f0c5ef0556cda771190fad934d5255"
+      },
+      "seed": 42,
+      "arm": "full-bad-p1",
+      "representation": {
+        "layer": -1,
+        "pooling": "masked-mean-384+residual"
+      },
+      "selected": {
+        "method": "ridge",
+        "parameter": 1.0,
+        "validation": {
+          "text_to_audio": {
+            "recall@1": 0.119,
+            "recall@5": 0.309,
+            "recall@10": 0.47,
+            "median_rank": 12.0,
+            "queries": 1000,
+            "candidates": 200
+          },
+          "audio_to_text": {
+            "recall@1": 0.11,
+            "recall@5": 0.28,
+            "recall@10": 0.385,
+            "median_rank": 18.0,
+            "queries": 200,
+            "candidates": 1000
+          }
+        }
+      },
+      "validation": {
+        "text_to_audio": {
+          "recall@1": 0.119,
+          "recall@5": 0.309,
+          "recall@10": 0.47,
+          "median_rank": 12.0,
+          "queries": 1000,
+          "candidates": 200
+        },
+        "audio_to_text": {
+          "recall@1": 0.11,
+          "recall@5": 0.28,
+          "recall@10": 0.385,
+          "median_rank": 18.0,
+          "queries": 200,
+          "candidates": 1000
+        }
+      },
+      "training": {
+        "config": {
+          "dimensions": 768,
+          "bottleneck": 128,
+          "projection": 64,
+          "dropout": 0.1,
+          "batch_size": 128,
+          "steps": 900,
+          "learning_rate": 0.001,
+          "preservation_weight": 1.0,
+          "global_views": 2,
+          "sigreg_weight": 0.02,
+          "slices": 128,
+          "validation_every": 100,
+          "threads": 2,
+          "seed": 42
+        },
+        "good_views": false,
+        "calibration_manifest_sha256": "d09f8f0bd78156f661bc98b11d033428f0e251aabb2721d014478733ec635e53",
+        "corpus_sha256": "6c8934ac95f3947ea0f3266dd551556dbb226ecf838559fbedd8f3e5143f0673",
+        "base_encoder": {
+          "backend": "jepa",
+          "audio_model": "ltuncay/Audio-JEPA-base",
+          "audio_revision": "e5d4bcf5a3ce2ea48fb425869b5a1b68bf1a7017",
+          "text_model": "sentence-transformers/all-mpnet-base-v2",
+          "text_revision": "e8c3b32edf5434bc2275fc9bab85f82640a19130",
+          "text_pooling": "masked-mean-384",
+          "sample_rate": 16000
+        },
+        "steps_completed": 900,
+        "seconds_this_invocation": 88.181454199992,
+        "parameter_count": 304448,
+        "peak_memory_bytes": 702062592,
+        "training_recordings": 3828,
+        "training_captions": 19140,
+        "calibration_recordings": 1000,
+        "best_validation_recall1": 0.119,
+        "best_step": 400,
+        "weights_sha256": "e9a4b61442047219225f1965d27668710b289dc7a78abb89a48f27a249470fcb",
+        "encoder_pretrained": true,
+        "base_encoder_updated": false,
+        "test_seen_in_training_or_selection": false
+      },
+      "training_checkpoint_probe": {
+        "step": 400,
+        "validation": {
+          "text_to_audio": {
+            "recall@1": 0.119,
+            "recall@5": 0.309,
+            "recall@10": 0.47,
+            "median_rank": 12.0,
+            "queries": 1000,
+            "candidates": 200
+          },
+          "audio_to_text": {
+            "recall@1": 0.11,
+            "recall@5": 0.28,
+            "recall@10": 0.385,
+            "median_rank": 18.0,
+            "queries": 200,
+            "candidates": 1000
+          }
+        },
+        "caption_recall1": 0.679,
+        "raw_geometry": {
+          "rows": 1000,
+          "dimensions": 768,
+          "effective_rank": 100.21753579541188,
+          "participation_ratio": 45.184483179947854,
+          "norm_mean": 1.0000000010334187,
+          "mean_coordinate_std": 0.030996373273248196,
+          "numerical_rank": 768,
+          "variance_90_dimensions": 120
+        },
+        "projector_geometry": {
+          "rows": 1000,
+          "dimensions": 64,
+          "effective_rank": 22.29036434817849,
+          "participation_ratio": 18.581124328130525,
+          "norm_mean": 7.833574083792091,
+          "mean_coordinate_std": 0.9797955455452871,
+          "numerical_rank": 64,
+          "variance_90_dimensions": 17
+        },
+        "selection": "Validation T2A R@1, fixed train-fitted ridge alpha=1; step-zero identity eligible"
+      }
+    },
+    {
+      "name": "adapter-pilot-good-p1-seed7",
+      "family": "adapter",
+      "encoder": {
+        "backend": "jepa",
+        "audio_model": "ltuncay/Audio-JEPA-base",
+        "audio_revision": "e5d4bcf5a3ce2ea48fb425869b5a1b68bf1a7017",
+        "text_model": "sentence-transformers/all-mpnet-base-v2",
+        "text_revision": "e8c3b32edf5434bc2275fc9bab85f82640a19130",
+        "text_pooling": "masked-mean-384",
+        "sample_rate": 16000,
+        "text_adapter_sha256": "25f5c7b58614c43508dc38f0b21b3685be33b2428bd39228701e65d9777732f2",
+        "text_adapter_config_sha256": "5aaaf2ef8daaf4657506df9401a23858a8ce6cc2ca038374954d732956725106"
+      },
+      "seed": 7,
+      "arm": "pilot-good-p1",
+      "representation": {
+        "layer": -1,
+        "pooling": "masked-mean-384+residual"
+      },
+      "selected": {
+        "method": "ridge",
+        "parameter": 1.0,
+        "validation": {
+          "text_to_audio": {
+            "recall@1": 0.118,
+            "recall@5": 0.309,
+            "recall@10": 0.471,
+            "median_rank": 12.0,
+            "queries": 1000,
+            "candidates": 200
+          },
+          "audio_to_text": {
+            "recall@1": 0.11,
+            "recall@5": 0.28,
+            "recall@10": 0.39,
+            "median_rank": 19.0,
+            "queries": 200,
+            "candidates": 1000
+          }
+        }
+      },
+      "validation": {
+        "text_to_audio": {
+          "recall@1": 0.118,
+          "recall@5": 0.309,
+          "recall@10": 0.471,
+          "median_rank": 12.0,
+          "queries": 1000,
+          "candidates": 200
+        },
+        "audio_to_text": {
+          "recall@1": 0.11,
+          "recall@5": 0.28,
+          "recall@10": 0.39,
+          "median_rank": 19.0,
+          "queries": 200,
+          "candidates": 1000
+        }
+      },
+      "training": {
+        "config": {
+          "dimensions": 768,
+          "bottleneck": 128,
+          "projection": 64,
+          "dropout": 0.1,
+          "batch_size": 128,
+          "steps": 900,
+          "learning_rate": 0.001,
+          "preservation_weight": 1.0,
+          "global_views": 2,
+          "sigreg_weight": 0.02,
+          "slices": 128,
+          "validation_every": 100,
+          "threads": 2,
+          "seed": 7
+        },
+        "good_views": true,
+        "calibration_manifest_sha256": "d09f8f0bd78156f661bc98b11d033428f0e251aabb2721d014478733ec635e53",
+        "corpus_sha256": "d09f8f0bd78156f661bc98b11d033428f0e251aabb2721d014478733ec635e53",
+        "base_encoder": {
+          "backend": "jepa",
+          "audio_model": "ltuncay/Audio-JEPA-base",
+          "audio_revision": "e5d4bcf5a3ce2ea48fb425869b5a1b68bf1a7017",
+          "text_model": "sentence-transformers/all-mpnet-base-v2",
+          "text_revision": "e8c3b32edf5434bc2275fc9bab85f82640a19130",
+          "text_pooling": "masked-mean-384",
+          "sample_rate": 16000
+        },
+        "steps_completed": 900,
+        "seconds_this_invocation": 18282.4393364,
+        "parameter_count": 304448,
+        "peak_memory_bytes": 582172672,
+        "training_recordings": 1000,
+        "training_captions": 5000,
+        "calibration_recordings": 1000,
+        "best_validation_recall1": 0.118,
+        "best_step": 0,
+        "weights_sha256": "25f5c7b58614c43508dc38f0b21b3685be33b2428bd39228701e65d9777732f2",
+        "encoder_pretrained": true,
+        "base_encoder_updated": false,
+        "test_seen_in_training_or_selection": false
+      },
+      "training_checkpoint_probe": {
+        "step": 0,
+        "validation": {
+          "text_to_audio": {
+            "recall@1": 0.118,
+            "recall@5": 0.309,
+            "recall@10": 0.471,
+            "median_rank": 12.0,
+            "queries": 1000,
+            "candidates": 200
+          },
+          "audio_to_text": {
+            "recall@1": 0.11,
+            "recall@5": 0.28,
+            "recall@10": 0.39,
+            "median_rank": 19.0,
+            "queries": 200,
+            "candidates": 1000
+          }
+        },
+        "caption_recall1": 0.679,
+        "raw_geometry": {
+          "rows": 1000,
+          "dimensions": 768,
+          "effective_rank": 100.06016434647286,
+          "participation_ratio": 45.0013494890889,
+          "norm_mean": 1.0000000312408401,
+          "mean_coordinate_std": 0.03099935806434879,
+          "numerical_rank": 766,
+          "variance_90_dimensions": 120
+        },
+        "projector_geometry": {
+          "rows": 1000,
+          "dimensions": 64,
+          "effective_rank": 31.54433677431046,
+          "participation_ratio": 22.63814885210854,
+          "norm_mean": 0.40750358018617716,
+          "mean_coordinate_std": 0.00690708896154907,
+          "numerical_rank": 64,
+          "variance_90_dimensions": 29
+        },
+        "selection": "Validation T2A R@1, fixed train-fitted ridge alpha=1; step-zero identity eligible"
+      }
+    },
+    {
+      "name": "adapter-pilot-good-p1-seed23",
+      "family": "adapter",
+      "encoder": {
+        "backend": "jepa",
+        "audio_model": "ltuncay/Audio-JEPA-base",
+        "audio_revision": "e5d4bcf5a3ce2ea48fb425869b5a1b68bf1a7017",
+        "text_model": "sentence-transformers/all-mpnet-base-v2",
+        "text_revision": "e8c3b32edf5434bc2275fc9bab85f82640a19130",
+        "text_pooling": "masked-mean-384",
+        "sample_rate": 16000,
+        "text_adapter_sha256": "8fe7f0985a2951d93b08ada6a61044ea945ab4a090bbb7e482c0b4f2721ea99c",
+        "text_adapter_config_sha256": "fb5da7cb38a4aae3e10bac9452004c2df75b7b39967e923c82093a1a77ef8329"
+      },
+      "seed": 23,
+      "arm": "pilot-good-p1",
+      "representation": {
+        "layer": -1,
+        "pooling": "masked-mean-384+residual"
+      },
+      "selected": {
+        "method": "ridge",
+        "parameter": 1.0,
+        "validation": {
+          "text_to_audio": {
+            "recall@1": 0.118,
+            "recall@5": 0.309,
+            "recall@10": 0.471,
+            "median_rank": 12.0,
+            "queries": 1000,
+            "candidates": 200
+          },
+          "audio_to_text": {
+            "recall@1": 0.11,
+            "recall@5": 0.28,
+            "recall@10": 0.39,
+            "median_rank": 19.0,
+            "queries": 200,
+            "candidates": 1000
+          }
+        }
+      },
+      "validation": {
+        "text_to_audio": {
+          "recall@1": 0.118,
+          "recall@5": 0.309,
+          "recall@10": 0.471,
+          "median_rank": 12.0,
+          "queries": 1000,
+          "candidates": 200
+        },
+        "audio_to_text": {
+          "recall@1": 0.11,
+          "recall@5": 0.28,
+          "recall@10": 0.39,
+          "median_rank": 19.0,
+          "queries": 200,
+          "candidates": 1000
+        }
+      },
+      "training": {
+        "config": {
+          "dimensions": 768,
+          "bottleneck": 128,
+          "projection": 64,
+          "dropout": 0.1,
+          "batch_size": 128,
+          "steps": 900,
+          "learning_rate": 0.001,
+          "preservation_weight": 1.0,
+          "global_views": 2,
+          "sigreg_weight": 0.02,
+          "slices": 128,
+          "validation_every": 100,
+          "threads": 2,
+          "seed": 23
+        },
+        "good_views": true,
+        "calibration_manifest_sha256": "d09f8f0bd78156f661bc98b11d033428f0e251aabb2721d014478733ec635e53",
+        "corpus_sha256": "d09f8f0bd78156f661bc98b11d033428f0e251aabb2721d014478733ec635e53",
+        "base_encoder": {
+          "backend": "jepa",
+          "audio_model": "ltuncay/Audio-JEPA-base",
+          "audio_revision": "e5d4bcf5a3ce2ea48fb425869b5a1b68bf1a7017",
+          "text_model": "sentence-transformers/all-mpnet-base-v2",
+          "text_revision": "e8c3b32edf5434bc2275fc9bab85f82640a19130",
+          "text_pooling": "masked-mean-384",
+          "sample_rate": 16000
+        },
+        "steps_completed": 900,
+        "seconds_this_invocation": 221.88247699999192,
+        "parameter_count": 304448,
+        "peak_memory_bytes": 582172672,
+        "training_recordings": 1000,
+        "training_captions": 5000,
+        "calibration_recordings": 1000,
+        "best_validation_recall1": 0.118,
+        "best_step": 0,
+        "weights_sha256": "8fe7f0985a2951d93b08ada6a61044ea945ab4a090bbb7e482c0b4f2721ea99c",
+        "encoder_pretrained": true,
+        "base_encoder_updated": false,
+        "test_seen_in_training_or_selection": false
+      },
+      "training_checkpoint_probe": {
+        "step": 0,
+        "validation": {
+          "text_to_audio": {
+            "recall@1": 0.118,
+            "recall@5": 0.309,
+            "recall@10": 0.471,
+            "median_rank": 12.0,
+            "queries": 1000,
+            "candidates": 200
+          },
+          "audio_to_text": {
+            "recall@1": 0.11,
+            "recall@5": 0.28,
+            "recall@10": 0.39,
+            "median_rank": 19.0,
+            "queries": 200,
+            "candidates": 1000
+          }
+        },
+        "caption_recall1": 0.679,
+        "raw_geometry": {
+          "rows": 1000,
+          "dimensions": 768,
+          "effective_rank": 100.06016434647286,
+          "participation_ratio": 45.0013494890889,
+          "norm_mean": 1.0000000312408401,
+          "mean_coordinate_std": 0.03099935806434879,
+          "numerical_rank": 766,
+          "variance_90_dimensions": 120
+        },
+        "projector_geometry": {
+          "rows": 1000,
+          "dimensions": 64,
+          "effective_rank": 29.983683270687795,
+          "participation_ratio": 20.02235273101542,
+          "norm_mean": 0.4416535000810179,
+          "mean_coordinate_std": 0.007191888149947202,
+          "numerical_rank": 64,
+          "variance_90_dimensions": 29
+        },
+        "selection": "Validation T2A R@1, fixed train-fitted ridge alpha=1; step-zero identity eligible"
+      }
+    },
+    {
+      "name": "adapter-pilot-good-p1-seed42",
+      "family": "adapter",
+      "encoder": {
+        "backend": "jepa",
+        "audio_model": "ltuncay/Audio-JEPA-base",
+        "audio_revision": "e5d4bcf5a3ce2ea48fb425869b5a1b68bf1a7017",
+        "text_model": "sentence-transformers/all-mpnet-base-v2",
+        "text_revision": "e8c3b32edf5434bc2275fc9bab85f82640a19130",
+        "text_pooling": "masked-mean-384",
+        "sample_rate": 16000,
+        "text_adapter_sha256": "33a229aaa019f9d0ac10f22f40958808bd20d209ef4d3ecec3ec49ad67a7c578",
+        "text_adapter_config_sha256": "b937cba5db29eb3706259a2840004b3770dfcf09c369613c48b7c554d381c64a"
+      },
+      "seed": 42,
+      "arm": "pilot-good-p1",
+      "representation": {
+        "layer": -1,
+        "pooling": "masked-mean-384+residual"
+      },
+      "selected": {
+        "method": "ridge",
+        "parameter": 1.0,
+        "validation": {
+          "text_to_audio": {
+            "recall@1": 0.118,
+            "recall@5": 0.309,
+            "recall@10": 0.471,
+            "median_rank": 12.0,
+            "queries": 1000,
+            "candidates": 200
+          },
+          "audio_to_text": {
+            "recall@1": 0.11,
+            "recall@5": 0.28,
+            "recall@10": 0.39,
+            "median_rank": 19.0,
+            "queries": 200,
+            "candidates": 1000
+          }
+        }
+      },
+      "validation": {
+        "text_to_audio": {
+          "recall@1": 0.118,
+          "recall@5": 0.309,
+          "recall@10": 0.471,
+          "median_rank": 12.0,
+          "queries": 1000,
+          "candidates": 200
+        },
+        "audio_to_text": {
+          "recall@1": 0.11,
+          "recall@5": 0.28,
+          "recall@10": 0.39,
+          "median_rank": 19.0,
+          "queries": 200,
+          "candidates": 1000
+        }
+      },
+      "training": {
+        "config": {
+          "dimensions": 768,
+          "bottleneck": 128,
+          "projection": 64,
+          "dropout": 0.1,
+          "batch_size": 128,
+          "steps": 900,
+          "learning_rate": 0.001,
+          "preservation_weight": 1.0,
+          "global_views": 2,
+          "sigreg_weight": 0.02,
+          "slices": 128,
+          "validation_every": 100,
+          "threads": 2,
+          "seed": 42
+        },
+        "good_views": true,
+        "calibration_manifest_sha256": "d09f8f0bd78156f661bc98b11d033428f0e251aabb2721d014478733ec635e53",
+        "corpus_sha256": "d09f8f0bd78156f661bc98b11d033428f0e251aabb2721d014478733ec635e53",
+        "base_encoder": {
+          "backend": "jepa",
+          "audio_model": "ltuncay/Audio-JEPA-base",
+          "audio_revision": "e5d4bcf5a3ce2ea48fb425869b5a1b68bf1a7017",
+          "text_model": "sentence-transformers/all-mpnet-base-v2",
+          "text_revision": "e8c3b32edf5434bc2275fc9bab85f82640a19130",
+          "text_pooling": "masked-mean-384",
+          "sample_rate": 16000
+        },
+        "steps_completed": 900,
+        "seconds_this_invocation": 248.60283139999956,
+        "parameter_count": 304448,
+        "peak_memory_bytes": 582172672,
+        "training_recordings": 1000,
+        "training_captions": 5000,
+        "calibration_recordings": 1000,
+        "best_validation_recall1": 0.118,
+        "best_step": 0,
+        "weights_sha256": "33a229aaa019f9d0ac10f22f40958808bd20d209ef4d3ecec3ec49ad67a7c578",
+        "encoder_pretrained": true,
+        "base_encoder_updated": false,
+        "test_seen_in_training_or_selection": false
+      },
+      "training_checkpoint_probe": {
+        "step": 0,
+        "validation": {
+          "text_to_audio": {
+            "recall@1": 0.118,
+            "recall@5": 0.309,
+            "recall@10": 0.471,
+            "median_rank": 12.0,
+            "queries": 1000,
+            "candidates": 200
+          },
+          "audio_to_text": {
+            "recall@1": 0.11,
+            "recall@5": 0.28,
+            "recall@10": 0.39,
+            "median_rank": 19.0,
+            "queries": 200,
+            "candidates": 1000
+          }
+        },
+        "caption_recall1": 0.679,
+        "raw_geometry": {
+          "rows": 1000,
+          "dimensions": 768,
+          "effective_rank": 100.06016434647286,
+          "participation_ratio": 45.0013494890889,
+          "norm_mean": 1.0000000312408401,
+          "mean_coordinate_std": 0.03099935806434879,
+          "numerical_rank": 766,
+          "variance_90_dimensions": 120
+        },
+        "projector_geometry": {
+          "rows": 1000,
+          "dimensions": 64,
+          "effective_rank": 32.54208707581624,
+          "participation_ratio": 23.257848431469064,
+          "norm_mean": 0.4196109616055586,
+          "mean_coordinate_std": 0.006531765819013779,
+          "numerical_rank": 64,
+          "variance_90_dimensions": 30
+        },
+        "selection": "Validation T2A R@1, fixed train-fitted ridge alpha=1; step-zero identity eligible"
+      }
+    },
+    {
+      "name": "mpnet",
+      "family": "mpnet",
+      "encoder": {
+        "backend": "jepa",
+        "audio_model": "ltuncay/Audio-JEPA-base",
+        "audio_revision": "e5d4bcf5a3ce2ea48fb425869b5a1b68bf1a7017",
+        "text_model": "sentence-transformers/all-mpnet-base-v2",
+        "text_revision": "e8c3b32edf5434bc2275fc9bab85f82640a19130",
+        "text_pooling": "masked-mean-384",
+        "sample_rate": 16000
+      },
+      "validation": {
+        "text_to_audio": {
+          "recall@1": 0.118,
+          "recall@5": 0.309,
+          "recall@10": 0.471,
+          "median_rank": 12.0,
+          "queries": 1000,
+          "candidates": 200
+        },
+        "audio_to_text": {
+          "recall@1": 0.11,
+          "recall@5": 0.28,
+          "recall@10": 0.39,
+          "median_rank": 19.0,
+          "queries": 200,
+          "candidates": 1000
+        }
+      }
+    },
+    {
+      "name": "clap",
+      "family": "native",
+      "encoder": {
+        "backend": "clap",
+        "model": "laion/clap-htsat-unfused",
+        "revision": "8fa0f1c6d0433df6e97c127f64b2a1d6c0dcda8a"
+      }
+    },
+    {
+      "name": "finelap",
+      "family": "native",
+      "encoder": {
+        "backend": "finelap",
+        "model": "AndreasXi/FineLAP",
+        "revision": "b419aa22947d29907a5567f21b81bf3b39a40449",
+        "text_model": "FacebookAI/roberta-base",
+        "text_revision": "e2da8e2f811d1448a5b465c236feacd80ffbac7b",
+        "frontend": "kaldi128-1024-frames-v1",
+        "pooling": "global"
+      }
+    }
+  ],
+  "environment": {
+    "python": "3.13.12",
+    "os": "Windows",
+    "logical_cpus": 20,
+    "training_device": "cpu",
+    "torch": "2.15.0",
+    "numpy": "2.5.5",
+    "transformers": "4.57.6",
+    "safetensors": "0.8.0"
+  },
+  "exported_validation_choices": [
+    {
+      "name": "adapter-full-good-p01-seed42",
+      "family": "adapter",
+      "seed": 42,
+      "validation": {
+        "text_to_audio": {
+          "recall@1": 0.122,
+          "recall@5": 0.314,
+          "recall@10": 0.477,
+          "median_rank": 12.0,
+          "queries": 1000,
+          "candidates": 200
+        },
+        "audio_to_text": {
+          "recall@1": 0.125,
+          "recall@5": 0.28,
+          "recall@10": 0.395,
+          "median_rank": 19.0,
+          "queries": 200,
+          "candidates": 1000
+        }
+      },
+      "test": {
+        "text_to_audio": {
+          "recall@1": 0.124,
+          "recall@5": 0.34,
+          "recall@10": 0.516,
+          "median_rank": 10.0,
+          "queries": 1000,
+          "candidates": 200,
+          "recall_ci95": {
+            "recall@1": [
+              0.092,
+              0.158
+            ],
+            "recall@5": [
+              0.285,
+              0.394
+            ],
+            "recall@10": [
+              0.458,
+              0.568
+            ]
+          }
+        },
+        "audio_to_text": {
+          "recall@1": 0.095,
+          "recall@5": 0.32,
+          "recall@10": 0.415,
+          "median_rank": 15.0,
+          "queries": 200,
+          "candidates": 1000,
+          "recall_ci95": {
+            "recall@1": [
+              0.06,
+              0.13512499999999988
+            ],
+            "recall@5": [
+              0.255,
+              0.385
+            ],
+            "recall@10": [
+              0.35,
+              0.48
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "corrected-seed23",
+      "family": "corrected",
+      "seed": 23,
+      "validation": {
+        "text_to_audio": {
+          "recall@1": 0.042,
+          "recall@5": 0.121,
+          "recall@10": 0.187,
+          "median_rank": 45.0,
+          "queries": 1000,
+          "candidates": 200
+        },
+        "audio_to_text": {
+          "recall@1": 0.04,
+          "recall@5": 0.15,
+          "recall@10": 0.24,
+          "median_rank": 37.0,
+          "queries": 200,
+          "candidates": 1000
+        }
+      },
+      "test": {
+        "text_to_audio": {
+          "recall@1": 0.038,
+          "recall@5": 0.127,
+          "recall@10": 0.217,
+          "median_rank": 39.0,
+          "queries": 1000,
+          "candidates": 200,
+          "recall_ci95": {
+            "recall@1": [
+              0.025,
+              0.054
+            ],
+            "recall@5": [
+              0.099,
+              0.156
+            ],
+            "recall@10": [
+              0.183975,
+              0.250025
+            ]
+          }
+        },
+        "audio_to_text": {
+          "recall@1": 0.045,
+          "recall@5": 0.145,
+          "recall@10": 0.21,
+          "median_rank": 44.0,
+          "queries": 200,
+          "candidates": 1000,
+          "recall_ci95": {
+            "recall@1": [
+              0.02,
+              0.075
+            ],
+            "recall@5": [
+              0.1,
+              0.2
+            ],
+            "recall@10": [
+              0.155,
+              0.265
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

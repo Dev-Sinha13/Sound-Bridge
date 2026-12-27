@@ -1,4 +1,7 @@
 """Publish a compact, path-free account of the locked CPU adapter study."""
+import os
+import platform
+from importlib.metadata import version
 from pathlib import Path
 
 import matplotlib
@@ -20,6 +23,15 @@ CASES = [("old-text", "Previous small text JEPA"), ("corrected", "Corrected chec
          ("mpnet", "Frozen Audio-JEPA + MPNet"), ("clap", "Native CLAP"), ("finelap", "Native FineLAP")]
 
 
+def compact_summary(value):
+    # Full spectra remain in local experiment files; publish aggregate diagnostics.
+    if isinstance(value, dict):
+        return {k: compact_summary(v) for k, v in value.items() if k != "singular_values"}
+    if isinstance(value, list):
+        return [compact_summary(v) for v in value]
+    return value
+
+
 def main():
     summary = read_json(ROOT / "comparison.json")
     lock = verify_choices(ROOT / "selection-lock.json", ROOT / "reserved-manifest.jsonl", "docs/text-adapter-v2-protocol.md")
@@ -27,6 +39,16 @@ def main():
     public = {k: summary[k] for k in ["selection_lock_sha256", "manifest_sha256", "feature_shas", "primary_adapter_arm",
                                      "comparisons", "recordings", "captions", "scope"]}
     public.update(protocol_sha256=lock["protocol_sha256"], sealed_at_utc=lock["sealed_at_utc"], records=summary["records"], selected_choices=[])
+    public["environment"] = {"python": platform.python_version(), "os": platform.system(), "logical_cpus": os.cpu_count(),
+                             "training_device": "cpu", **{name: version(name) for name in ["torch", "numpy", "transformers", "safetensors"]}}
+    exported = []
+    for family in ["adapter", "corrected"]:
+        choices = [c for c in lock["models"] if c["family"] == family and
+                   (family != "adapter" or c.get("arm") == summary["primary_adapter_arm"])]
+        choice = max(choices, key=lambda c: c["validation"]["text_to_audio"]["recall@1"])
+        exported.append({"name": choice["name"], "family": family, "seed": choice["seed"],
+                         "validation": choice["validation"], "test": by_name[choice["name"]]["test"]})
+    public["exported_validation_choices"] = exported
     for choice in lock["models"]:
         item = {k: choice[k] for k in ["name", "family", "encoder", "seed", "arm", "representation", "selected", "validation"] if k in choice}
         if choice["family"] in {"adapter", "corrected"}:
@@ -37,7 +59,7 @@ def main():
             if choice["family"] == "corrected":
                 item["checkpoint_representations"] = read_json(Path(choice["run"]) / "best-representations.json")
         public["selected_choices"].append(item)
-    write_json(Path("docs/text-adapter-v2-results.json"), public)
+    write_json(Path("docs/text-adapter-v2-results.json"), compact_summary(public))
     lines = ["# CPU checkpoint correction and MPNet adapter results", "",
              ("All model choices were sealed before scoring this new 200-recording / 1,000-caption Clotho gallery. "
              "Original pilot, first-fresh, example-library and all ESC-50 sources were excluded, together with prior content hashes. "
@@ -94,6 +116,8 @@ def main():
               "so no isolated throughput claim is made. No GPU or new hosted service was used. Weights and vectors remain local."), "",
               ("The exported adapter and corrected text model are chosen on validation, independently of their reserved scores. "
               "CLAP remains the app default. Export/search integration is a functional check, not a quality benchmark."), "",
+              ("Exports are individual validation-selected runs, while the main table averages three seeds: " +
+               "; ".join(f"`{r['name']}` (reserved T→A R@1 {100 * r['test']['text_to_audio']['recall@1']:.2f}%)" for r in exported) + "."), "",
               "![Reserved-gallery retrieval with recording intervals](assets/text-adapter-v2-retrieval.png)", "",
               ("Error bars resample recordings and average over the fixed observed seeds. "
               "See the [registered protocol](text-adapter-v2-protocol.md), [machine-readable results](text-adapter-v2-results.json), "

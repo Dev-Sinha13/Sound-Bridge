@@ -120,3 +120,18 @@ Its higher retrieval point estimates make it a useful optional backend. This is 
 Reproduce with `python -m sonic_bridge experiment artifacts/clotho-pilot/manifest.jsonl --backend finelap --config configs/finelap.json --offline --methods native --cache-dir data/clotho/embedding-cache/finelap --output artifacts/clotho-pilot/finelap --threads 4`. The report is local under `artifacts/clotho-pilot/finelap/` and can be published into the app's lab using `publish-experiment`.
 
 Recompute the paired interval with `python scripts/compare_native.py artifacts/clotho-pilot/manifest.jsonl artifacts/clotho-pilot/clap/report.json artifacts/clotho-pilot/finelap/report.json --left-cache data/clotho/embedding-cache/clap --right-cache data/clotho/embedding-cache/finelap --output artifacts/clotho-pilot/native-comparison.json` after completing both native runs.
+
+## Checkpoint correction and cached MPNet adapters
+
+The [v2 CPU study](text-adapter-v2-results.md) reserves a different 200-recording gallery, excluding both previously evaluated Clotho galleries, example-library and ESC-50 sources, and duplicate content. These scores must be compared within this new gallery rather than against the earlier pilot percentages above. Checkpoint, representation, map and primary adapter-arm choices were [sealed and published](text-adapter-v2-sealed-choices.json) before test scoring.
+
+| Method | New reserved-gallery T→A Recall@1 |
+|---|---:|
+| Previous small text JEPA, three-seed mean | 3.33% |
+| Corrected checkpoint selection, three-seed mean | 3.47% |
+| Frozen Audio-JEPA + MPNet | 11.70% |
+| Primary full-corpus MPNet adapter, three-seed mean | 11.97% |
+| Native CLAP | 34.40% |
+| Native FineLAP | 38.00% |
+
+The adapter's paired difference is +0.27 percentage points, with a −0.57 to +1.23 recording-bootstrap interval; the checkpoint correction is +0.13 points, with a −0.43 to +0.67 interval. Neither establishes a clear improvement. The larger caption corpus, preservation strengths and same-caption controls are all reported, including identity fallback selections. The full-corpus adapter uses 19,140 existing training captions while audio calibration remains 1,000 recordings. It is pretrained JEPA adaptation, not a from-scratch language encoder or a full matched-view audio/text pretraining reproduction.
