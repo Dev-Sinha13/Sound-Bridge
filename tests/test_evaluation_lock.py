@@ -16,6 +16,10 @@ def test_test_gallery_cannot_be_scored_without_a_lock_or_after_model_changes(tmp
     assert seal_choices(lock, manifest, protocol, models, "full-good-p1") == registered
     with pytest.raises(ValueError, match="sealed"):
         seal_choices(lock, manifest, protocol, models, "full-good-p01")
+    manifest.write_text("changed membership", encoding="utf-8")
+    with pytest.raises(ValueError, match="manifest or protocol"):
+        verify_choices(lock, manifest, protocol)
+    manifest.write_text(manifest.name, encoding="utf-8")
     weights.write_bytes(b"new weights")
     with pytest.raises(ValueError, match="changed"):
         verify_choices(lock, manifest, protocol)

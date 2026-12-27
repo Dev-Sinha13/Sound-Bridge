@@ -48,6 +48,12 @@ def select_corrected(run, arrays, info):
                                                   arrays["audio"][val], val_text, arrays["ids"][val], tids)
             candidates.append({"representation": name, "checkpoint": choices[name]["checkpoint"], "epoch": choices[name]["epoch"],
                                **selection, "bridge": bridge, "train_text": train_text, "val_text": val_text})
+    def original_order(candidate):
+        if candidate["representation"] == "projector":
+            return model.config.layers + 1, 0
+        layer, pool = candidate["representation"].split("_")
+        return (model.config.layers if int(layer) == -1 else int(layer)), int(pool == "mean")
+    candidates.sort(key=original_order)
     chosen = max(candidates, key=lambda c: c["selected"]["validation"]["text_to_audio"]["recall@1"])
     layer, pooling = (-1, "projector") if chosen["representation"] == "projector" else chosen["representation"].split("_")
     encoder = trained_text_identity(info["encoder"], run, int(layer), pooling, chosen["checkpoint"])
@@ -129,7 +135,13 @@ def main():
     means = {arm: float(np.mean([r["validation"]["text_to_audio"]["recall@1"] for r in records if r.get("arm") == arm]))
              for arm in candidates}
     primary = max(candidates, key=means.get)
-    seal_choices(ROOT / "selection-lock.json", ROOT / "reserved-manifest.jsonl", "docs/text-adapter-v2-protocol.md", records, primary)
+    sealed = seal_choices(ROOT / "selection-lock.json", ROOT / "reserved-manifest.jsonl", "docs/text-adapter-v2-protocol.md", records, primary)
+    public = {k: sealed[k] for k in ["manifest_sha256", "protocol_sha256", "primary_adapter_arm", "sealed_at_utc", "selection"]}
+    public["selection_lock_sha256"] = file_digest(ROOT / "selection-lock.json")
+    public["models"] = [{**{k: r[k] for k in ["name", "family", "seed", "arm", "representation", "encoder", "validation"] if k in r},
+                         "assets": [{"file": Path(p).name, "sha256": file_digest(Path(p))} for p in r.get("assets", [])]}
+                        for r in records]
+    write_json(Path("docs/text-adapter-v2-sealed-choices.json"), public)
     print("Sealed validation choices", means, "primary:", primary, flush=True)
 
 

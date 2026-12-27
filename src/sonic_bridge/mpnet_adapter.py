@@ -90,8 +90,7 @@ def adapter_loss(model, views, config, seed):
 def train_adapter(corpus, arrays, info, output, config, good=True, resume=False, progress=print, max_steps=None):
     """Fit cached *training* captions; only train/validation features reach the selector."""
     output = Path(output)
-    if output.exists() and any(output.iterdir()) and not resume:
-        raise ValueError("Use a new adapter output directory or resume")
+    nonempty = output.exists() and any(output.iterdir())
     output.mkdir(parents=True, exist_ok=True)
     torch.set_num_threads(config.threads)
     torch.manual_seed(config.seed)
@@ -111,6 +110,12 @@ def train_adapter(corpus, arrays, info, output, config, good=True, resume=False,
                             lengths, val_ids, arrays["caption_ids"][np.isin(arrays["caption_ids"], val_ids)])
     signature = {"config": asdict(config), "good_views": good, "calibration_manifest_sha256": info["manifest_sha"],
                  "corpus_sha256": corpus["source_sha"], "base_encoder": info["encoder"]}
+    # An interruption before the first saved optimizer state can restart from the
+    # deterministic identity initialization, but never overwrite a different run.
+    if nonempty and not resume:
+        old = read_json(output / "adapter_config.json") if (output / "adapter_config.json").is_file() else None
+        if old != signature or (output / "resume.pt").exists():
+            raise ValueError("Use a new adapter output directory or resume")
     if resume and read_json(output / "adapter_config.json") != signature:
         raise ValueError("Adapter resume configuration or training corpus differs")
     write_json(output / "adapter_config.json", signature)

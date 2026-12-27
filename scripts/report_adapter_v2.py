@@ -26,7 +26,7 @@ def main():
     by_name = {r["name"]: r for r in summary["records"]}
     public = {k: summary[k] for k in ["selection_lock_sha256", "manifest_sha256", "feature_shas", "primary_adapter_arm",
                                      "comparisons", "recordings", "captions", "scope"]}
-    public.update(protocol_sha256=lock["protocol_sha256"], records=summary["records"], selected_choices=[])
+    public.update(protocol_sha256=lock["protocol_sha256"], sealed_at_utc=lock["sealed_at_utc"], records=summary["records"], selected_choices=[])
     for choice in lock["models"]:
         item = {k: choice[k] for k in ["name", "family", "encoder", "seed", "arm", "representation", "selected", "validation"] if k in choice}
         if choice["family"] in {"adapter", "corrected"}:

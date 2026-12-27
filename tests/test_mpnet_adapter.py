@@ -11,7 +11,7 @@ from sonic_bridge.mpnet_adapter import (
     sample_caption_views,
     train_adapter,
 )
-from sonic_bridge.util import normalize, read_json
+from sonic_bridge.util import file_digest, normalize, read_json, write_json
 
 
 def test_identity_initialization_and_distinct_caption_view_control():
@@ -48,5 +48,12 @@ def test_cached_adapter_resume_and_identity_fallback_exclude_test(tmp_path):
     right = torch.load(tmp_path / "resumed/resume.pt", weights_only=True)
     for k in left["model"]:
         torch.testing.assert_close(left["model"][k], right["model"][k], atol=0, rtol=0)
+    startup = tmp_path / "startup"
+    write_json(startup / "adapter_config.json", read_json(tmp_path / "full/adapter_config.json"))
+    train_adapter(corpus, arrays, info, startup, cfg, max_steps=1, progress=lambda _: None)
+    assert file_digest(startup / "initial.safetensors") == file_digest(tmp_path / "full/initial.safetensors")
+    assert (startup / "resume.pt").is_file()
+    with pytest.raises(ValueError, match="resume"):
+        train_adapter(corpus, arrays, info, startup, cfg)
     with pytest.raises(ValueError, match="validation/test"):
         train_adapter({**corpus, "ids": ids[4:]}, arrays, info, tmp_path / "leak", cfg)

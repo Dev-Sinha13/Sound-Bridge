@@ -14,7 +14,7 @@ Frozen encoder features may be precomputed into isolated holdout files without c
 
 Rerun the original compact good-view text JEPA, seeds 7/23/42, width 96, two layers, batch 128, 60 epochs, learning rate 0.0005, original views/objective and original 5,000 training captions. At epochs 1/5/10/.../60 monitor final CLS, final mean, intermediate CLS/mean, embedding-layer mean, and projector separately. Save each representation's best checkpoint and the monitored epoch checkpoints. Fixed train-fitted ridge alpha 1 selects checkpoints per representation; the final map/representation uses the original validation-only grid. All representations are extracted in a shared forward pass. Report raw backbone/projector spectra and caption-to-caption validation retrieval with self excluded.
 
-This preserves the original optimization trajectory while correcting which trained checkpoint is kept. It is not an ablation of a larger model, longer training or a different text augmentation recipe.
+This preserves the original optimization trajectory while correcting which trained checkpoint is kept. Final representation ties retain the original order: increasing layer, CLS before mean where eligible, projector last; checkpoint ties retain the earlier checkpoint. It is not an ablation of a larger model, longer training or a different text augmentation recipe.
 
 ## Pretrained MPNet residual adapter
 
@@ -53,3 +53,5 @@ From the repository root, reserve the gallery first, then start the independent 
 ```
 
 The selection process waits for complete training records, performs validation-only choices, and verifies the corrected runs reproduce the original weights at their previously selected epochs. It then seals all choices. The reserved runner waits for that seal, reuses completed row caches, permits at most two frozen-encoder jobs, and finally evaluates the locked models. Re-running completed evaluation verifies provenance rather than changing or reselecting a model. Resume files are local/self-generated; portable model weights use safetensors.
+
+For bounded parallel adapter training, run worker indices 0 and 1 in two separate processes, both with `--worker-count 2`. Each owns a disjoint set of seeds/arms; they never train models in shared Python threads. The default single process runs every arm. A small public `text-adapter-v2-sealed-choices.json` records the private lock digest, validation choices and asset hashes without local paths or test captions, and is published before reserved scores.
